@@ -29,11 +29,11 @@ Jeu éducatif pirate, du CP au CM2. 15 îles : 8 de maths (canons, stade, mine, 
   - Métadonnées dans `fastlane/metadata/fr-FR`. Publication manuelle après la validation d'Apple.
 - **Android** : TWA Bubblewrap (`android/`), paquet `io.github.pierrerouby_droid.chiffres`. L'appli affiche le site web en ligne. Workflow `android-play.yml` (paquet .aab signé, versionName 2.5).
 - **État au 22/11/2026** :
-  - iOS 2.6 (build 24) soumise à l'examen d'Apple le 22/11 (fiche 2.6 : Baie des Défis, « Pi t'explique », boss parlants, flotte, carte vivante, et les nouvelles URLs ecole-moussaillon.github.io). Publication manuelle après accord.
+  - iOS 2.6 : build 27 soumis à l'examen d'Apple le 25/11/2026 à la place du build 24 (qui avait le bouton « J'ai compris » inopérant). Fiche 2.6 : Baie des Défis, « Pi t'explique », boss parlants, flotte, carte vivante, et les nouvelles URLs ecole-moussaillon.github.io. Publication manuelle après accord.
   - iOS 2.5 (build 23) en ligne, disponible dans 175 pays, statut de commerçant UE validé.
   - Avertissement Apple informatif (build 24) : à partir d'avril 2027, compiler avec le SDK iOS 27 (passer le workflow ios-app-store.yml sur l'image macOS à Xcode 27 le moment venu). Vision Pro non pris en charge pour la catégorie Enfants : normal, aucune action.
   - **0 note et 0 avis publiés**, alors que des amis disent avoir noté : probablement retenus par la modération ou le filtre anti-fraude d'Apple (avis groupés le même jour, au même endroit).
-  - Google Play : test fermé obligatoire de 12 testeurs pendant 14 jours (compte personnel), pas encore lancé.
+  - Google Play (25/11/2026) : appli créée (payante, Jeu › Éducatifs, programme Familles, Teacher Approved), 11 tâches de configuration sur 13 faites ; restent le compte marchand et le prix. Paquet .aab 2.6 (code 5) importé dans une version de test interne non publiée. Liste de testeurs « Beta test Android » (9 comptes Google), rattachée au test interne et aux testeurs de licence. `assetlinks.json` contient l'empreinte de la clé de signature Google (27:10:8D…). Test fermé obligatoire (12 testeurs pendant 14 jours, compte personnel) pas encore lancé : il manque au moins 3 testeurs.
 
 ## Chantiers en cours
 1. **Migration vers le compte GitHub `ecole-moussaillon`** : faite au 19/11/2026. Le dépôt est transféré et renommé (`ecole-moussaillon/ecole-moussaillon.github.io`), la branche de migration est fusionnée dans `main`, et le site https://ecole-moussaillon.github.io/ sert le jeu, `.well-known/assetlinks.json` (une empreinte SHA-256 en place) et l'import des sauvegardes `#import=…`. Les URLs fastlane (marketing, confidentialité, support) pointent vers la nouvelle adresse.
