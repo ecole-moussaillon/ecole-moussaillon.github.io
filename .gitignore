@@ -2,3 +2,8 @@
 ecoute-*
 design/ref-nuages.webp
 design/play-store/*.png
+
+# Communication : vignettes et historique de la galerie, PNG du personnage, vidéos et images générées
+design/com/galerie/
+design/com/personnage-capitaine/**/*.png
+design/com/screencasts/
