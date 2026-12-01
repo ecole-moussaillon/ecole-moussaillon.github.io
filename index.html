@@ -6989,7 +6989,8 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'Enter') { const v = $('[data-a="validate"]'); if (v && !v.disabled) { e.preventDefault(); v.click(); } }
 });
 window.addEventListener('pagehide', save);
-window.addEventListener('resize', () => { if (!R && tab === 'map' && !$('.parents') && !$('.modal')) renderMap(); });
+// Pas de redessin pendant une fenêtre ouverte : sur Android, le clavier de la question parentale redimensionne l'écran et effaçait la question.
+window.addEventListener('resize', () => { if (!R && tab === 'map' && !$('.parents') && !$('.modal') && !$('.pgate') && !$('.sheet')) renderMap(); });
 // L'ambiance suit l'heure sans recharger la carte : bascule en fondu (transition d'opacité des calques)
 setInterval(() => { const m = $('.map'); if (m) { const p = dayPhase(); ['aube', 'soir', 'nuit'].forEach(n => m.classList.toggle('h-' + n, p === n)); } }, 4000);
 
