@@ -144,6 +144,15 @@
             
         </activity>
 
+        <!-- androidbrowserhelper 2.7 active ou désactive cet écran au lancement : il doit exister,
+             sinon l'appli plante (« Component class …ManageDataLauncherActivity does not exist »). -->
+        <activity android:name="com.google.androidbrowserhelper.trusted.ManageDataLauncherActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.customtabs.trusted.MANAGE_SPACE_URL"
+                android:value="@string/launchUrl" />
+        </activity>
+
         <activity android:name="com.google.androidbrowserhelper.trusted.FocusActivity" />
 
         <activity android:name="com.google.androidbrowserhelper.trusted.WebViewFallbackActivity"
