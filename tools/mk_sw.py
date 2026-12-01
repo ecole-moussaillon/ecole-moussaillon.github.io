@@ -15,7 +15,7 @@ self.addEventListener('activate', e => {{ e.waitUntil(caches.keys().then(ks => P
 self.addEventListener('fetch', e => {{
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin) return;
   const keep = r => {{ if (r && r.ok) {{ const c = r.clone(); caches.open(V).then(x => x.put(e.request, c)); }} return r; }};
-  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).then(keep).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
+  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request, {{ cache: 'no-cache' }}).then(keep).catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
   else e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).then(keep)));
 }});
 """
