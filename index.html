@@ -200,7 +200,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .purse .pcoin,.purse .pgem{display:flex;align-items:center;gap:6px}
 .purse .pgem{gap:4px;margin-left:3px;padding-left:9px;height:60%;border-left:1px solid rgba(243,213,140,.28)}
 .purse .pgem img{width:20px;height:20px}.purse .pgem b{color:#c4ffe6}
-.cog{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#cfe0df;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(243,213,140,.18);position:relative;overflow:hidden}
+.cog{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;color:#cfe0df;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(243,213,140,.18);position:relative;overflow:hidden;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .cog svg{width:20px;height:20px}
 .cog i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--brass-hi)}
 .cog.hold i{width:100%;transition:width 2s linear}
@@ -5850,7 +5850,9 @@ function dockHTML() {
 }
 function bindCog() {
   const c = $('#cog'); if (!c) return; let tm, held = false;
-  const go = e => { e.preventDefault(); held = false; c.classList.add('hold'); tm = setTimeout(() => { held = true; c.classList.remove('hold'); parentGate(openParents); }, 2000); };
+  // Appui long : Samsung Internet et les onglets personnalisés ouvrent leur menu contextuel et annulent le pointeur ; on garde le pointeur et on bloque ce menu.
+  c.addEventListener('contextmenu', e => e.preventDefault());
+  const go = e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (_) {} held = false; c.classList.add('hold'); tm = setTimeout(() => { held = true; c.classList.remove('hold'); parentGate(openParents); }, 2000); };
   const stop = () => { if (tm) clearTimeout(tm); c.classList.remove('hold'); };
   c.addEventListener('pointerdown', go); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => c.addEventListener(ev, stop));
   c.addEventListener('click', () => { if (!held) toast('Espace parents : maintenez le bouton 2 secondes.'); held = false; });
