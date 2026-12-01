@@ -5826,7 +5826,8 @@ function bindCog() {
   const go = e => { e.preventDefault(); try { c.setPointerCapture(e.pointerId); } catch (_) {} held = false; c.classList.add('hold'); tm = setTimeout(() => { held = true; c.classList.remove('hold'); parentGate(openParents); }, 2000); };
   const stop = () => { if (tm) clearTimeout(tm); c.classList.remove('hold'); };
   c.addEventListener('pointerdown', go); ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => c.addEventListener(ev, stop));
-  c.addEventListener('click', () => { if (!held) toast('Espace parents : maintenez le bouton 2 secondes.'); held = false; });
+  // Un simple appui suffit : la question parentale protège l'espace (l'appui long échouait dans Samsung Internet).
+  c.addEventListener('click', () => { if (!held && !$('.pgate')) { stop(); parentGate(openParents); } held = false; });
 }
 
 function renderMap() {
