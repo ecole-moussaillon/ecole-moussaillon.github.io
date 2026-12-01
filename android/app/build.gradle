@@ -152,7 +152,9 @@ android {
     }
     buildTypes {
         release {
-            minifyEnabled true
+            // Pas de R8 : il renommait une classe d'androidbrowserhelper et l'appli plantait au lancement
+            // (« Component class R.u does not exist », 2.6 code 5, 01/12/2026).
+            minifyEnabled false
         }
     }
     compileOptions {
