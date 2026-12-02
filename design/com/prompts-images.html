@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Images de départ Moussaillon</title>
+<style>
+:root{--bg:#0b2230;--panel:#12303f;--panel-2:#0f2836;--border:rgba(243,213,140,.2);--text:#e9f3ee;--dim:#a9c2c5;--accent:#f3d58c;--done:#5cbf86}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;padding:28px 16px 80px}
+.container{max-width:1000px;margin:0 auto}
+h1{font:600 30px/1.1 Georgia,serif;margin:0 0 4px;color:var(--accent)}
+h2{font:600 22px Georgia,serif;color:var(--accent);margin:36px 0 6px}
+.intro{color:var(--dim);font-size:14px;margin:0 0 14px}
+.subtitle{color:var(--dim);font-size:14px;margin-bottom:24px}
+.howto,details.style-prefix{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:14px;color:var(--dim);margin-bottom:20px}
+.howto p{margin:0 0 6px}
+.howto ol{margin:4px 0 6px;padding-left:22px}
+details.style-prefix summary{cursor:pointer;font-weight:600;color:var(--accent)}
+pre{margin:12px 0 0;padding:14px;background:var(--panel-2);border-radius:6px;font:12.5px/1.5 Consolas,'SF Mono',monospace;white-space:pre-wrap;color:var(--text);overflow-wrap:anywhere}
+.scene{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.scene-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.scene-header input{width:20px;height:20px;margin-top:3px;accent-color:var(--done);flex:none;cursor:pointer}
+.scene-num{font-size:20px;font-weight:700;color:var(--accent);min-width:34px}
+.scene-desc{font-size:17px;font-weight:600}
+.pitch{font-size:14px;margin:2px 0}
+.use{font-size:13px;color:var(--dim)}
+.use b{color:var(--text);font-weight:600}
+.scene.done .scene-desc{text-decoration:line-through;color:var(--dim)}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.ref{display:flex;flex-direction:column;gap:2px;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px;color:var(--text);text-decoration:none;font-size:12px;min-width:0}
+.ref img{width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#1d4152 0 25%,#173847 0 50%) 0 0/16px 16px;border-radius:4px}
+.ref b{color:var(--accent)}
+.ref code{font-size:10px;color:var(--dim);overflow-wrap:anywhere}
+.prompt-block{background:var(--panel-2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.prompt-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.copy-btn{background:var(--accent);color:var(--bg);border:0;border-radius:5px;padding:6px 12px;font:600 12px system-ui,sans-serif;cursor:pointer;flex:none}
+.copy-btn.copied{background:var(--done)}
+.prompt-block pre{margin:0;border-radius:0}
+</style></head><body><div class="container">
+<h1>Moussaillon : images de départ</h1>
+<div class="subtitle">Prompts ChatGPT Image (GPT Image) · 4 planches de personnages · 10 images pour la séquence d’ouverture · 8 idées en plus · format 9:16</div>
+<div class="howto">
+<ol>
+<li>Dans ChatGPT, joins les images de référence <b>dans l’ordre indiqué</b> (Image 1, Image 2…). Clique sur une vignette pour ouvrir l’original en pleine définition ; le chemin du fichier est écrit dessous.</li>
+<li>Clique sur <b>« Copier EN »</b> et colle le prompt tel quel. Le texte français affiché est sa traduction complète, pour validation.</li>
+<li>Commence par les <b>planches</b> (étape 0) : une fois validées, joins-les en plus des références pour les images de la séquence. C’est ce qui garde les visages identiques d’une image à l’autre.</li>
+<li>Si ChatGPT ne propose pas le 9:16, demande le format portrait le plus haut (2:3) : le sujet est placé au centre pour recadrer ensuite en 9:16.</li>
+<li>Range les images retenues dans <code>design/com/images-depart/</code> sous le nom <code>image-&lt;numéro&gt;.png</code> : elles deviendront la première image des clips Seedance.</li>
+</ol>
+<p>Si un visage dérive, réponds simplement dans la même conversation : « garde exactement le visage et la tenue de l’Image 1 ». Coche une image quand elle est faite : la case reste cochée dans ce navigateur. Page générée par <code>node tools/prompts-images.mjs</code>.</p>
+</div>
+<details class="style-prefix"><summary>Style commun (inclus à la fin de chaque prompt)</summary><pre>Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre></details>
+
+<h2>Étape 0 · Les planches de personnages</h2>
+<p class="intro">À faire en premier : elles complètent les visuels du jeu qui manquent (Barbe-Grise en pied sans Pi, le jeune capitaine en pied avec son chapeau, Pi en vol, le navire sous tous les angles).</p>
+<section class="scene" id="img-0a">
+  <div class="scene-header"><input type="checkbox" data-scene="0a" aria-label="Image 0a faite"><div class="scene-num">0a.</div>
+    <div><div class="scene-desc">Planche de Barbe-Grise en pied, sans Pi</div>
+    
+    <div class="use"><b>Pourquoi :</b> Le seul Barbe-Grise existant est un buste avec Pi sur l’épaule. Cette planche permet de le montrer en pied, de dos ou de profil, et seul avant l’apparition de Pi.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 1</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Planche 0a · 3:2 · fond parchemin</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Barbe-Grise (buste, Pi sur l’épaule)
+
+Le capitaine Barbe-Grise (Image 1) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+
+Planche de personnage du capitaine Barbe-Grise, en pied, SANS le perroquet : retirer complètement Pi de son épaule. Quatre vues côte à côte sur un simple fond parchemin chaud, à la même échelle, en pose debout neutre : face, trois-quarts, profil, dos. Sous le manteau, montrer un pantalon sombre et des bottes de cuir brun à boucles de laiton, et un sabre à garde de laiton dans son fourreau à la hanche. Lumière de studio douce et égale, aucune ombre sur le fond, aucune étiquette.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, tout public. Le personnage garde exactement le visage, les proportions, le costume et les couleurs des références.
+Format : planche horizontale 3:2, toutes les vues entièrement visibles, rien de coupé. Aucun texte, aucune lettre, aucun chiffre, aucune étiquette, aucun logo, aucun filigrane.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Captain Greybeard (bust, Pi on his shoulder)
+
+Captain Greybeard (Image 1): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+
+Character model sheet of Captain Greybeard, full body, WITHOUT the parrot: remove Pi from his shoulder completely. Four views side by side on a plain warm parchment background, same scale, neutral standing pose: front, three-quarter, side profile, back. Below the coat show dark trousers and brown leather boots with brass buckles, and a brass-hilted cutlass in its scabbard at his hip. Even soft studio light, no shadows on the background, no labels.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, family-friendly. The character keeps exactly the face, proportions, costume and colours of the references.
+Format: horizontal 3:2 sheet, all views fully visible, nothing cropped. No text, no letters, no numbers, no labels, no logo, no watermark.</pre>
+  </div>
+</section>
+<section class="scene" id="img-0b">
+  <div class="scene-header"><input type="checkbox" data-scene="0b" aria-label="Image 0b faite"><div class="scene-num">0b.</div>
+    <div><div class="scene-desc">Planche du jeune capitaine en pied, avec son tricorne</div>
+    
+    <div class="use"><b>Pourquoi :</b> Le corps en pied existant est tête nue. Cette planche réunit le visage avec le chapeau et le corps entier.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" alt="" loading="lazy"><b>Image 1</b><span>Jeune capitaine : visage et tricorne</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" alt="" loading="lazy"><b>Image 2</b><span>Jeune capitaine : corps en pied</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Planche 0b · 3:2 · fond parchemin</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Jeune capitaine : visage et tricorne
+Image 2 — Jeune capitaine : corps en pied
+
+Le jeune capitaine (visage : Image 1, corps : Image 2) : un enfant pirate de 10 ans aux cheveux bruns en bataille, aux grands yeux marron et aux taches de rousseur, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, long manteau bleu marine bordé d’or à boutons de laiton, chemise crème à jabot, baudrier de cuir brun, ceinture rouge, pantalon brun foncé, hautes bottes brunes.
+
+Planche de personnage du jeune capitaine, en pied, coiffé de son tricorne exactement comme sur l’Image 1, tenue exactement comme sur l’Image 2. Quatre vues côte à côte sur un simple fond parchemin chaud, à la même échelle : face, trois-quarts, profil, dos, plus une petite pose supplémentaire où il court. Lumière de studio douce et égale, aucune étiquette.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, tout public. Le personnage garde exactement le visage, les proportions, le costume et les couleurs des références.
+Format : planche horizontale 3:2, toutes les vues entièrement visibles, rien de coupé. Aucun texte, aucune lettre, aucun chiffre, aucune étiquette, aucun logo, aucun filigrane.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — young captain, face and tricorne
+Image 2 — young captain, full body
+
+The young captain (face: Image 1, body: Image 2): a 10-year-old pirate kid with tousled brown hair, big brown eyes and freckles, navy tricorne with gold trim and a big red feather over a red bandana, long navy coat with gold trim and brass buttons, cream ruffled shirt, brown leather bandolier, red sash, dark brown trousers, tall brown boots.
+
+Character model sheet of the young captain, full body, wearing his tricorne exactly as in Image 1, outfit exactly as in Image 2. Four views side by side on a plain warm parchment background, same scale: front, three-quarter, side profile, back, plus one small extra pose of him running. Even soft studio light, no labels.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, family-friendly. The character keeps exactly the face, proportions, costume and colours of the references.
+Format: horizontal 3:2 sheet, all views fully visible, nothing cropped. No text, no letters, no numbers, no labels, no logo, no watermark.</pre>
+  </div>
+</section>
+<section class="scene" id="img-0c">
+  <div class="scene-header"><input type="checkbox" data-scene="0c" aria-label="Image 0c faite"><div class="scene-num">0c.</div>
+    <div><div class="scene-desc">Planche de Pi en vol</div>
+    
+    <div class="use"><b>Pourquoi :</b> Pi n’existe que posé. Pour son apparition spectaculaire, il faut ses ailes en vol.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" alt="" loading="lazy"><b>Image 1</b><span>Pi, ailes ouvertes</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" alt="" loading="lazy"><b>Image 2</b><span>Pi qui montre de l’aile</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Planche 0c · 3:2 · fond parchemin</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Pi, ailes ouvertes
+Image 2 — Pi qui montre de l’aile
+
+Pi le perroquet (Image 1) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+Planche de personnage de Pi le perroquet en vol, exactement le même dessin que sur les Images 1 et 2. Cinq poses sur un simple fond parchemin chaud, à la même échelle : ailes complètement levées, ailes complètement baissées, en vol plané ailes grandes ouvertes, en piqué vers le spectateur, à l’atterrissage pattes en avant et ailes qui freinent. Plumes bien lisibles, lumière de studio douce et égale, aucune étiquette.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, tout public. Le personnage garde exactement le visage, les proportions, le costume et les couleurs des références.
+Format : planche horizontale 3:2, toutes les vues entièrement visibles, rien de coupé. Aucun texte, aucune lettre, aucun chiffre, aucune étiquette, aucun logo, aucun filigrane.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Pi, wings open
+Image 2 — Pi pointing with his wing
+
+Pi the parrot (Image 1): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+Character model sheet of Pi the parrot in flight, exactly the same design as Images 1 and 2. Five poses on a plain warm parchment background, same scale: wings fully raised, wings fully down, gliding with wings spread wide, diving toward the viewer, landing with feet forward and wings braking. Feathers clearly readable, even soft studio light, no labels.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, family-friendly. The character keeps exactly the face, proportions, costume and colours of the references.
+Format: horizontal 3:2 sheet, all views fully visible, nothing cropped. No text, no letters, no numbers, no labels, no logo, no watermark.</pre>
+  </div>
+</section>
+<section class="scene" id="img-0d">
+  <div class="scene-header"><input type="checkbox" data-scene="0d" aria-label="Image 0d faite"><div class="scene-num">0d.</div>
+    <div><div class="scene-desc">Planche du navire sous tous les angles</div>
+    
+    <div class="use"><b>Pourquoi :</b> Le navire n’existe que de profil. Les plans vus de face, de dessus ou depuis le pont en ont besoin.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Planche 0d · 3:2 · fond parchemin</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Planche du navire aux voiles rouges, exactement le même dessin que sur l’Image 1. Cinq vues sur un simple fond parchemin chaud : la proue vue de face avec sa figure de proue, trois-quarts avant, la poupe avec les fenêtres de la cabine du capitaine, vue de dessus, et le pont principal vu depuis le gaillard d’arrière avec la barre en bois. Lumière douce et égale, pas d’eau, aucune étiquette.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, tout public. Le personnage garde exactement le visage, les proportions, le costume et les couleurs des références.
+Format : planche horizontale 3:2, toutes les vues entièrement visibles, rien de coupé. Aucun texte, aucune lettre, aucun chiffre, aucune étiquette, aucun logo, aucun filigrane.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Model sheet of the red-sailed pirate ship, exactly the same design as Image 1. Five views on a plain warm parchment background: front view of the bow with the figurehead, three-quarter front, stern with the captain's cabin windows, top-down view, and the main deck seen from the quarterdeck with the wooden ship's wheel. Even soft light, no water, no labels.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, family-friendly. The character keeps exactly the face, proportions, costume and colours of the references.
+Format: horizontal 3:2 sheet, all views fully visible, nothing cropped. No text, no letters, no numbers, no labels, no logo, no watermark.</pre>
+  </div>
+</section>
+
+<h2>La séquence d’ouverture</h2>
+<p class="intro">Le récit en dix images : le navire sur la mer, la proue qui fend la vague, le capitaine dévoilé, l’apparition de Pi, puis l’aventure jusqu’au plan final. Chaque image est la première image d’un clip Seedance.</p>
+<section class="scene" id="img-1">
+  <div class="scene-header"><input type="checkbox" data-scene="1" aria-label="Image 1 faite"><div class="scene-num">1.</div>
+    <div><div class="scene-desc">Le navire sur la mer</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Vue de drone : la caméra descend lentement vers le navire qui file, le sillage s’allonge, les îles grandissent à l’horizon.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-sea-golden.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png">
+    <img src="../seedance-refs/bg-sea-golden.png" alt="" loading="lazy"><b>Image 2</b><span>Mer dorée (lumière et style)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/isle-horloge.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png">
+    <img src="../seedance-refs/isle-horloge.png" alt="" loading="lazy"><b>Image 3</b><span>Île de l’horloge</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 1 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Mer dorée (lumière et style)
+Image 3 — Île de l’horloge
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Vue aérienne spectaculaire, haute, à l’heure dorée. Le navire aux voiles rouges file sur une vaste mer turquoise dans la moitié basse de l’image, vu d’en haut et de trois-quarts, en traçant un long sillage blanc courbe. Le soleil fait scintiller l’eau comme de la poussière d’or ; lumière et couleurs comme sur l’Image 2. Au loin vers le haut, un semis de petites îles tropicales sort d’une brume douce, dont une avec une tour d’horloge en pierre comme sur l’Image 3. Quelques nuages doux projettent leur ombre sur la mer. Une petite volée de mouettes plane sous la caméra. Grande impression d’espace et de liberté.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — golden sea (light and style)
+Image 3 — clock-tower island
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Epic high aerial view at golden hour. The red-sailed ship sails across a vast turquoise sea in the lower half of the frame, seen from above at three-quarter angle, cutting a long curving white wake. Sun glitter sparkles on the water like gold dust; light and colours as in Image 2. Far away near the top, a scattering of small tropical islands rises from a soft haze, one with a stone clock tower like Image 3. A few soft clouds cast shadows on the sea. A tiny flock of seagulls glides below the camera. Grand sense of scale and freedom.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-2">
+  <div class="scene-header"><input type="checkbox" data-scene="2" aria-label="Image 2 faite"><div class="scene-num">2.</div>
+    <div><div class="scene-desc">La proue fend la vague</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Au ras de l’eau : la proue fonce vers la caméra, la vague explose en gerbe dorée, les voiles passent au-dessus de nous.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-sea-golden.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png">
+    <img src="../seedance-refs/bg-sea-golden.png" alt="" loading="lazy"><b>Image 2</b><span>Mer dorée (lumière et style)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 2 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Mer dorée (lumière et style)
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Contre-plongée spectaculaire au ras de l’eau, la caméra touchant presque les vagues. La proue du navire aux voiles rouges fonce droit vers le spectateur et fend une grosse vague ; une immense couronne d’écume jaillit, chaque gouttelette brillant dans le contre-jour doré. La figure de proue sculptée et le beaupré passent au-dessus de la caméra, les voiles rouges s’élèvent haut contre un ciel lumineux, cordages tendus. Halo de soleil derrière le mât de misaine. Impression de vitesse et de puissance.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — golden sea (light and style)
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Dramatic water-level low angle, the camera almost touching the waves. The bow of the red-sailed ship charges straight toward the viewer and splits a big wave; a huge crown of spray bursts up, every droplet glowing in the golden backlight. The carved figurehead and the bowsprit point over the camera, the red sails tower above against a glowing sky, ropes taut. Sun flare behind the foremast. Feeling of speed and power.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-3">
+  <div class="scene-header"><input type="checkbox" data-scene="3" aria-label="Image 3 faite"><div class="scene-num">3.</div>
+    <div><div class="scene-desc">Le capitaine dévoilé</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> La voile qui masque le premier plan s’envole sous le vent : Barbe-Grise apparaît en contre-jour, puis se tourne vers nous avec un grand sourire.</div>
+    <div class="use">Avec la planche 0a, joindre aussi la planche (Barbe-Grise en pied, sans Pi).</div></div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 1</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 2</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 3 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Barbe-Grise (buste, Pi sur l’épaule)
+Image 2 — Le navire aux voiles rouges
+
+Le capitaine Barbe-Grise (Image 1) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+Le navire (Image 2) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Sur la proue du navire, au coucher du soleil. Au premier plan, une immense voile rouge ondule au vent, floue, et cache la moitié gauche de l’image. Dans la moitié droite dévoilée, le capitaine Barbe-Grise se tient au bastingage de la proue, vu de dos et de trois-quarts, une main sur un cordage, le regard vers l’horizon, en silhouette contre le soleil bas, avec un liseré doré éclatant sur les tresses de sa barbe, la plume rouge et les pans du manteau qui volent au vent. Pi n’est PAS sur son épaule dans cette image. La mer scintille devant lui. Mystérieux, héroïque, une révélation sur le point d’arriver.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Captain Greybeard (bust, Pi on his shoulder)
+Image 2 — the red-sailed ship
+
+Captain Greybeard (Image 1): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+The ship (Image 2): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+On the bow of the ship, at sunset. In the foreground, a huge red sail ripples in the wind, out of focus, and hides the left half of the frame. In the revealed right half, Captain Greybeard stands at the bow rail, seen from behind in three-quarter view, one hand on a rope, gazing at the horizon, silhouetted against the low sun with a brilliant golden rim light on his beard braids, red feather and coat tails blowing in the wind. Pi is NOT on his shoulder in this image. The sea glitters ahead. Mysterious, heroic, a reveal about to happen.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-4">
+  <div class="scene-header"><input type="checkbox" data-scene="4" aria-label="Image 4 faite"><div class="scene-num">4.</div>
+    <div><div class="scene-desc">L’apparition de Pi</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Pi jaillit du soleil, plonge vers la caméra dans une traînée d’étincelles, puis remonte et vire vers le capitaine.</div>
+    <div class="use">Avec la planche 0c, joindre aussi la planche (Pi en vol).</div></div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" alt="" loading="lazy"><b>Image 1</b><span>Pi, ailes ouvertes</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" alt="" loading="lazy"><b>Image 2</b><span>Pi qui montre de l’aile</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 3</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 4 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Pi, ailes ouvertes
+Image 2 — Pi qui montre de l’aile
+Image 3 — Barbe-Grise (buste, Pi sur l’épaule)
+
+Pi le perroquet (Image 1) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+Le capitaine Barbe-Grise (Image 3) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+
+Pi le perroquet jaillit du soleil éclatant et vole droit vers le spectateur, ailes grandes ouvertes et plumes déployées en éventail, bec ouvert dans un cri joyeux. Une traînée d’étincelles dorées et deux ou trois plumes détachées tourbillonnent derrière lui ; le soleil forme un halo rayonnant autour de sa silhouette. En bas, petit dans l’image, le capitaine Barbe-Grise se tient au bastingage de la proue, le bras levé vers Pi, en riant, avec les voiles rouges et la mer derrière. Magique, joyeux, une entrée de héros.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Pi, wings open
+Image 2 — Pi pointing with his wing
+Image 3 — Captain Greybeard (bust, Pi on his shoulder)
+
+Pi the parrot (Image 1): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+Captain Greybeard (Image 3): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+
+Pi the parrot bursts out of the blazing sun, flying straight toward the viewer, wings spread wide and feathers fanned, beak open in a joyful squawk. A trail of golden sparkles and two or three loose feathers swirl behind him; the sun forms a radiant halo around his silhouette. Below, small in the frame, Captain Greybeard stands at the bow rail with his arm raised toward Pi, laughing, red sails and sea behind. Magical, joyful, a hero's entrance.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-5">
+  <div class="scene-header"><input type="checkbox" data-scene="5" aria-label="Image 5 faite"><div class="scene-num">5.</div>
+    <div><div class="scene-desc">Barbe-Grise et Pi : « Ohé, moussaillon ! »</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Pi se pose sur l’épaule, Barbe-Grise salue la caméra et lance sa réplique.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 1</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 2</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 5 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Barbe-Grise (buste, Pi sur l’épaule)
+Image 2 — Le navire aux voiles rouges
+
+Le capitaine Barbe-Grise (Image 1) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+Pi le perroquet (Image 1) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+Plan rapproché sur la proue, coucher de soleil chaud. Le capitaine Barbe-Grise, exactement comme sur l’Image 1, salue le spectateur de la main droite avec un grand rire accueillant, les yeux plissés. Pi vient de se poser sur son épaule gauche, ailes encore entrouvertes, plumes ébouriffées par l’atterrissage. Derrière eux, les voiles rouges brillent en contre-jour et la mer miroite, floue ; quelques étincelles dorées laissées par le vol de Pi flottent encore dans l’air. Chaleureux, accueillant, comme pour saluer un nouveau marin.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Captain Greybeard (bust, Pi on his shoulder)
+Image 2 — the red-sailed ship
+
+Captain Greybeard (Image 1): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+Pi the parrot (Image 1): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+Medium close-up on the bow, warm sunset. Captain Greybeard, exactly as in Image 1, waves his right hand at the viewer with a huge welcoming laugh, eyes crinkled. Pi has just landed on his left shoulder, wings still half open, feathers ruffled by the landing. Behind them, the red sails glow with backlight and the sea shimmers out of focus; a few golden sparkles from Pi's flight still float in the air. Warm, welcoming, as if greeting a new sailor.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-6">
+  <div class="scene-header"><input type="checkbox" data-scene="6" aria-label="Image 6 faite"><div class="scene-num">6.</div>
+    <div><div class="scene-desc">Le jeune capitaine prend la barre</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> L’enfant tourne la barre d’un geste décidé, Barbe-Grise pointe l’horizon, le navire vire.</div>
+    <div class="use">Avec les planches 0b et 0d, les joindre aussi. Variante : avatar d (tresse) ou b, voir les idées en plus.</div></div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" alt="" loading="lazy"><b>Image 1</b><span>Jeune capitaine : visage et tricorne</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" alt="" loading="lazy"><b>Image 2</b><span>Jeune capitaine : corps en pied</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 3</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 4</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 6 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Jeune capitaine : visage et tricorne
+Image 2 — Jeune capitaine : corps en pied
+Image 3 — Barbe-Grise (buste, Pi sur l’épaule)
+Image 4 — Le navire aux voiles rouges
+
+Le jeune capitaine (visage : Image 1, corps : Image 2) : un enfant pirate de 10 ans aux cheveux bruns en bataille, aux grands yeux marron et aux taches de rousseur, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, long manteau bleu marine bordé d’or à boutons de laiton, chemise crème à jabot, baudrier de cuir brun, ceinture rouge, pantalon brun foncé, hautes bottes brunes.
+Le capitaine Barbe-Grise (Image 3) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+Le navire (Image 4) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Contre-plongée héroïque sur le gaillard d’arrière. Le jeune capitaine empoigne à deux mains la grande barre en bois, menton levé, sourire décidé, le manteau et la plume rouge claquant au vent. Juste derrière lui, le capitaine Barbe-Grise se penche et tend tout le bras vers l’horizon, Pi sur l’épaule. Au-dessus d’eux, les voiles rouges gonflées de vent remplissent le ciel, traversées par la lumière dorée. Devant, au-delà de la proue, une île tropicale brille dans la brume. L’enfant est le héros de l’image.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — young captain, face and tricorne
+Image 2 — young captain, full body
+Image 3 — Captain Greybeard (bust, Pi on his shoulder)
+Image 4 — the red-sailed ship
+
+The young captain (face: Image 1, body: Image 2): a 10-year-old pirate kid with tousled brown hair, big brown eyes and freckles, navy tricorne with gold trim and a big red feather over a red bandana, long navy coat with gold trim and brass buttons, cream ruffled shirt, brown leather bandolier, red sash, dark brown trousers, tall brown boots.
+Captain Greybeard (Image 3): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+The ship (Image 4): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Heroic low angle on the quarterdeck. The young captain grips the big wooden ship's wheel with both hands, chin up, determined grin, coat and red feather snapping in the wind. Just behind him, Captain Greybeard leans in and points his whole arm toward the horizon, Pi on his shoulder. Above them, the red sails fill the sky, full of wind, with golden light pouring through them. Ahead, past the bow, a tropical island glows in the haze. The kid is the hero of the frame.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-7">
+  <div class="scene-header"><input type="checkbox" data-scene="7" aria-label="Image 7 faite"><div class="scene-num">7.</div>
+    <div><div class="scene-desc">Le Kraken surgit</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> La mer se soulève, les tentacules jaillissent autour du navire, le Kraken ouvre de grands yeux grognons.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/boss-kraken.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png">
+    <img src="../seedance-refs/boss-kraken.png" alt="" loading="lazy"><b>Image 1</b><span>Le Kraken</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 2</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-storm.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-storm.png">
+    <img src="../seedance-refs/bg-storm.png" alt="" loading="lazy"><b>Image 3</b><span>Mer d’orage</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-storm.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 7 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le Kraken
+Image 2 — Le navire aux voiles rouges
+Image 3 — Mer d’orage
+
+Le Kraken (Image 1) : kraken géant violet de dessin animé aux grands yeux ronds sympathiques, tricorne pirate noir orné d’une roue de gouvernail dorée et bandana rouge, tentacules enroulés à ventouses orange ; grognon mais drôle, jamais effrayant.
+Le navire (Image 2) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Mer d’orage sous des nuages violets et orange comme sur l’Image 3, pluie oblique, un éclair au loin. Le Kraken jaillit des vagues juste à côté du navire aux voiles rouges, trois fois plus haut que le grand mât, l’eau ruisselant de sa tête et de son chapeau. Des tentacules géants s’enroulent autour du navire des deux côtés et l’encadrent. Le Kraken fait une moue grognonne et comique, plus drôle qu’effrayante. Caméra basse au ras des vagues, énormes éclaboussures au premier plan. Échelle épique.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the kraken
+Image 2 — the red-sailed ship
+Image 3 — stormy sea
+
+The kraken (Image 1): giant purple cartoon kraken with big round friendly eyes, a black pirate tricorne with a gold ship's-wheel emblem and a red bandana, curling tentacles with orange suckers; grumpy but funny, never scary.
+The ship (Image 2): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Stormy sea under purple and orange clouds like Image 3, rain slanting, a lightning bolt in the distance. The kraken erupts from the waves right beside the red-sailed ship, towering three times higher than the main mast, water cascading off its head and hat. Giant tentacles curl up around the ship on both sides, framing it. The kraken wears a grumpy, comic frown, more funny than frightening. Low camera angle from the waves, huge splashes in the foreground. Epic scale.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-8">
+  <div class="scene-header"><input type="checkbox" data-scene="8" aria-label="Image 8 faite"><div class="scene-num">8.</div>
+    <div><div class="scene-desc">Touché !</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Le canon tire, le boulet rebondit sur le chapeau du Kraken dans une gerbe d’étincelles, le Kraken coule pour de rire.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" alt="" loading="lazy"><b>Image 1</b><span>Jeune capitaine : visage et tricorne</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" alt="" loading="lazy"><b>Image 2</b><span>Jeune capitaine : corps en pied</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/boss-kraken.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png">
+    <img src="../seedance-refs/boss-kraken.png" alt="" loading="lazy"><b>Image 3</b><span>Le Kraken</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 4</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 8 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Jeune capitaine : visage et tricorne
+Image 2 — Jeune capitaine : corps en pied
+Image 3 — Le Kraken
+Image 4 — Le navire aux voiles rouges
+
+Le jeune capitaine (visage : Image 1, corps : Image 2) : un enfant pirate de 10 ans aux cheveux bruns en bataille, aux grands yeux marron et aux taches de rousseur, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, long manteau bleu marine bordé d’or à boutons de laiton, chemise crème à jabot, baudrier de cuir brun, ceinture rouge, pantalon brun foncé, hautes bottes brunes.
+Le Kraken (Image 3) : kraken géant violet de dessin animé aux grands yeux ronds sympathiques, tricorne pirate noir orné d’une roue de gouvernail dorée et bandana rouge, tentacules enroulés à ventouses orange ; grognon mais drôle, jamais effrayant.
+Le navire (Image 4) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Sur le pont trempé, dans la tempête. Au premier plan, le jeune capitaine, trempé et souriant, vient de tirer le cordon d’un canon de laiton : une gerbe de flammes orange et de fumée blanche jaillit vers le Kraken. Le boulet vole vers le Kraken à l’arrière-plan, qui le regarde en louchant avec une tête comique de « oh oh ». Un éclair illumine la scène en blanc bleuté, les gouttes de pluie scintillent dans le flash. Drôle, triomphant, action de dessin animé, personne n’est blessé.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — young captain, face and tricorne
+Image 2 — young captain, full body
+Image 3 — the kraken
+Image 4 — the red-sailed ship
+
+The young captain (face: Image 1, body: Image 2): a 10-year-old pirate kid with tousled brown hair, big brown eyes and freckles, navy tricorne with gold trim and a big red feather over a red bandana, long navy coat with gold trim and brass buttons, cream ruffled shirt, brown leather bandolier, red sash, dark brown trousers, tall brown boots.
+The kraken (Image 3): giant purple cartoon kraken with big round friendly eyes, a black pirate tricorne with a gold ship's-wheel emblem and a red bandana, curling tentacles with orange suckers; grumpy but funny, never scary.
+The ship (Image 4): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+On the rain-soaked deck in the storm. In the foreground, the young captain, soaked and grinning, has just pulled the cord of a brass cannon: a burst of orange flame and white smoke blasts out toward the kraken. The cannonball flies toward the kraken in the background, which looks at it cross-eyed with a comic &quot;uh-oh&quot; face. Lightning lights the scene blue-white, rain drops glitter in the flash. Fun, triumphant, cartoon action, nobody hurt.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-9">
+  <div class="scene-header"><input type="checkbox" data-scene="9" aria-label="Image 9 faite"><div class="scene-num">9.</div>
+    <div><div class="scene-desc">Pi t’explique</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> Dans la cabine, Pi se tapote le bec, lit le parchemin, puis montre la solution de l’aile en regardant la caméra.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-lit.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-lit.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-lit.png" alt="" loading="lazy"><b>Image 1</b><span>Pi qui lit un parchemin</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-lit.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-montre.png" alt="" loading="lazy"><b>Image 2</b><span>Pi qui montre de l’aile</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-montre.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-hmm.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-hmm.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-hmm.png" alt="" loading="lazy"><b>Image 3</b><span>Pi qui réfléchit</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-hmm.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 9 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Pi qui lit un parchemin
+Image 2 — Pi qui montre de l’aile
+Image 3 — Pi qui réfléchit
+
+Pi le perroquet (Image 1) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+La cabine du capitaine au crépuscule, douillette et chaude. Un grand bureau en bois couvert d’une carte marine sur parchemin, d’une boussole de laiton, d’un encrier avec une plume et d’une petite longue-vue de laiton. Une lanterne luit à gauche de l’image, un hublot rond derrière montre la mer dorée du couchant. Pi se tient sur le bureau, tenant un parchemin déroulé comme sur l’Image 1, et regarde le spectateur avec un sourire gentil et rassurant, prêt à expliquer. Le parchemin ne montre que de légers dessins à l’encre d’un navire et d’étoiles. De fines poussières flottent dans la lumière de la lanterne.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — Pi reading a scroll
+Image 2 — Pi pointing with his wing
+Image 3 — Pi thinking
+
+Pi the parrot (Image 1): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+The captain's cabin at dusk, cosy and warm. A big wooden desk covered with a parchment sea chart, a brass compass, an inkwell with a quill and a small brass spyglass. A lantern glows at frame left, a round porthole behind shows the golden sunset sea. Pi stands on the desk, holding an unrolled parchment scroll as in Image 1, looking at the viewer with a kind, reassuring smile, about to explain. The scroll shows only faint inked drawings of a ship and stars. Soft dust motes float in the lantern light.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-10">
+  <div class="scene-header"><input type="checkbox" data-scene="10" aria-label="Image 10 faite"><div class="scene-num">10.</div>
+    <div><div class="scene-desc">Cap sur l’archipel (plan final)</div>
+    
+    <div class="use"><b>Ensuite dans Seedance :</b> La caméra monte et recule, le navire file vers les îles ; le haut de l’image reste libre pour le titre et le prix.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-sea-golden.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png">
+    <img src="../seedance-refs/bg-sea-golden.png" alt="" loading="lazy"><b>Image 2</b><span>Mer dorée (lumière et style)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/isle-horloge.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png">
+    <img src="../seedance-refs/isle-horloge.png" alt="" loading="lazy"><b>Image 3</b><span>Île de l’horloge</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/assets/isle-jungle.webp" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\assets\isle-jungle.webp">
+    <img src="../../assets/isle-jungle.webp" alt="" loading="lazy"><b>Image 4</b><span>Île de la jungle</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\assets\isle-jungle.webp</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Image 10 · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Mer dorée (lumière et style)
+Image 3 — Île de l’horloge
+Image 4 — Île de la jungle
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Vue aérienne large au coucher du soleil. Le navire aux voiles rouges est petit dans le tiers inférieur de l’image et vogue vers un archipel de nombreuses petites îles tropicales éparpillées sur une mer dorée, lumière comme sur l’Image 2 ; l’une porte une tour d’horloge en pierre comme sur l’Image 3, une autre une jungle luxuriante comme sur l’Image 4. Un long sillage blanc suit le navire. Les 40 % du haut de l’image sont un ciel lumineux et dégagé aux dégradés chauds et doux, sans oiseau ni nuage qui le traverse, laissé vide pour un titre. Majestueux, paisible, une invitation à l’aventure.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — golden sea (light and style)
+Image 3 — clock-tower island
+Image 4 — jungle island
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Wide aerial view at sunset. The red-sailed ship is small in the lower third of the frame, sailing toward an archipelago of many small tropical islands scattered across a golden sea, light as in Image 2; one has a stone clock tower like Image 3, another a lush jungle like Image 4. A long white wake trails behind the ship. The upper 40 percent of the frame is clean glowing sky with soft warm gradients, no birds, no clouds crossing it, kept empty for a title. Majestic, peaceful, an invitation to adventure.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+
+<h2>Idées en plus</h2>
+<p class="intro">D’autres choix pour ouvrir, faire une transition ou finir : à piocher selon les scripts.</p>
+<section class="scene" id="img-A">
+  <div class="scene-header"><input type="checkbox" data-scene="A" aria-label="Image A faite"><div class="scene-num">A.</div>
+    <div><div class="scene-desc">Du cahier à l’océan</div>
+    <div class="pitch">Pour les parents : les devoirs deviennent l’aventure. Un cahier d’écolier sur un bureau, la marge se change en vagues et le navire sort de la page. Ouverture très forte pour le script « Encore un écran ? ».</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> Les lignes du cahier ondulent et deviennent des vagues ; le petit navire sort de la page et grandit.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-sea-golden.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png">
+    <img src="../seedance-refs/bg-sea-golden.png" alt="" loading="lazy"><b>Image 2</b><span>Mer dorée (lumière et style)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée A · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Mer dorée (lumière et style)
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Le bureau d’un enfant dans une chambre chaleureuse à l’heure dorée, le soleil entre par une fenêtre. Un cahier d’écolier français ouvert aux pages à lignes bleues, un crayon et une gomme à côté. La magie opère : les lignes bleues de la page ondulent et deviennent de vraies vagues turquoise qui débordent du bureau, et un minuscule navire aux voiles rouges, comme sur l’Image 1, sort de la page sur ces vagues, voiles gonflées, en laissant un petit sillage d’écume. Les griffonnages de chiffres au crayon sur la page sont flous et illisibles. Des étincelles dorées flottent au-dessus du cahier. Émerveillement et quotidien mêlés.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — golden sea (light and style)
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+A child's desk in a warm bedroom at golden hour, sunlight through a window. An open French school notebook with blue lined pages, a pencil and an eraser beside it. Magic is happening: the blue lines of the page ripple and turn into real turquoise waves spilling over the edge of the desk, and a tiny red-sailed ship, like Image 1, sails out of the page on them, sails full, leaving a little wake of foam. Pencil doodles of numbers on the page are blurred and unreadable. Golden sparkles float above the notebook. Wonder and everyday life mixed.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-B">
+  <div class="scene-header"><input type="checkbox" data-scene="B" aria-label="Image B faite"><div class="scene-num">B.</div>
+    <div><div class="scene-desc">La bouteille à la mer</div>
+    <div class="pitch">Une invitation : la bouteille arrive vers la caméra, s’ouvre, la carte de l’archipel se déroule. Bon raccord vers le screencast de la carte.</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> La bouteille flotte vers nous, le bouchon saute, le parchemin se déroule et laisse s’échapper des étincelles.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-sea-golden.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png">
+    <img src="../seedance-refs/bg-sea-golden.png" alt="" loading="lazy"><b>Image 1</b><span>Mer dorée (lumière et style)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-sea-golden.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 2</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée B · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Mer dorée (lumière et style)
+Image 2 — Le navire aux voiles rouges
+
+Le navire (Image 2) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Gros plan au ras de l’eau au coucher du soleil. Une bouteille de verre bouchée, contenant une carte sur parchemin roulée et nouée d’un ruban rouge, flotte vers le spectateur sur de douces vagues turquoise, en brillant doucement de l’intérieur. Des reflets de soleil dansent autour d’elle. Loin derrière, flou, le navire aux voiles rouges de l’Image 2 vogue à l’horizon. Intime, mystérieux, une invitation.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — golden sea (light and style)
+Image 2 — the red-sailed ship
+
+The ship (Image 2): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Water-level close-up at sunset. A glass bottle with a cork, a rolled parchment map tied with a red ribbon inside, floats toward the viewer on gentle turquoise waves, glowing softly from within. Sun glitter dances around it. Far behind, out of focus, the red-sailed ship of Image 2 sails on the horizon. Intimate, mysterious, an invitation.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-C">
+  <div class="scene-header"><input type="checkbox" data-scene="C" aria-label="Image C faite"><div class="scene-num">C.</div>
+    <div><div class="scene-desc">À travers les nuages</div>
+    <div class="pitch">Autre ouverture : la caméra plonge dans un trou de nuages et découvre tout l’archipel d’un coup. Effet « waouh » garanti, et les 15 îles sont visibles.</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> La caméra traverse les nuages en piqué ; l’archipel et le navire apparaissent en dessous.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/port-base.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\port-base.png">
+    <img src="../seedance-refs/port-base.png" alt="" loading="lazy"><b>Image 1</b><span>Le port vu du ciel</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\port-base.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/isle-horloge.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png">
+    <img src="../seedance-refs/isle-horloge.png" alt="" loading="lazy"><b>Image 2</b><span>Île de l’horloge</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\isle-horloge.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/assets/isle-jungle.webp" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\assets\isle-jungle.webp">
+    <img src="../../assets/isle-jungle.webp" alt="" loading="lazy"><b>Image 3</b><span>Île de la jungle</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\assets\isle-jungle.webp</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 4</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée C · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le port vu du ciel
+Image 2 — Île de l’horloge
+Image 3 — Île de la jungle
+Image 4 — Le navire aux voiles rouges
+
+Le navire (Image 4) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Vue à couper le souffle depuis très haut au-dessus d’une mer de nuages dorés au coucher du soleil. Au centre, une large ouverture ronde dans les nuages dévoile, très bas, une mer turquoise parsemée d’une quinzaine de petites îles tropicales de formes différentes : une île portuaire comme sur l’Image 1, une île à tour d’horloge comme sur l’Image 2, une île de jungle comme sur l’Image 3, des atolls de sable et des îlots rocheux. Le minuscule navire aux voiles rouges de l’Image 4 navigue entre elles en laissant un sillage blanc. Des rayons de lumière descendent par l’ouverture. Vertige et émerveillement.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the harbour island from above
+Image 2 — clock-tower island
+Image 3 — jungle island
+Image 4 — the red-sailed ship
+
+The ship (Image 4): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Breathtaking view from high above a sea of golden sunset clouds. In the centre, a wide round opening in the clouds reveals, far below, a turquoise sea dotted with about fifteen small tropical islands of different shapes: a harbour island like Image 1, a clock-tower island like Image 2, a jungle island like Image 3, sandy atolls and rocky islets. The tiny red-sailed ship of Image 4 sails between them, leaving a white wake. Light rays pour down through the opening. Vertigo and wonder.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-D">
+  <div class="scene-header"><input type="checkbox" data-scene="D" aria-label="Image D faite"><div class="scene-num">D.</div>
+    <div><div class="scene-desc">Nuit d’étoiles et mer phosphorescente</div>
+    <div class="pitch">Version nocturne du plan final, très spectaculaire et apaisante : parfaite pour l’argument « une session courte, puis au lit ».</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> Le navire glisse, le sillage s’illumine en turquoise, une étoile filante traverse le ciel.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-hmm.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-hmm.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-hmm.png" alt="" loading="lazy"><b>Image 2</b><span>Pi qui réfléchit</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-hmm.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée D · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Pi qui réfléchit
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+Pi le perroquet (Image 2) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+Nuit calme en mer sous un ciel plein d’étoiles et une douce voie lactée. Le navire aux voiles rouges glisse sur une eau bleu-noir, ses lanternes brillant d’un orange chaud ; son sillage et la crête des petites vagues luisent d’une phosphorescence turquoise vive. Pi est assis sur une lanterne à la poupe, les yeux mi-clos, endormi et content. La moitié haute de l’image est un ciel étoilé avec une seule étoile filante, dégagé par ailleurs pour un titre. Paisible, magique, une ambiance de bonne nuit.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — Pi thinking
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+Pi the parrot (Image 2): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+Calm night at sea under a sky full of stars and a soft milky way. The red-sailed ship glides across black-blue water, its lanterns glowing warm orange; its wake and the crests of the small waves shine with bright turquoise bioluminescence. Pi sits on a lantern at the stern, eyes half closed, sleepy and content. The upper half of the frame is a starry sky with one shooting star, otherwise clear for a title. Peaceful, magical, a goodnight feeling.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-E">
+  <div class="scene-header"><input type="checkbox" data-scene="E" aria-label="Image E faite"><div class="scene-num">E.</div>
+    <div><div class="scene-desc">Sous la surface : l’œil du Kraken</div>
+    <div class="pitch">Transition vers le boss : vue sous l’eau, le navire en ombre chinoise au-dessus, l’œil du Kraken qui cligne. Drôle et intrigant.</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> L’œil cligne, des bulles montent, un tentacule s’enroule doucement vers la coque.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/boss-kraken.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png">
+    <img src="../seedance-refs/boss-kraken.png" alt="" loading="lazy"><b>Image 1</b><span>Le Kraken</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\boss-kraken.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 2</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée E · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le Kraken
+Image 2 — Le navire aux voiles rouges
+
+Le Kraken (Image 1) : kraken géant violet de dessin animé aux grands yeux ronds sympathiques, tricorne pirate noir orné d’une roue de gouvernail dorée et bandana rouge, tentacules enroulés à ventouses orange ; grognon mais drôle, jamais effrayant.
+Le navire (Image 2) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Vue sous-marine vers le haut. Des faisceaux de soleil doré traversent l’eau turquoise depuis la surface, où flotte la silhouette sombre de la coque du navire aux voiles rouges. Au premier plan, l’énorme œil rond et sympathique du Kraken violet de l’Image 1, le bord de son chapeau tout juste visible, guette le navire d’un air malicieux. Un tentacule à ventouses orange s’enroule doucement vers le haut ; des bulles et de petits poissons tourbillonnent autour. Suspense joueur, pas effrayant.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the kraken
+Image 2 — the red-sailed ship
+
+The kraken (Image 1): giant purple cartoon kraken with big round friendly eyes, a black pirate tricorne with a gold ship's-wheel emblem and a red bandana, curling tentacles with orange suckers; grumpy but funny, never scary.
+The ship (Image 2): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Underwater view looking up. Shafts of golden sunlight pierce the turquoise water from the surface, where the dark silhouette of the red-sailed ship's hull floats. In the foreground, the huge round friendly eye of the purple kraken of Image 1, its hat brim just visible, peeks up at the ship with a mischievous look. A tentacle with orange suckers curls gently upward; bubbles and small fish swirl around. Playful suspense, not scary.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-F">
+  <div class="scene-header"><input type="checkbox" data-scene="F" aria-label="Image F faite"><div class="scene-num">F.</div>
+    <div><div class="scene-desc">La tempête s’apaise</div>
+    <div class="pitch">Métaphore de l’erreur expliquée : après la tempête, la lumière revient, un arc-en-ciel, Pi s’ébroue. Raccord idéal avec « Pi t’explique ».</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> Les nuages s’ouvrent, les rayons balaient la mer, Pi secoue ses plumes mouillées.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 1</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" alt="" loading="lazy"><b>Image 2</b><span>Pi, ailes ouvertes</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/bg-storm.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-storm.png">
+    <img src="../seedance-refs/bg-storm.png" alt="" loading="lazy"><b>Image 3</b><span>Mer d’orage</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\bg-storm.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée F · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Le navire aux voiles rouges
+Image 2 — Pi, ailes ouvertes
+Image 3 — Mer d’orage
+
+Le navire (Image 1) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+Pi le perroquet (Image 2) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+Juste après une tempête. Des nuages violets sombres comme sur l’Image 3 se déchirent, et de larges rayons de soleil doré balaient la mer qui se calme. Un arc-en-ciel éclatant s’arrondit au-dessus du navire aux voiles rouges, dont les voiles et le pont mouillés brillent. Au premier plan, sur le bastingage, Pi s’ébroue dans une gerbe de gouttelettes scintillantes, les yeux plissés, heureux. Soulagement, espoir, chaleur après l’orage.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — the red-sailed ship
+Image 2 — Pi, wings open
+Image 3 — stormy sea
+
+The ship (Image 1): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+Pi the parrot (Image 2): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+Just after a storm. Dark purple clouds like Image 3 are breaking apart, and broad rays of golden sunlight sweep across the calming sea. A bright rainbow arches over the red-sailed ship, whose wet sails and deck shine. In the foreground on the ship's rail, Pi shakes the water off his feathers in a spray of glittering droplets, eyes squeezed shut, happy. Relief, hope, warmth after the storm.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-G">
+  <div class="scene-header"><input type="checkbox" data-scene="G" aria-label="Image G faite"><div class="scene-num">G.</div>
+    <div><div class="scene-desc">Le trésor sur la plage</div>
+    <div class="pitch">La récompense : le jeune capitaine ouvre le coffre, la lumière dorée éclaire son visage. Pour les vidéos destinées aux enfants.</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> Le couvercle s’ouvre, l’or déborde, l’enfant saute de joie.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/tetes/capt-a.png" alt="" loading="lazy"><b>Image 1</b><span>Jeune capitaine : visage et tricorne</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/corps/capt-body-a.png" alt="" loading="lazy"><b>Image 2</b><span>Jeune capitaine : corps en pied</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-a.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Documents/Codex/2026-10-14/referenced-chatgpt-conversation-this-is-an/outputs/archipel-indispensables/chest-open.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Documents\Codex\2026-10-14\referenced-chatgpt-conversation-this-is-an\outputs\archipel-indispensables\chest-open.png">
+    <img src="file:///C:/Users/p.rouby/Documents/Codex/2026-10-14/referenced-chatgpt-conversation-this-is-an/outputs/archipel-indispensables/chest-open.png" alt="" loading="lazy"><b>Image 3</b><span>Coffre ouvert</span><code>C:\Users\p.rouby\Documents\Codex\2026-10-14\referenced-chatgpt-conversation-this-is-an\outputs\archipel-indispensables\chest-open.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png">
+    <img src="personnage-capitaine/3-pi-perroquet/guide-perroquet-bravo.png" alt="" loading="lazy"><b>Image 4</b><span>Pi, ailes ouvertes</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\3-pi-perroquet\guide-perroquet-bravo.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée G · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Jeune capitaine : visage et tricorne
+Image 2 — Jeune capitaine : corps en pied
+Image 3 — Coffre ouvert
+Image 4 — Pi, ailes ouvertes
+
+Le jeune capitaine (visage : Image 1, corps : Image 2) : un enfant pirate de 10 ans aux cheveux bruns en bataille, aux grands yeux marron et aux taches de rousseur, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, long manteau bleu marine bordé d’or à boutons de laiton, chemise crème à jabot, baudrier de cuir brun, ceinture rouge, pantalon brun foncé, hautes bottes brunes.
+Pi le perroquet (Image 4) : petit perroquet joyeux à la tête rouge vif, au corps vert, aux plumes d’ailes bleues, jaunes et vertes à bouts rouges, minuscule tricorne noir bordé d’or avec une plume rouge, bandana rouge, petit pendentif boussole en laiton sur une lanière de cuir, grands yeux ronds, bec sombre et recourbé.
+
+Une petite plage tropicale à l’heure dorée, sable blanc, palmiers, eau turquoise. Le jeune capitaine est agenouillé derrière le coffre au trésor ouvert de l’Image 3, qui déborde de doublons d’or et de pierres rouges et bleues ; une lumière dorée et chaude venue du coffre éclaire son visage émerveillé par en dessous. Pi se pose sur le bord du couvercle, ailes ouvertes comme sur l’Image 4. Des pièces scintillent dans le sable. Joie pure et récompense.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — young captain, face and tricorne
+Image 2 — young captain, full body
+Image 3 — open chest
+Image 4 — Pi, wings open
+
+The young captain (face: Image 1, body: Image 2): a 10-year-old pirate kid with tousled brown hair, big brown eyes and freckles, navy tricorne with gold trim and a big red feather over a red bandana, long navy coat with gold trim and brass buttons, cream ruffled shirt, brown leather bandolier, red sash, dark brown trousers, tall brown boots.
+Pi the parrot (Image 4): small cheerful parrot with a bright red head, green body, blue, yellow and green wing feathers with red tips, tiny black tricorne with gold trim and a red feather, red bandana, small brass compass pendant on a leather strap, big round eyes, dark curved beak.
+
+A small tropical beach at golden hour, white sand, palm trees, turquoise water. The young captain kneels behind the open treasure chest of Image 3, overflowing with gold doubloons and red and blue gems; warm golden light from inside the chest lights his amazed face from below. Pi lands on the edge of the lid, wings spread as in Image 4. Coins sparkle in the sand. Pure joy and reward.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+<section class="scene" id="img-H">
+  <div class="scene-header"><input type="checkbox" data-scene="H" aria-label="Image H faite"><div class="scene-num">H.</div>
+    <div><div class="scene-desc">Une jeune capitaine à la barre</div>
+    <div class="pitch">Variante du plan 6 avec l’avatar d (tresse brune, manteau moutarde) : montrer que le jeu s’adresse aux filles comme aux garçons. On peut faire de même avec l’avatar b.</div>
+    <div class="use"><b>Ensuite dans Seedance :</b> Comme le plan 6 : elle tourne la barre, Barbe-Grise pointe l’horizon.</div>
+    </div></div>
+  <div class="refs"><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/tetes/capt-d.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-d.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/tetes/capt-d.png" alt="" loading="lazy"><b>Image 1</b><span>Jeune capitaine, avatar d (tresse)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\tetes\capt-d.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/2-jeune-capitaine/corps/capt-body-d.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-d.png">
+    <img src="personnage-capitaine/2-jeune-capitaine/corps/capt-body-d.png" alt="" loading="lazy"><b>Image 2</b><span>Avatar d : corps en pied</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\2-jeune-capitaine\corps\capt-body-d.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/com/personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png">
+    <img src="personnage-capitaine/1-barbe-grise/barbe-grise-buste-avec-pi.png" alt="" loading="lazy"><b>Image 3</b><span>Barbe-Grise (buste, Pi sur l’épaule)</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\com\personnage-capitaine\1-barbe-grise\barbe-grise-buste-avec-pi.png</code></a><a class="ref" href="file:///C:/Users/p.rouby/Desktop/Moussaillon/ecole-moussaillon.github.io/design/seedance-refs/ship-player-3.png" target="_blank" rel="noopener" title="C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png">
+    <img src="../seedance-refs/ship-player-3.png" alt="" loading="lazy"><b>Image 4</b><span>Le navire aux voiles rouges</span><code>C:\Users\p.rouby\Desktop\Moussaillon\ecole-moussaillon.github.io\design\seedance-refs\ship-player-3.png</code></a></div>
+  <div class="prompt-block">
+    <div class="prompt-label"><span>Idée H · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Images jointes :
+Image 1 — Jeune capitaine, avatar d (tresse)
+Image 2 — Avatar d : corps en pied
+Image 3 — Barbe-Grise (buste, Pi sur l’épaule)
+Image 4 — Le navire aux voiles rouges
+
+Le capitaine Barbe-Grise (Image 3) : vieux pirate jovial et trapu, joues roses, sourcils blancs broussailleux, longue barbe gris-blanc tressée avec des perles dorées et une petite ancre dorée, tricorne bleu marine bordé d’or avec une grande plume rouge sur un bandana rouge, manteau bleu marine à boutons de laiton et broderies dorées, chemise crème à jabot, baudrier de cuir brun à grosse boucle de laiton, large ceinture rouge.
+Le navire (Image 4) : trois-mâts pirate en bois aux voiles rouge vif, coque de bois sombre à liserés et sculptures dorés, pavillon noir à tête de mort au grand mât, petites flammes rouges, canons de laiton le long du flanc.
+
+Contre-plongée héroïque sur le gaillard d’arrière. La jeune capitaine des Images 1 et 2, une fille de 10 ans à la longue tresse brune, avec exactement le même visage, le même chapeau et le même manteau moutarde que les références, empoigne à deux mains la grande barre en bois, menton levé, sourire décidé, la tresse et le manteau volant au vent. Juste derrière elle, le capitaine Barbe-Grise se penche et montre l’horizon, Pi sur l’épaule. Au-dessus d’eux, les voiles rouges gonflées de vent et la lumière dorée ; devant, une île tropicale qui brille. Elle est l’héroïne de l’image.
+
+Style : rendu de long métrage d’animation 3D haut de gamme, façon peinture, identique aux références jointes : textures chaleureuses peintes à la main, contours dorés doux, formes rondes et amicales, un film d’aventure familial pour enfants de 6 à 10 ans. Lumière cinématographique spectaculaire : fort contre-jour d’heure dorée, rayons de lumière volumétriques, eau scintillante, brume atmosphérique, perspective profonde en plusieurs plans. Palette : mer turquoise, crème parchemin, or laiton, bleu marine, rouge pirate.
+Les personnages gardent exactement les visages, proportions, costumes et couleurs des références. Aucun personnage en plus. Amical, jamais effrayant, aucune arme pointée sur quelqu’un.
+Format : vertical 9:16, le sujet principal dans la zone centrale pour pouvoir recadrer. Aucun texte, aucune lettre, aucun chiffre, aucun logo, aucun filigrane, aucune interface.</pre>
+    <pre class="prompt-en" hidden>Attached images:
+Image 1 — young captain, avatar d (braid)
+Image 2 — avatar d, full body
+Image 3 — Captain Greybeard (bust, Pi on his shoulder)
+Image 4 — the red-sailed ship
+
+Captain Greybeard (Image 3): jovial, stocky elderly pirate, rosy cheeks, bushy white eyebrows, long white-grey braided beard with gold beads and a tiny gold anchor, navy tricorne with gold trim and a big red feather over a red bandana, navy coat with brass buttons and gold embroidery, cream ruffled shirt, brown leather bandolier with a big brass buckle, wide red sash.
+The ship (Image 4): three-masted wooden pirate ship with bright red sails, a dark wooden hull with gold trim and carvings, a black skull flag on the main mast, small red pennants, brass cannons along the side.
+
+Heroic low angle on the quarterdeck. The young captain of Images 1 and 2, a 10-year-old girl with a long brown braid, exactly the same face, hat and mustard coat as the references, grips the big wooden ship's wheel with both hands, chin up, determined grin, braid and coat flying in the wind. Just behind her, Captain Greybeard leans in and points toward the horizon, Pi on his shoulder. Red sails full of wind and golden light above them, a tropical island glowing ahead. She is the hero of the frame.
+
+Style: premium painterly 3D animated-feature look that matches the attached references exactly: warm hand-painted textures, soft golden outlines, rounded friendly shapes, a family adventure film for children aged 6 to 10. Spectacular cinematic lighting: strong golden-hour backlight, volumetric light rays, glittering water, atmospheric haze, deep layered perspective. Palette: turquoise sea, parchment cream, brass gold, navy blue, pirate red.
+Characters keep exactly the faces, proportions, costumes and colours of the references. No extra characters. Friendly, never scary, no weapons pointed at anyone.
+Format: vertical 9:16, the main subject inside the central area so the frame can be cropped. No text, no letters, no numbers, no logo, no watermark, no interface.</pre>
+  </div>
+</section>
+</div>
+<script>
+document.querySelectorAll('.scene input[type="checkbox"]').forEach(cb => {
+  const key = 'moussaillon-images-depart-' + cb.dataset.scene;
+  try { if (localStorage.getItem(key) === '1') { cb.checked = true; cb.closest('.scene').classList.add('done'); } } catch (e) {}
+  cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {} cb.closest('.scene').classList.toggle('done', cb.checked); });
+});
+document.querySelectorAll('.copy-btn').forEach(btn => btn.addEventListener('click', () => {
+  const t = btn.closest('.prompt-block').querySelector('pre.prompt-en').textContent;
+  const done = () => { btn.classList.add('copied'); btn.textContent = 'Copié'; setTimeout(() => { btn.classList.remove('copied'); btn.textContent = 'Copier EN'; }, 1500); };
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(done, () => { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); done(); });
+}));
+</script></body></html>
