@@ -33,7 +33,7 @@ Ce classement est mon jugement de ce qui fait hésiter un parent, puis acheter. 
 ## 2. Les 4 scripts
 
 Sources des images :
-- **SC** : screencast de l'appli, dans `design/com/screencasts/9x16/`. Ceux marqués *(à tourner)* demandent une nouvelle scène dans `tools/screencast.mjs`.
+- **SC** : screencast de l'appli, dans `design/com/screencasts/9x16/`. Ceux marqués demandent une nouvelle scène dans `tools/screencast.mjs`.
 - **IA** : plan Seedance de `design/com/shotlist-seedance.html`.
 
 Durée de voix : environ 2,5 mots par seconde.
@@ -49,8 +49,8 @@ Accroches à tester (3 premières secondes) :
 |---|---|---|---|
 | 0–3 s | IA plan 1 (Barbe-Grise sur le quai) ou SC carte | Encore un écran ? On sait. | Encore un écran ? |
 | 3–9 s | SC bonne-reponse | Sur Moussaillon, votre enfant ne regarde pas : il réfléchit, il répond, il apprend. | Un écran actif, pas passif |
-| 9–15 s | SC parents-duree *(à tourner)* | Une session dure cinq minutes. C'est vous qui réglez la durée, dans l'espace parents. | 5 min par session · réglable |
-| 15–20 s | SC fin-session *(à tourner)* : « Le navire se repose » | Quand c'est fini, le navire se repose. Pas de vidéo suivante, pas de notification. | Pas de notification · pas de lecture auto |
+| 9–15 s | SC parents-duree | Une session dure cinq minutes. C'est vous qui réglez la durée, dans l'espace parents. | 5 min par session · réglable |
+| 15–20 s | SC fin-session : « Le navire se repose » | Quand c'est fini, le navire se repose. Pas de vidéo suivante, pas de notification. | Pas de notification · pas de lecture auto |
 | 20–26 s | SC erreur-pi | Et chaque minute compte : le programme de sa classe, du CP au CM2. | Programme officiel · CP au CM2 |
 | 26–30 s | IA plan 6 + titre | Moussaillon, l'école pirate. | Sans pub · sans achat · sans données |
 
@@ -65,7 +65,7 @@ Accroches à tester :
 |---|---|---|---|
 | 0–4 s | IA plan 3 (le canon et le Kraken) | Les tables de sept, il les révise… à coups de canon. | Réviser en pirate |
 | 4–11 s | SC carte puis SC choix-anglais | Quinze îles : maths, français, anglais, culture générale. Chaque île suit le programme officiel de sa classe, du CP au CM2. | 15 îles · programme officiel |
-| 11–17 s | SC choix-classe *(à tourner)* puis test-capitaine *(à tourner)* | Vous choisissez sa classe, un petit test trouve son niveau, et la difficulté s'adapte toute seule. | Le bon niveau, tout de suite |
+| 11–17 s | SC accueil puis test-capitaine | Vous choisissez sa classe, un petit test trouve son niveau, et la difficulté s'adapte toute seule. | Le bon niveau, tout de suite |
 | 17–26 s | SC erreur-pi puis IA plan 4 (Pi) | Il se trompe ? Pi lui explique. Pas seulement la bonne réponse : souvent, pourquoi la sienne était fausse. | Chaque erreur expliquée |
 | 26–33 s | SC bonne-reponse | La question revient plus tard : le lendemain, puis trois jours après, puis une semaine après. C'est comme ça qu'on retient. | Révisions espacées : J+1, J+3, J+7 |
 | 33–37 s | SC coffre | Et lui, il ne voit qu'une aventure. | Il en redemande |
@@ -79,7 +79,7 @@ Rythme sec : une ligne, une coche, un son (real-sfx).
 |---|---|---|---|
 | 0–4 s | SC carte, floutée | Les jeux pour enfants, vous connaissez : des pubs, des achats, des abonnements. | Pubs ? Achats ? Abonnement ? |
 | 4–6 s | IA plan 1 (Barbe-Grise qui salue) | Moussaillon, c'est l'inverse. | — |
-| 6–16 s | SC parents-tableau *(à tourner)*, puis le jeu | Aucune publicité. Aucun achat dans le jeu. Aucun abonnement. Aucun compte à créer. Aucune donnée collectée. | ✓ 0 pub · ✓ 0 achat intégré · ✓ 0 abonnement · ✓ 0 compte · ✓ 0 donnée |
+| 6–16 s | SC parents-tableau, puis le jeu | Aucune publicité. Aucun achat dans le jeu. Aucun abonnement. Aucun compte à créer. Aucune donnée collectée. | ✓ 0 pub · ✓ 0 achat intégré · ✓ 0 abonnement · ✓ 0 compte · ✓ 0 donnée |
 | 16–22 s | SC coffre | Vous payez une fois, et tout est à vous : quinze îles, du CP au CM2, pour tous vos enfants. | [4,99 €], une seule fois · tout inclus |
 | 22–25 s | IA plan 6 + titre | Moussaillon, l'école pirate. | Un seul paiement · pour toujours |
 
@@ -94,9 +94,9 @@ Accroches à tester :
 | Temps | Image | Voix off | Texte à l'écran |
 |---|---|---|---|
 | 0–4 s | SC bonne-reponse | Vous voulez savoir ce qu'il a vraiment travaillé ? | Ce qu'il a vraiment travaillé |
-| 4–8 s | SC parents-porte *(à tourner)* : la question réservée aux adultes | L'espace parents est protégé par une question pour les grands. | Espace parents protégé |
-| 8–18 s | SC parents-tableau *(à tourner)* : défilement lent | Réussite par notion, compétences acquises, ses dernières erreurs avec la bonne réponse, et ses minutes de jeu sur la semaine. | Progrès · erreurs · temps de jeu |
-| 18–24 s | SC parents-enfants *(à tourner)* | Plusieurs enfants ? Chacun a son navire et sa progression. | Toute la fratrie |
+| 4–8 s | SC parents-porte : la question réservée aux adultes | L'espace parents est protégé par une question pour les grands. | Espace parents protégé |
+| 8–18 s | SC parents-tableau : défilement lent | Réussite par notion, compétences acquises, ses dernières erreurs avec la bonne réponse, et ses minutes de jeu sur la semaine. | Progrès · erreurs · temps de jeu |
+| 18–24 s | SC parents-enfants | Plusieurs enfants ? Chacun a son navire et sa progression. | Toute la fratrie |
 | 24–27 s | IA plan 2 (le jeune capitaine à la barre) | Et ça marche même sans réseau, en voiture ou en vacances. | Fonctionne hors ligne |
 | 27–30 s | IA plan 6 + titre | Moussaillon. Vous gardez la barre. | Sans pub · sans achat · sans données |
 
@@ -106,23 +106,19 @@ Accroches à tester :
 
 ## 3. Ce qu'il reste à produire
 
-- **Screencasts à ajouter** à `tools/screencast.mjs` :
-  - `parents-porte` : la question réservée aux adultes ;
-  - `parents-tableau` : défilement de l'espace parents ;
-  - `parents-duree` : toucher « 10 min » ;
-  - `parents-enfants` : la liste des enfants ;
-  - `fin-session` : « Le navire se repose » ;
-  - `choix-classe` ;
-  - `test-capitaine`.
+- **Screencasts** : faits (14 scènes, en 9:16 et en 16:9). Pour les parents : `accueil` (prénom, portrait, classe), `test-capitaine`, `parents-porte`, `parents-tableau`, `parents-duree`, `parents-enfants` et `fin-session`. L'espace parents y montre un profil de démonstration (statistiques, 3 erreurs typiques, minutes de jeu, trois enfants). Dans `fin-session`, la session est raccourcie à 6 s pour la démonstration.
 - **Plans IA** : les 6 plans de la shotlist suffisent pour ces scripts. Seule la réplique du plan 1 est utile ; les répliques des plans 3 et 4 peuvent rester dans la voix off.
 - **Voix off** : une voix d'adulte posée, qui s'adresse aux parents, et non la voix du capitaine (à générer, par exemple avec ElevenLabs).
 - **Sons** : skill real-sfx, musique du jeu en fond, bas.
 
 ## 4. Décisions pour Pierre
 
-1. **Prix** : l'appli est gratuite aujourd'hui sur l'App Store, et l'achat unique à 4,99 € n'est qu'envisagé. Le script C n'est juste qu'une fois le prix fixé. D'ici là, utilise sa variante « gratuit ».
+1. **Prix** : aujourd'hui, l'appli est **gratuite sur l'App Store** (iOS 2.6), alors que la **fiche Google Play est réglée à 4,99 € en France** (test fermé en cours). Une même vidéo ne peut donc pas dire « un seul paiement de 4,99 € » pour les deux stores. Il y a trois façons de faire :
+   - deux versions du script C, l'une pour iOS (« gratuit »), l'autre pour Android (« 4,99 €, une seule fois ») ;
+   - une version sans montant : « Pas d'abonnement : ce que vous voyez est tout ce qu'il y a » ;
+   - aligner les prix des deux stores avant de diffuser.
 2. **Promesse sur le temps d'écran** : le message « Le navire se repose · à demain » laisse penser à une limite quotidienne. Pourtant, le compteur de session vit en mémoire et repart à zéro quand l'appli redémarre. Pour pouvoir dire « X minutes par jour » dans les vidéos, il faudrait rendre cette limite quotidienne dans `src/app.html` (le fichier de l'autre session). En attendant, les scripts disent « par session ».
 3. **Une version « créateur »** pourrait beaucoup rassurer : Pierre face caméra, « J'ai créé Moussaillon parce que… ». Elle n'a de sens que si tout ce qui y est dit est vrai (parent ou enseignant, par exemple) : à toi de dire.
 4. **Google Play** : n'ajouter le badge qu'une fois l'appli publiée.
 
-Niveau de confiance : **élevé** pour les fonctions de l'appli, vérifiées dans le code et la fiche App Store le 25/11/2026. **Moyen** pour l'ordre des réticences, qui est un jugement et non une étude. **Moyen** pour les références des programmes (BO n° 41 du 31/10/2024 pour le cycle 2, BO n° 16 du 17/04/2025 pour le cycle 3) : elles sont citées dans le code, mais je ne les ai pas revérifiées sur education.gouv.fr dans cette session.
+Niveau de confiance : **élevé** pour les fonctions de l'appli, vérifiées dans le code et la fiche App Store (25/11/2026), puis filmées le 02/12/2026. **Moyen** pour l'ordre des réticences, qui est un jugement et non une étude. **Moyen** pour les références des programmes (BO n° 41 du 31/10/2024 pour le cycle 2, BO n° 16 du 17/04/2025 pour le cycle 3) : elles sont citées dans le code, mais je ne les ai pas revérifiées sur education.gouv.fr dans cette session.
