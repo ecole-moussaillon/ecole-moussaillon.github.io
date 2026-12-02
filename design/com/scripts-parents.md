@@ -16,7 +16,7 @@ Ce classement est mon jugement de ce qui fait hésiter un parent, puis acheter. 
 | 2 | « Encore un écran… » | Un écran **actif et court** : l'enfant réfléchit et répond, il ne fait pas défiler des vidéos. Les sessions durent **5 minutes par défaut**, réglables (5, 10 ou 15 min, ou sans limite), puis « le navire se repose ». Pas de notification, pas de vidéo qui s'enchaîne. | Réglage « Durée d'une session » dans l'espace parents, 5 min par défaut ; aucune notification dans le code. |
 | 3 | « Quand il se trompe, il clique au hasard. » | Chaque erreur est **expliquée** par Pi : la bonne réponse, et la cause précise quand l'erreur est classique (« Tu as additionné au lieu de multiplier »). La question revient deux questions plus tard, puis le lendemain, puis à 3 et à 7 jours. | Fiche « Pas tout à fait ! » ; diagnostic des erreurs ; révisions espacées (1, 3, 7 jours). |
 | 4 | « Encore une appli pleine de pubs et d'achats. » | **Aucune publicité, aucun achat intégré, aucun abonnement.** Les coffres et les équipiers se gagnent en jouant, jamais avec de l'argent. | Fiche App Store ; catégorie Enfants de l'App Store. |
-| 5 | « Et le prix ? » | **Un seul paiement**, puis tout est débloqué, pour toujours. | À confirmer : voir « Décisions », plus bas. |
+| 5 | « Et le prix ? » | **4,99 €, une seule fois**, puis tout est débloqué, pour toujours : pas d'essai qui expire, pas d'abonnement. | Prix retenu par Pierre le 02/12/2026 pour tous les stores (voir « Décisions »). |
 | 6 | « Qu'est-ce qu'ils font de ses données ? » | **Aucun compte, aucune donnée collectée**, rien n'est envoyé à un serveur. La progression reste sur l'appareil. | Politique de confidentialité ; aucun appel réseau sortant dans le code. |
 | 7 | « Je ne sais pas ce qu'il fait dessus. » | Un **espace parents**, protégé par une question réservée aux adultes : réussite par notion, compétences « Je sais… », dernières erreurs (sa réponse et la bonne), minutes de jeu des 7 derniers jours. | Espace parents. |
 | 8 | « Il n'aime pas réviser. » | C'est une aventure : il veut y revenir pour son navire, ses coffres, ses boss. Les révisions ne sont plus une bataille. | Navire, port, équipage, saga. |
@@ -52,7 +52,7 @@ Accroches à tester (3 premières secondes) :
 | 9–15 s | SC parents-duree | Une session dure cinq minutes. C'est vous qui réglez la durée, dans l'espace parents. | 5 min par session · réglable |
 | 15–20 s | SC fin-session : « Le navire se repose » | Quand c'est fini, le navire se repose. Pas de vidéo suivante, pas de notification. | Pas de notification · pas de lecture auto |
 | 20–26 s | SC erreur-pi | Et chaque minute compte : le programme de sa classe, du CP au CM2. | Programme officiel · CP au CM2 |
-| 26–30 s | IA plan 6 + titre | Moussaillon, l'école pirate. | Sans pub · sans achat · sans données |
+| 26–30 s | IA plan 6 + titre | Moussaillon, l'école pirate. 4,99 €, une seule fois. | Sans pub · sans abonnement · 4,99 € une fois |
 
 ### Script B : « Le programme de sa classe » (≈ 40 s) · réticences n° 1, 3 et 8
 
@@ -69,7 +69,7 @@ Accroches à tester :
 | 17–26 s | SC erreur-pi puis IA plan 4 (Pi) | Il se trompe ? Pi lui explique. Pas seulement la bonne réponse : souvent, pourquoi la sienne était fausse. | Chaque erreur expliquée |
 | 26–33 s | SC bonne-reponse | La question revient plus tard : le lendemain, puis trois jours après, puis une semaine après. C'est comme ça qu'on retient. | Révisions espacées : J+1, J+3, J+7 |
 | 33–37 s | SC coffre | Et lui, il ne voit qu'une aventure. | Il en redemande |
-| 37–40 s | IA plan 6 + titre | Moussaillon, l'école pirate. Du CP au CM2. | App Store · [Google Play] |
+| 37–40 s | IA plan 6 + titre | Moussaillon, l'école pirate. Du CP au CM2, 4,99 € une seule fois. | 4,99 € une fois · App Store · Google Play |
 
 ### Script C : « Zéro piège » (≈ 25 s) · réticences n° 4, 5 et 6
 
@@ -80,10 +80,10 @@ Rythme sec : une ligne, une coche, un son (real-sfx).
 | 0–4 s | SC carte, floutée | Les jeux pour enfants, vous connaissez : des pubs, des achats, des abonnements. | Pubs ? Achats ? Abonnement ? |
 | 4–6 s | IA plan 1 (Barbe-Grise qui salue) | Moussaillon, c'est l'inverse. | — |
 | 6–16 s | SC parents-tableau, puis le jeu | Aucune publicité. Aucun achat dans le jeu. Aucun abonnement. Aucun compte à créer. Aucune donnée collectée. | ✓ 0 pub · ✓ 0 achat intégré · ✓ 0 abonnement · ✓ 0 compte · ✓ 0 donnée |
-| 16–22 s | SC coffre | Vous payez une fois, et tout est à vous : quinze îles, du CP au CM2, pour tous vos enfants. | [4,99 €], une seule fois · tout inclus |
+| 16–22 s | SC coffre | Vous payez une fois, quatre euros quatre-vingt-dix-neuf, et tout est à vous : quinze îles, du CP au CM2, pour tous vos enfants. | 4,99 €, une seule fois · tout inclus |
 | 22–25 s | IA plan 6 + titre | Moussaillon, l'école pirate. | Un seul paiement · pour toujours |
 
-Variante tant que l'appli est gratuite : remplacer 16–22 s par « Et c'est gratuit. Pas de version d'essai, pas de surprise. » Texte : « Gratuit · tout inclus ».
+« Pour tous vos enfants » vaut pour les enfants qui partagent le même appareil (jusqu'à 6 profils). Ne pas promettre plusieurs appareils : le partage familial dépend des réglages du store.
 
 ### Script D : « Vous gardez la barre » (≈ 30 s) · réticences n° 7 et 9
 
@@ -98,9 +98,9 @@ Accroches à tester :
 | 8–18 s | SC parents-tableau : défilement lent | Réussite par notion, compétences acquises, ses dernières erreurs avec la bonne réponse, et ses minutes de jeu sur la semaine. | Progrès · erreurs · temps de jeu |
 | 18–24 s | SC parents-enfants | Plusieurs enfants ? Chacun a son navire et sa progression. | Toute la fratrie |
 | 24–27 s | IA plan 2 (le jeune capitaine à la barre) | Et ça marche même sans réseau, en voiture ou en vacances. | Fonctionne hors ligne |
-| 27–30 s | IA plan 6 + titre | Moussaillon. Vous gardez la barre. | Sans pub · sans achat · sans données |
+| 27–30 s | IA plan 6 + titre | Moussaillon. Vous gardez la barre. | Sans pub · sans données · 4,99 € une fois |
 
-**Fin commune à toutes les versions** : le logo, « Moussaillon, l'école pirate », « Du CP au CM2 », les badges des stores, et l'adresse ecole-moussaillon.github.io (la version web, pour essayer sans rien installer).
+**Fin commune à toutes les versions** : le logo, « Moussaillon, l'école pirate », « Du CP au CM2 », « 4,99 €, une seule fois », et les badges App Store et Google Play.
 
 ---
 
@@ -113,10 +113,10 @@ Accroches à tester :
 
 ## 4. Décisions pour Pierre
 
-1. **Prix** : aujourd'hui, l'appli est **gratuite sur l'App Store** (iOS 2.6), alors que la **fiche Google Play est réglée à 4,99 € en France** (test fermé en cours). Une même vidéo ne peut donc pas dire « un seul paiement de 4,99 € » pour les deux stores. Il y a trois façons de faire :
-   - deux versions du script C, l'une pour iOS (« gratuit »), l'autre pour Android (« 4,99 €, une seule fois ») ;
-   - une version sans montant : « Pas d'abonnement : ce que vous voyez est tout ce qu'il y a » ;
-   - aligner les prix des deux stores avant de diffuser.
+1. **Prix : 4,99 €, une seule fois, sur tous les stores** (décision de Pierre, 02/12/2026). Les scripts l'annoncent partout. Avant de diffuser, il faut donc :
+   - **passer l'App Store en payant** : l'iOS 2.6 est gratuite aujourd'hui. Ce changement relève de la session de publication et d'App Store Connect (accord « Paid Apps », tarif). Les enfants qui l'ont déjà téléchargée la gardent ;
+   - **ouvrir Google Play en production** : la fiche est déjà à 4,99 €, mais seul le test fermé est en cours ;
+   - **décider du sort de la version web** (ecole-moussaillon.github.io). Elle est gratuite et complète : si elle le reste, elle concurrence l'achat. Les vidéos ne la citent donc plus.
 2. **Promesse sur le temps d'écran** : le message « Le navire se repose · à demain » laisse penser à une limite quotidienne. Pourtant, le compteur de session vit en mémoire et repart à zéro quand l'appli redémarre. Pour pouvoir dire « X minutes par jour » dans les vidéos, il faudrait rendre cette limite quotidienne dans `src/app.html` (le fichier de l'autre session). En attendant, les scripts disent « par session ».
 3. **Une version « créateur »** pourrait beaucoup rassurer : Pierre face caméra, « J'ai créé Moussaillon parce que… ». Elle n'a de sens que si tout ce qui y est dit est vrai (parent ou enseignant, par exemple) : à toi de dire.
 4. **Google Play** : n'ajouter le badge qu'une fois l'appli publiée.
