@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Test vidéo Moussaillon</title>
+<title>Test Kling Moussaillon</title>
 <style>
 :root{--bg:#0b2230;--panel:#12303f;--panel-2:#0f2836;--border:rgba(243,213,140,.2);--text:#e9f3ee;--dim:#a9c2c5;--accent:#f3d58c;--done:#5cbf86}
 *{box-sizing:border-box}
@@ -22,7 +22,6 @@ th{color:var(--accent);font-weight:600}
 .row{display:flex;gap:18px;align-items:flex-start}
 .thumbs{flex:none;display:flex;gap:8px}
 .start{width:150px;color:var(--dim);font-size:12px;text-decoration:none;text-align:center}
-.thumbs .start + .start{width:150px}
 .start img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block;margin-bottom:2px}
 .body{flex:1;min-width:0}
 .scene-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
@@ -39,25 +38,27 @@ pre{margin:0;padding:14px;background:var(--panel-2);font:12.5px/1.5 Consolas,'SF
 .copy-btn.copied{background:var(--done)}
 @media (max-width:700px){.row{flex-direction:column}.start{width:120px}}
 </style></head><body><div class="container">
-<h1>Moussaillon : test vidéo à petit coût</h1>
-<div class="subtitle">Image → vidéo (Kling ou équivalent) · 10 clips de la séquence, 8 idées, 2 enchaînements · 5 s · 9:16 · avant de lancer Seedance</div>
+<h1>Moussaillon : test Kling 4.0</h1>
+<div class="subtitle">Kling 4.0 sur Higgsfield · image → vidéo · 10 clips de la séquence, 8 idées, 2 enchaînements · 9:16 · 720p · avant de lancer Seedance</div>
 <div class="howto">
 <h2>Comment tester</h2>
 <ol>
-<li>Mode <b>image → vidéo</b>, joins l’<b>image de départ</b> (vignette à gauche, clic pour la pleine définition), format <b>9:16</b>, durée <b>5 s</b>, qualité <b>standard</b> : le moins cher, et ça suffit pour juger.</li>
-<li>Colle le prompt (<b>« Copier EN »</b>) et, si l’outil a un champ « prompt négatif », le prompt négatif.</li>
-<li>Commence par les clips encadrés en or (<b>5, 9, 3</b>) : ce sont les plus durs (visages, main, regard caméra). Si un modèle échoue dessus, inutile d’aller plus loin avec lui.</li>
-<li>Pour comparer deux modèles, garde exactement la même image, le même prompt et la même durée.</li>
-<li>Les <b>enchaînements</b>, en bas, demandent un outil qui accepte une <b>image de fin</b> : le modèle invente le mouvement entre les deux.</li>
+<li>Dans Higgsfield : <b>Video → Create Video → Model → Kling 4.0</b>, onglet <b>Frames</b>. Mets l’image de la vignette (clic pour la pleine définition) en <b>première image</b>.</li>
+<li>Réglages : format <b>9:16</b>, <b>720p</b> pour les tests (le coût s’affiche sur le bouton Generate), durée indiquée sur chaque prompt (5 s le plus souvent).</li>
+<li>Colle le prompt (<b>« Copier EN »</b>). <b>Pas de prompt négatif</b> : le guide de Kling 4.0 déconseille les instructions négatives et ne garde que « pas de sous-titres, pas de musique de fond », déjà dans chaque prompt. Tout le reste est dit en positif (« garder les visages strictement identiques »).</li>
+<li>Chaque prompt suit la structure du guide : rôle de l’image, réglages d’ensemble, déroulé minuté, son. « Un seul plan continu » empêche Kling 4.0 de découper tout seul (le multi-plan est activé par défaut).</li>
+<li>Commence par les clips encadrés en or (<b>5, 9, 3</b>) : visages, main, regard caméra. S’ils tiennent, les autres passeront.</li>
+<li>Les <b>enchaînements</b>, en bas : première image et dernière image dans l’onglet Frames, le modèle invente le mouvement entre les deux.</li>
 </ol>
-<p>Images : série ChatGPT « peinture cinématographique » du 02/12/2026, rangées dans <code>design/com/images-depart/</code> (hors git). Les répliques (« Ohé, moussaillon ! ») sont retirées : la voix off des scripts parle par-dessus.</p>
+<p>Le son est généré par Kling 4.0 (ambiance seule, sans paroles) ; au montage, la voix off et les bruitages <b>real-sfx</b> le remplacent ou s’y ajoutent. Images : série ChatGPT « peinture cinématographique » du 02/12/2026 (1, 2, 8 et D en version 2), dans <code>design/com/images-depart/</code>, hors git. Pour changer un prompt : <code>node tools/prompts-kling.mjs</code> après modification.</p>
 <h2 style="margin-top:14px">Grille de jugement</h2>
 <table><thead><tr><th>Critère</th><th>Ce qu’on regarde</th></tr></thead><tbody>
 <tr><td>Identité</td><td>Le visage, la barbe, le chapeau et les couleurs restent ceux de l’image jusqu’à la dernière seconde.</td></tr>
 <tr><td>Mains et ailes</td><td>Pas de doigts en trop, les ailes de Pi gardent leurs plumes et leurs couleurs.</td></tr>
-<tr><td>Mouvement</td><td>Fluide, sans saccade ni déformation ; l’action demandée est bien jouée.</td></tr>
+<tr><td>Mouvement</td><td>Fluide, sans saccade ni déformation ; l’action demandée est jouée dans l’ordre du déroulé.</td></tr>
+<tr><td>Un seul plan</td><td>Aucune coupe ajoutée par le modèle.</td></tr>
 <tr><td>Style</td><td>Le rendu peint de l’image, pas un rendu photo ni un dessin plat.</td></tr>
-<tr><td>Propreté</td><td>Aucun texte, aucun logo, aucun scintillement.</td></tr>
+<tr><td>Propreté</td><td>Aucun texte, aucun sous-titre, aucune musique.</td></tr>
 <tr><td>Utilisable</td><td>Au moins 3 s d’affilée gardables au montage.</td></tr>
 </tbody></table>
 </div>
@@ -67,28 +68,76 @@ pre{margin:0;padding:14px;background:var(--panel-2);font:12.5px/1.5 Consolas,'SF
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-1.png" target="_blank" rel="noopener"><img src="images-depart/image-1.png" alt="Image 1"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="1" aria-label="Clip 1 testé"><div class="scene-num">1</div>
-      <div><div class="scene-desc">Le navire sur la mer</div><div class="use">Ouverture. Sans visage : bon test de fluidité de l’eau et du sillage.</div>
+      <div><div class="scene-desc">Le navire sur la mer</div><div class="use">Ouverture. Sans visage : bon test de l’eau, du sillage et de la mouette au premier plan.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-1.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Plan aérien en hauteur. Le navire aux voiles rouges avance sur la mer turquoise, son sillage blanc courbe s’allongeant derrière lui ; les reflets du soleil scintillent sur l’eau. Les mouettes du bas planent lentement à travers l’image. La caméra descend lentement et se rapproche du navire. Les îles à l’horizon restent immobiles.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>High aerial shot. The red-sailed ship sails forward across the turquoise sea, its curving white wake stretching behind it; sun glitter sparkles on the water. The seagulls at the bottom glide slowly across the frame. The camera slowly descends and pushes toward the ship. The islands on the horizon stay still.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : le navire pirate aux voiles rouges vu de dos et d’en haut, qui file sur une mer turquoise scintillante vers de petites îles tropicales au coucher du soleil, une mouette au premier plan.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : plan aérien en hauteur qui glisse lentement vers l’avant, derrière le navire.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le navire avance régulièrement vers les îles, son sillage blanc s’allonge et mousse derrière lui ; les reflets du soleil scintillent sur l’eau.
+2–5 s : La mouette du premier plan bat deux fois des ailes et sort de l’image en planant vers la droite, ce qui dégage la mer. Les voiles rouges se gonflent, les pavillons flottent.
+
+[Son]
+Vent, vagues et cri lointain de mouette. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: the red-sailed pirate ship seen from behind and above, sailing across a glittering turquoise sea toward small tropical islands at sunset, a seagull in the foreground.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: high aerial shot gliding slowly forward behind the ship.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The ship sails steadily toward the islands, its white wake stretching and foaming behind it; sun glitter sparkles across the water.
+2–5 s: The seagull in the foreground beats its wings twice and glides out of the frame to the right, revealing more of the sea. The red sails fill with wind, the flags flutter.
+
+[Audio]
+Wind, waves and a distant seagull call. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-2">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-2.png" target="_blank" rel="noopener"><img src="images-depart/image-2.png" alt="Image 2"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="2" aria-label="Clip 2 testé"><div class="scene-num">2</div>
-      <div><div class="scene-desc">La proue fend la vague</div><div class="use">Beaucoup d’eau et d’écume : test de physique.</div>
+      <div><div class="scene-desc">La proue fend la vague</div><div class="use">Beaucoup d’écume, et l’équipage tout petit à la proue : test de physique et de détails.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-2.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Contre-plongée au ras de l’eau. La proue du navire plonge vers l’avant à travers la vague ; une grande couronne d’écume jaillit et retombe en gouttelettes dorées scintillantes. Les voiles rouges se gonflent et les flammes claquent au vent. Le navire monte et descend sur la houle. Léger tremblement de caméra à l’impact, puis stable.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Low angle at water level. The bow of the ship plunges forward through the wave; a big crown of spray bursts up and falls back in glittering golden droplets. The red sails billow and the pennants snap in the wind. The ship rises and falls on the swell. Slight camera shake from the impact, then steady.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : contre-plongée au ras de l’eau sur la proue du navire aux voiles rouges qui fend une vague à l’heure dorée ; Barbe-Grise et le jeune capitaine sont tout petits au bastingage de la proue.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : caméra basse fixe près de l’eau, avec un léger tremblement à l’impact de la vague.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : La proue plonge dans la vague ; une grande couronne d’écume jaillit et retombe en gouttelettes dorées scintillantes.
+2–5 s : Le navire remonte sur la houle. Au bastingage de la proue, le jeune capitaine montre l’horizon et Barbe-Grise rit ; les voiles rouges se gonflent et les flammes claquent au vent.
+
+[Son]
+Vague qui se brise, écume, bois qui craque et vent. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: low angle at water level on the bow of the red-sailed ship crashing through a wave at golden hour; Captain Greybeard and the young captain stand small at the bow rail.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: static low camera close to the water, with a slight shake at the impact of the wave.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The bow plunges into the wave; a big crown of spray bursts up and falls back in glittering golden droplets.
+2–5 s: The ship rises on the swell. At the bow rail, the young captain points ahead and Captain Greybeard laughs; the red sails billow and the pennants snap in the wind.
+
+[Audio]
+Crashing wave, spray, creaking wood and wind. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene prio" id="clip-3">
@@ -97,26 +146,74 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="3" aria-label="Clip 3 testé"><div class="scene-num">3</div>
       <div><div class="scene-desc">Le capitaine dévoilé</div><div class="use">Le dévoilement : la voile s’écarte et le visage, vu de dos au départ, doit rester celui de Barbe-Grise.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-3.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">La voile rouge floue du premier plan s’écarte vers la gauche dans une rafale de vent et dévoile toute la scène. Le vieux capitaine pirate au bastingage lâche le cordage, tourne lentement la tête par-dessus son épaule vers la caméra et esquisse un sourire chaleureux et complice. Les tresses de sa barbe, la plume rouge et les pans du manteau volent au vent. La mer scintille au coucher du soleil. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The out-of-focus red sail in the foreground sweeps away to the left in a gust of wind, revealing the whole scene. The old pirate captain at the rail lets go of the rope, slowly turns his head over his shoulder toward the camera and breaks into a warm, knowing smile. His beard braids, red feather and coat tails blow in the wind. The sea sparkles in the sunset. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : Barbe-Grise vu de dos au bastingage de la proue au coucher du soleil, une main sur un cordage, une voile rouge floue au premier plan à gauche.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant vers le capitaine.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Une rafale de vent emporte la voile rouge floue hors de l’image par la gauche et dévoile toute la scène ; les tresses de sa barbe, la plume rouge et les pans du manteau volent au vent.
+2–5 s : Barbe-Grise lâche le cordage, tourne lentement la tête par-dessus son épaule vers la caméra et esquisse un sourire chaleureux et complice. La mer scintille au coucher du soleil derrière lui.
+
+[Son]
+Voile qui claque, vent et vagues. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: Captain Greybeard seen from behind at the bow rail at sunset, holding a rope, a blurred red sail in the foreground at the left.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in toward the captain.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: A gust of wind sweeps the blurred red sail out of the frame to the left, revealing the whole scene; his beard braids, red feather and coat tails blow in the wind.
+2–5 s: Captain Greybeard lets go of the rope, slowly turns his head over his shoulder toward the camera and breaks into a warm, knowing smile. The sea sparkles in the sunset behind him.
+
+[Audio]
+Flapping sail, wind and waves. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-4">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-4.png" target="_blank" rel="noopener"><img src="images-depart/image-4.png" alt="Image 4"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="4" aria-label="Clip 4 testé"><div class="scene-num">4</div>
-      <div><div class="scene-desc">L’apparition de Pi</div><div class="use">Un vol : on regarde si les ailes gardent leurs plumes et leurs couleurs.</div>
+      <div><div class="scene-desc">L’apparition de Pi</div><div class="use">Un vol : les ailes de Pi doivent garder leurs plumes et leurs couleurs.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-4.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le perroquet bat puissamment des ailes devant le halo lumineux du soleil, puis plane en descendant vers le capitaine, en laissant une traînée d’étincelles dorées et une plume détachée qui tourbillonne dans l’air. En bas, le capitaine rit et tend le bras plus haut vers le perroquet. La voile rouge ondule. La caméra s’incline légèrement vers le bas en suivant le perroquet.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot flaps its wings powerfully in front of the glowing sun halo, then glides down toward the captain, trailing golden sparkles and a loose feather that twirls in the air. Below, the captain laughs and reaches his arm higher toward the parrot. The red sail ripples. The camera tilts down slightly, following the parrot.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : Pi le perroquet en vol devant un halo de soleil lumineux au-dessus du navire, Barbe-Grise en bas au bastingage, le bras levé.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : léger panoramique vers le bas qui suit Pi.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Pi bat puissamment des ailes devant le halo du soleil, une traînée d’étincelles dorées derrière lui ; une plume détachée tourbillonne dans l’air.
+2–5 s : Pi descend en planant vers Barbe-Grise, qui rit et tend le bras plus haut vers lui. La voile rouge ondule à côté d’eux.
+
+[Son]
+Battements d’ailes, un cri joyeux de perroquet, vent. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: Pi the parrot flying in front of a glowing sun halo above the ship, Captain Greybeard below at the bow rail with his arm raised.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slight tilt down following Pi.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: Pi flaps his wings powerfully in front of the sun halo, golden sparkles trailing behind him; a loose feather twirls in the air.
+2–5 s: Pi glides down toward Captain Greybeard, who laughs and reaches his arm higher toward him. The red sail ripples beside them.
+
+[Audio]
+Wing flaps, a joyful parrot squawk, wind. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene prio" id="clip-5">
@@ -125,12 +222,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="5" aria-label="Clip 5 testé"><div class="scene-num">5</div>
       <div><div class="scene-desc">Barbe-Grise et Pi : « Ohé, moussaillon ! »</div><div class="use">À tester en premier : un visage qui rit, une main qui salue, Pi qui bouge. Le plus dur à tenir.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le vieux capitaine pirate salue la caméra de la main droite d’un grand geste amical et rit chaleureusement, les yeux plissés, sa barbe tressée qui rebondit. Le perroquet sur son épaule replie ses ailes, s’installe et hoche joyeusement la tête. La voile rouge ondule dans la brise derrière eux. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The old pirate captain waves his right hand at the camera in a big friendly greeting and laughs warmly, eyes crinkling, his braided beard bouncing. The parrot on his shoulder folds its wings, settles down and bobs its head happily. The red sail ripples in the breeze behind them. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : plan rapproché de Barbe-Grise à la proue au coucher du soleil, qui salue, Pi sur l’épaule gauche les ailes entrouvertes, voiles rouges derrière.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Barbe-Grise salue la caméra de la main droite d’un grand geste amical et rit chaleureusement, les yeux plissés, sa barbe tressée qui rebondit.
+2–5 s : Pi replie ses ailes, s’installe sur l’épaule et hoche joyeusement la tête. La voile rouge ondule dans la brise derrière eux.
+
+[Son]
+Rire chaleureux et sonore, vent et vagues ; aucune parole. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: medium close-up of Captain Greybeard at the bow at sunset, waving, Pi on his left shoulder with wings half open, red sails behind.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: Captain Greybeard waves his right hand at the camera in a big friendly greeting and laughs warmly, eyes crinkling, his braided beard bouncing.
+2–5 s: Pi folds his wings, settles on the shoulder and bobs his head happily. The red sail ripples in the breeze behind them.
+
+[Audio]
+Warm hearty laugh, wind and waves; no spoken words. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-6">
@@ -139,12 +260,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="6" aria-label="Clip 6 testé"><div class="scene-num">6</div>
       <div><div class="scene-desc">Le jeune capitaine prend la barre</div><div class="use">Deux personnages et des mains sur la barre : test de cohérence à deux.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-6.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le jeune garçon pirate empoigne la barre et la tourne fermement vers la droite avec un sourire décidé ; la barre tourne sous ses mains. Derrière lui, le vieux capitaine continue de montrer l’île à l’horizon et rit, le perroquet battant des ailes sur son épaule. Les voiles rouges se gonflent, l’horizon s’incline lentement pendant que le navire vire. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate boy grips the ship’s wheel and turns it firmly to the right with a determined grin; the wheel rotates under his hands. Behind him, the old captain keeps pointing at the island on the horizon and laughs, the parrot on his shoulder flapping its wings. The red sails billow, the horizon slowly tilts as the ship turns. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : le jeune capitaine à la barre en bois sur le gaillard d’arrière, Barbe-Grise derrière lui qui montre une île à l’horizon, Pi sur son épaule, voiles rouges au-dessus.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant en contre-plongée.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le jeune capitaine empoigne la barre et la tourne fermement vers la droite avec un sourire décidé ; la barre tourne sous ses mains.
+2–5 s : Barbe-Grise continue de montrer l’île et rit, Pi bat des ailes. Les voiles rouges se gonflent et l’horizon s’incline lentement pendant que le navire vire.
+
+[Son]
+Barre qui grince, vent dans les voiles, vagues. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: the young captain at the wooden ship’s wheel on the quarterdeck, Captain Greybeard behind him pointing at an island on the horizon, Pi on his shoulder, red sails above.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in from a low angle.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The young captain grips the wheel and turns it firmly to the right with a determined grin; the wheel rotates under his hands.
+2–5 s: Captain Greybeard keeps pointing at the island and laughs, Pi flaps his wings. The red sails billow and the horizon slowly tilts as the ship turns.
+
+[Audio]
+Creaking wheel, wind in the sails, waves. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-7">
@@ -153,26 +298,76 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="7" aria-label="Clip 7 testé"><div class="scene-num">7</div>
       <div><div class="scene-desc">Le Kraken surgit</div><div class="use">Tempête, tentacules, pluie : grand mouvement.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-7.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le Kraken violet sort un peu plus haut de la mer d’orage avec une moue grognonne et comique ; ses tentacules ondulent et s’enroulent autour du navire, l’eau en ruisselle. D’énormes vagues se brisent, la pluie tombe en diagonale, des éclairs illuminent les nuages violets. Le navire aux voiles rouges tangue fortement sur les vagues. Lent travelling avant, au ras de l’eau.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The purple kraken rises a little higher out of the stormy sea with a grumpy comic frown; its tentacles sway and curl around the ship, water streaming off them. Huge waves crash, rain falls diagonally, lightning flashes in the purple clouds. The red-sailed ship rocks heavily on the waves. Slow push-in, low over the water.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : un Kraken violet géant de dessin animé coiffé d’un chapeau pirate qui sort d’une mer d’orage, ses tentacules enroulés autour du navire aux voiles rouges, pluie et éclairs.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant au ras de l’eau.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le Kraken sort un peu plus haut avec une moue grognonne et comique ; l’eau ruisselle de son chapeau et de ses tentacules.
+2–5 s : Ses tentacules ondulent autour du navire, d’énormes vagues se brisent, la pluie tombe en diagonale et des éclairs illuminent les nuages violets. Le navire tangue fortement sur les vagues.
+
+[Son]
+Tempête, tonnerre, vagues qui se brisent et grognement comique du Kraken. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: a giant purple cartoon kraken with a pirate hat rising from a stormy sea, its tentacles curled around the red-sailed ship, rain and lightning.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in, low over the water.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The kraken rises a little higher with a grumpy, comic frown; water streams off its hat and tentacles.
+2–5 s: Its tentacles sway around the ship, huge waves crash, rain falls diagonally and lightning flashes in the purple clouds. The ship rocks heavily on the waves.
+
+[Audio]
+Storm, thunder, crashing waves and a comic grumpy rumble from the kraken. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-8">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-8.png" target="_blank" rel="noopener"><img src="images-depart/image-8.png" alt="Image 8"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="8" aria-label="Clip 8 testé"><div class="scene-num">8</div>
-      <div><div class="scene-desc">Touché !</div><div class="use">Une action en chaîne (tir, boulet, Kraken qui plonge) : si 5 s ne suffisent pas, passer à 10 s.</div>
+      <div><div class="scene-desc">Touché !</div><div class="use">Une action en chaîne (tir, boulet, Kraken surpris) : 6 s, à passer à 8 s si c’est trop rapide.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-8.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le canon recule dans une gerbe de feu orange et une épaisse fumée blanche. Le boulet vole vers le Kraken, qui sursaute de surprise comique, les yeux écarquillés, et plonge sous les vagues dans une grande gerbe d’eau. Le jeune garçon pirate lâche le cordon et lève le poing en l’air en criant de joie. La pluie scintille, des éclairs éclatent. Caméra fixe.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The cannon recoils with a burst of orange fire and thick white smoke. The cannonball flies toward the kraken, which jolts in comic surprise, eyes wide, and ducks under the waves with a big splash. The young pirate boy lets go of the cord and pumps his fist in the air, cheering. Rain glitters, lightning flashes. Static camera.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 6 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : le jeune capitaine sur le pont trempé qui tire le cordon d’un canon de laiton pointé vers le Kraken surpris, dans la tempête.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : caméra fixe.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le canon tire dans une gerbe de flammes orange et une épaisse fumée blanche et recule ; le boulet monte vers le Kraken.
+2–4 s : Le boulet rebondit sur le chapeau du Kraken dans une gerbe d’étincelles dorées ; le Kraken écarquille les yeux de surprise comique et plonge sous les vagues dans une grande gerbe d’eau.
+4–6 s : Le jeune capitaine lâche le cordon et lève le poing en l’air en criant de joie. La pluie scintille dans un éclair.
+
+[Son]
+Détonation du canon, gerbe d’eau, pluie et tonnerre. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: the young captain on the rain-soaked deck pulling the cord of a brass cannon aimed up at the surprised kraken, in a storm.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: static camera.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The cannon fires with a burst of orange flame and thick white smoke and recoils; the cannonball flies up toward the kraken.
+2–4 s: The cannonball bounces off the kraken’s hat in a burst of golden sparkles; the kraken’s eyes go wide in comic surprise and it ducks under the waves with a big splash.
+4–6 s: The young captain lets go of the cord and pumps his fist in the air, cheering. Rain glitters in a flash of lightning.
+
+[Audio]
+Cannon boom, splash, rain and thunder. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene prio" id="clip-9">
@@ -181,12 +376,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="9" aria-label="Clip 9 testé"><div class="scene-num">9</div>
       <div><div class="scene-desc">Pi t’explique</div><div class="use">À tester en second : Pi en gros plan, un regard caméra, un geste d’aile.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-9.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le perroquet regarde le parchemin, puis lève la tête vers la caméra avec un sourire gentil et rassurant et tapote le dessin du parchemin du bout de l’aile, en hochant doucement la tête. La flamme de la lanterne vacille, des poussières flottent dans la lumière chaude, la mer scintille par le hublot. Léger travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot looks down at the parchment scroll, then lifts its head toward the camera with a kind, reassuring smile and taps the drawing on the scroll with the tip of its wing, nodding gently. The lantern flame flickers, dust motes drift in the warm light, the sea glitters through the porthole. Gentle push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : la cabine douillette du capitaine au crépuscule : Pi sur un bureau en bois couvert d’une carte marine, un parchemin dans les ailes, une lanterne et un hublot qui montre la mer au couchant.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : léger travelling avant.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Pi regarde le parchemin en réfléchissant, la tête penchée.
+2–5 s : Pi lève la tête vers la caméra avec un sourire gentil et rassurant et tapote le dessin du parchemin du bout de l’aile, en hochant doucement la tête. La flamme de la lanterne vacille, des poussières flottent dans la lumière chaude.
+
+[Son]
+Ambiance calme de cabine, bois qui craque doucement, vagues lointaines. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: the captain’s cosy cabin at dusk: Pi on a wooden desk with a sea chart, holding a parchment scroll, a lantern and a porthole showing the sunset sea.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: gentle push-in.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: Pi looks down at the scroll, thinking, head tilted.
+2–5 s: Pi lifts his head toward the camera with a kind, reassuring smile and taps the drawing on the scroll with the tip of his wing, nodding gently. The lantern flame flickers, dust motes drift in the warm light.
+
+[Audio]
+Quiet cabin ambience, soft creaking wood, distant waves. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-10">
@@ -195,12 +414,34 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="10" aria-label="Clip 10 testé"><div class="scene-num">10</div>
       <div><div class="scene-desc">Cap sur l’archipel (plan final)</div><div class="use">La fin de toutes les vidéos : le haut doit rester un ciel vide pour le titre.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-10.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le navire aux voiles rouges avance vers les îles en laissant un sillage blanc ; de petites vagues roulent et scintillent sous le soleil bas, les palmiers des îles se balancent doucement. Lente grue qui monte et recule. Le haut de l’image reste un ciel lumineux, calme et dégagé, que rien ne traverse.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The red-sailed ship sails forward toward the islands, leaving a white wake; small waves roll and glitter in the low sun, palm trees sway gently on the islands. Slow crane up and back. The upper part of the frame stays clear, calm glowing sky with nothing crossing it.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : vue aérienne large au coucher du soleil : le navire aux voiles rouges petit dans le bas de l’image, qui vogue vers un archipel d’îles tropicales, le haut de l’image un ciel lumineux et dégagé.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lente grue qui monte et recule.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–5 s : Le navire vogue vers les îles en laissant un sillage blanc ; de petites vagues roulent et scintillent sous le soleil bas, les palmiers des îles se balancent doucement. Le haut de l’image reste un ciel lumineux, calme et dégagé.
+
+[Son]
+Vagues douces et vent léger. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: wide aerial view at sunset: the red-sailed ship small in the lower part of the frame, sailing toward an archipelago of tropical islands, the upper part of the frame a clear glowing sky.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow crane up and back.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–5 s: The ship sails toward the islands, leaving a white wake; small waves roll and glitter in the low sun, palm trees sway gently on the islands. The upper part of the frame stays a clear, calm glowing sky.
+
+[Audio]
+Gentle waves and soft wind. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <h2 class="part">Les idées en plus</h2>
@@ -211,12 +452,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="A" aria-label="Clip A testé"><div class="scene-num">A</div>
       <div><div class="scene-desc">Du cahier à l’océan</div><div class="use">Ouverture pour les parents (script « Encore un écran ? »).</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-A.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">De la magie sur le bureau : les vagues sortent du cahier ouvert et débordent du bord du bureau en une petite cascade scintillante. Le minuscule navire aux voiles rouges avance et quitte la page en tanguant sur les vagues. Des étincelles dorées s’élèvent, le rideau se balance dans la brise de la fenêtre. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Magic on the desk: the waves rise out of the open notebook and spill over the edge of the desk in a glittering little waterfall. The tiny red-sailed ship sails forward off the page, rocking on the waves. Golden sparkles float up, the curtain sways in the breeze from the window. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : le bureau d’un enfant à l’heure dorée : un cahier d’écolier ouvert d’où de vraies vagues débordent du bureau, un minuscule navire aux voiles rouges qui sort de la page.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Les vagues sortent du cahier et débordent du bureau en une petite cascade scintillante.
+2–5 s : Le minuscule navire avance et quitte la page en tanguant sur les vagues. Des étincelles dorées s’élèvent, le rideau se balance dans la brise.
+
+[Son]
+Petites vagues qui clapotent et léger scintillement magique. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: a child’s desk at golden hour: an open school notebook from which real waves spill over the edge of the desk, a tiny red-sailed ship sailing out of the page.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The waves rise out of the notebook and spill over the edge of the desk in a glittering little waterfall.
+2–5 s: The tiny ship sails forward off the page, rocking on the waves. Golden sparkles float up, the curtain sways in the breeze.
+
+[Audio]
+Small lapping waves and a soft magical shimmer. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-B">
@@ -225,12 +490,34 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="B" aria-label="Clip B testé"><div class="scene-num">B</div>
       <div><div class="scene-desc">La bouteille à la mer</div><div class="use">Une invitation : enchaîne sur le screencast de la carte.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-B.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">La bouteille de verre danse sur les vagues et dérive lentement vers la caméra, le parchemin roulé brillant doucement à l’intérieur ; des reflets de soleil dansent sur le verre. À l’arrière-plan, le navire aux voiles rouges longe l’horizon. Caméra au ras de l’eau, qui se balance doucement avec les vagues.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The glass bottle bobs on the waves and drifts slowly toward the camera, the rolled parchment glowing softly inside; sun glints dance on the glass. In the background the red-sailed ship sails along the horizon. Water-level camera, gentle bobbing with the waves.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : gros plan au ras de l’eau sur une bouteille bouchée contenant une carte roulée nouée d’un ruban rouge, qui flotte sur les vagues du couchant, le navire aux voiles rouges à l’horizon.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : caméra au ras de l’eau qui se balance doucement avec les vagues.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–5 s : La bouteille danse sur les vagues et dérive lentement vers la caméra, le parchemin brillant doucement à l’intérieur ; des reflets de soleil dansent sur le verre. Le navire longe l’horizon.
+
+[Son]
+Vagues douces et verre qui tinte doucement. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: water-level close-up of a corked glass bottle with a rolled parchment map tied with a red ribbon, floating on sunset waves, the red-sailed ship on the horizon.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: water-level camera gently bobbing with the waves.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–5 s: The bottle bobs on the waves and drifts slowly toward the camera, the parchment glowing softly inside; sun glints dance on the glass. The ship sails along the horizon.
+
+[Audio]
+Gentle waves and glass clinking softly. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-C">
@@ -239,26 +526,72 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="C" aria-label="Clip C testé"><div class="scene-num">C</div>
       <div><div class="scene-desc">À travers les nuages</div><div class="use">Autre ouverture, très spectaculaire.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-C.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">La caméra plonge lentement par l’ouverture des nuages dorés vers l’archipel ; les nuages s’écartent sur les côtés, les rayons de lumière miroitent. Tout en bas, le minuscule navire aux voiles rouges navigue entre les îles en laissant un sillage blanc.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The camera dives slowly down through the opening in the golden clouds toward the archipelago; the clouds drift apart on the sides, light rays shimmer. Far below, the tiny red-sailed ship sails between the islands, leaving a white wake.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : vue de très haut au-dessus de nuages dorés au couchant, une ouverture ronde qui dévoile, tout en bas, un archipel de petites îles sur une mer turquoise, le minuscule navire aux voiles rouges parmi elles.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lente plongée verticale à travers l’ouverture.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–5 s : La caméra plonge à travers l’ouverture ; les nuages s’écartent sur les côtés et les rayons de lumière miroitent. Tout en bas, le minuscule navire navigue entre les îles en laissant un sillage blanc.
+
+[Son]
+Souffle léger du vent. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: view from high above golden sunset clouds, a round opening revealing an archipelago of small islands on a turquoise sea far below, the tiny red-sailed ship among them.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow vertical dive down through the opening.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–5 s: The camera dives down through the opening; the clouds drift apart on the sides and light rays shimmer. Far below, the tiny ship sails between the islands, leaving a white wake.
+
+[Audio]
+Soft wind rushing past. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-D">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-D.png" target="_blank" rel="noopener"><img src="images-depart/image-D.png" alt="Image D"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="D" aria-label="Clip D testé"><div class="scene-num">D</div>
-      <div><div class="scene-desc">Nuit étoilée et mer phosphorescente</div><div class="use">Fin apaisante : « une session courte, puis au lit ».</div>
+      <div><div class="scene-desc">Nuit étoilée et mer phosphorescente</div><div class="use">Fin apaisante : « une session courte, puis au lit ». Pi vole au premier plan.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-D.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le navire glisse lentement sur la mer de nuit ; son sillage et la crête des vagues brillent d’un turquoise vif. Le perroquet ensommeillé sur la lanterne bâille, cligne lentement des yeux et s’assoupit. Les lanternes vacillent chaudement, une étoile filante traverse le ciel étoilé. Très lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The ship glides slowly forward on the night sea; its wake and the wave crests glow bright turquoise. The sleepy parrot on the lantern yawns, blinks slowly and nods off. The lanterns flicker warmly, a shooting star crosses the starry sky. Very slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : nuit calme en mer sous un ciel étoilé et la voie lactée : le navire aux voiles rouges et ses lanternes allumées sur l’eau sombre, son sillage turquoise lumineux, Pi qui vole au ras de l’eau au premier plan.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : très lent travelling avant.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Pi plane au-dessus de l’eau lumineuse avec de lents battements d’ailes gracieux ; la lumière turquoise miroite sur la crête des vagues.
+2–5 s : Le navire glisse lentement vers l’avant, ses lanternes vacillant chaudement. Une étoile filante traverse le ciel étoilé.
+
+[Son]
+Mer calme de nuit, légers battements d’ailes, doux grincements. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: calm night at sea under a starry sky and the milky way: the red-sailed ship with glowing lanterns on dark water, its wake glowing turquoise, Pi flying low over the water in the foreground.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: very slow push-in.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: Pi glides over the glowing water with slow, graceful wing beats; the turquoise light shimmers on the wave crests.
+2–5 s: The ship glides slowly forward, its lanterns flickering warmly. A shooting star crosses the starry sky.
+
+[Audio]
+Quiet night sea, soft wing flaps, gentle creaking. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-E">
@@ -267,12 +600,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="E" aria-label="Clip E testé"><div class="scene-num">E</div>
       <div><div class="scene-desc">Sous la surface : l’œil du Kraken</div><div class="use">Transition vers le boss, drôle et intrigante.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-E.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Sous l’eau. Le Kraken violet cligne lentement des yeux, puis sourit d’un air malicieux en regardant le navire au-dessus. Un tentacule s’enroule doucement vers le haut, des bulles montent, de petits poissons filent. Les rayons du soleil miroitent dans l’eau. Lent travelling avant vers le visage du Kraken.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Underwater. The purple kraken blinks slowly, then grins mischievously while looking up at the ship above. A tentacle curls gently upward, bubbles rise, small fish dart past. Rays of sunlight shimmer through the water. Slow push-in toward the kraken’s face.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : vue sous-marine : le sympathique Kraken violet au premier plan qui regarde la coque du navire au-dessus, rayons de soleil dans l’eau turquoise, bulles et petits poissons.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant vers le visage du Kraken.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le Kraken cligne lentement des yeux en regardant le navire.
+2–5 s : Il sourit d’un air malicieux ; un tentacule s’enroule doucement vers le haut, des bulles montent et de petits poissons filent. Les rayons du soleil miroitent dans l’eau.
+
+[Son]
+Ambiance sous-marine feutrée et bulles. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: underwater view: the friendly purple kraken in the foreground looking up at the ship’s hull above, sunbeams through turquoise water, bubbles and small fish.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in toward the kraken’s face.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The kraken blinks slowly, looking up at the ship.
+2–5 s: It grins mischievously; a tentacle curls gently upward, bubbles rise and small fish dart past. Sunbeams shimmer through the water.
+
+[Audio]
+Muffled underwater ambience and bubbles. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-F">
@@ -281,12 +638,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="F" aria-label="Clip F testé"><div class="scene-num">F</div>
       <div><div class="scene-desc">La tempête s’apaise</div><div class="use">Après l’erreur, la lumière revient : raccord avec « Pi t’explique ».</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-F.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le perroquet sur le bastingage mouillé s’ébroue vigoureusement de tout son corps, projetant des gouttelettes scintillantes dans toutes les directions, puis ouvre les yeux et sourit, heureux. Les rayons du soleil balaient le pont, l’arc-en-ciel brille, les voiles rouges ondulent. Caméra fixe.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot on the wet rail shakes its whole body vigorously, spraying glittering droplets in all directions, then opens its eyes and smiles happily. Rays of sunlight sweep across the deck, the rainbow glows, the red sails ripple. Static camera.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : juste après une tempête : Pi sur le bastingage mouillé au premier plan, un arc-en-ciel au-dessus du navire aux voiles rouges, rayons de soleil qui percent les nuages.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : caméra fixe.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–3 s : Pi s’ébroue vigoureusement de tout son corps, projetant des gouttelettes scintillantes dans toutes les directions, les yeux plissés.
+3–5 s : Pi ouvre les yeux et sourit, heureux. Les rayons du soleil balaient le pont, l’arc-en-ciel brille, les voiles rouges ondulent.
+
+[Son]
+Eau qui goutte, petit cri joyeux de perroquet, vent léger. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: just after a storm: Pi on the wet ship’s rail in the foreground, a rainbow over the red-sailed ship, sunbeams breaking through clouds.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: static camera.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–3 s: Pi shakes his whole body vigorously, spraying glittering droplets in all directions, eyes squeezed shut.
+3–5 s: Pi opens his eyes and smiles happily. Sunbeams sweep across the deck, the rainbow glows, the red sails ripple.
+
+[Audio]
+Dripping water, a happy parrot chirp, light wind. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-G">
@@ -295,12 +676,36 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="G" aria-label="Clip G testé"><div class="scene-num">G</div>
       <div><div class="scene-desc">Le trésor sur la plage</div><div class="use">La récompense, pour les vidéos destinées aux enfants.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-G.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le jeune garçon pirate prend une poignée de pièces d’or dans le coffre ouvert et les laisse retomber en scintillant, le visage illuminé d’émerveillement. Le perroquet sur le couvercle bat des ailes et sautille de joie. La lumière dorée miroite depuis le coffre, les palmes se balancent. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate boy scoops up a handful of gold coins from the open chest and lets them pour back down, sparkling, his face glowing with wonder. The parrot on the lid flaps its wings and bounces with joy. Golden light shimmers from the chest, palm leaves sway. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : une plage tropicale à l’heure dorée : le jeune capitaine agenouillé près d’un coffre ouvert plein d’or et de pierres, Pi sur le couvercle les ailes ouvertes.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : Le jeune capitaine prend une poignée de pièces d’or dans le coffre, le visage illuminé d’émerveillement dans la lumière dorée.
+2–5 s : Il laisse retomber les pièces en scintillant ; Pi bat des ailes et sautille de joie sur le couvercle. Les palmes se balancent.
+
+[Son]
+Pièces qui tintent, vagues douces, cri joyeux de perroquet. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: a tropical beach at golden hour: the young captain kneeling by an open treasure chest full of gold and gems, Pi on the lid with wings spread.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The young captain scoops up a handful of gold coins from the chest, his face glowing with wonder in the golden light.
+2–5 s: He lets the coins pour back down, sparkling; Pi flaps his wings and bounces with joy on the lid. Palm leaves sway.
+
+[Audio]
+Jingling coins, gentle waves, a happy parrot squawk. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-H">
@@ -309,15 +714,39 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="H" aria-label="Clip H testé"><div class="scene-num">H</div>
       <div><div class="scene-desc">Une jeune capitaine à la barre</div><div class="use">Variante du 6 avec l’avatar d.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-H.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">La jeune fille pirate empoigne la barre et la tourne fermement vers la droite avec un sourire décidé, sa tresse et son manteau moutarde volant au vent. Derrière elle, le vieux capitaine continue de montrer l’île à l’horizon et rit, le perroquet battant des ailes sur son épaule. Les voiles rouges se gonflent. Lent travelling avant.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate girl grips the ship’s wheel and turns it firmly to the right with a determined grin, her braid and mustard coat flying in the wind. Behind her, the old captain keeps pointing at the island on the horizon and laughs, the parrot on his shoulder flapping its wings. The red sails billow. Slow push-in.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de départ : l’image envoyée. Conserver sa composition, sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.
+
+[Réglages d’ensemble]
+Scène : la jeune capitaine à la longue tresse et au manteau moutarde à la barre en bois, Barbe-Grise derrière elle qui montre une île, Pi sur son épaule, voiles rouges au-dessus.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : lent travelling avant en contre-plongée.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–2 s : La jeune capitaine empoigne la barre et la tourne fermement vers la droite avec un sourire décidé, sa tresse et son manteau volant au vent.
+2–5 s : Barbe-Grise continue de montrer l’île et rit, Pi bat des ailes. Les voiles rouges se gonflent.
+
+[Son]
+Barre qui grince, vent dans les voiles, vagues. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+Start frame: the uploaded image. Preserve its composition, lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.
+
+[Overall settings]
+Scene: the young girl captain with a long braid and a mustard coat at the wooden ship’s wheel, Captain Greybeard behind her pointing at an island, Pi on his shoulder, red sails above.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: slow push-in from a low angle.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–2 s: The young girl captain grips the wheel and turns it firmly to the right with a determined grin, her braid and coat flying in the wind.
+2–5 s: Captain Greybeard keeps pointing at the island and laughs, Pi flaps his wings. The red sails billow.
+
+[Audio]
+Creaking wheel, wind in the sails, waves. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
-<h2 class="part">Les enchaînements (image de début et image de fin)</h2>
+<h2 class="part">Les enchaînements (première et dernière image)</h2>
 <p class="intro">Pour relier deux images en un seul clip continu.</p>
 <section class="scene" id="clip-4-5">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-4.png" target="_blank" rel="noopener"><img src="images-depart/image-4.png" alt="Image 4"><span>début</span></a><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span>fin</span></a></div>
@@ -325,32 +754,80 @@ Painterly cinematic animation, exactly the style, light and colours of the image
     <div class="scene-header"><input type="checkbox" data-scene="4-5" aria-label="Clip 4-5 testé"><div class="scene-num">4-5</div>
       <div><div class="scene-desc">Pi se pose sur l’épaule de Barbe-Grise</div><div class="use">Relie l’apparition de Pi au salut : un seul clip continu.</div>
       <div class="use"><b>Image de début :</b> <code>design\com\images-depart\image-4.png</code> · <b>image de fin :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le perroquet descend en planant depuis le soleil et se pose sur l’épaule gauche du vieux capitaine, ailes qui freinent, pendant que la caméra passe d’un plan large à un plan rapproché du capitaine, qui rit et salue la caméra. Mouvement continu et fluide.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot glides down out of the sun and lands on the old captain’s left shoulder, wings braking, while the camera moves in from a wide shot to a medium close-up of the captain, who laughs and waves at the camera. Smooth continuous move.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de début et image de fin : les deux images envoyées. La vidéo commence exactement sur l’image de début et se termine exactement sur l’image de fin ; garder le visage, le costume et les proportions de chaque personnage strictement identiques à ces images.
+
+[Réglages d’ensemble]
+Scène : sur le navire au coucher du soleil, de Pi en vol dans le halo du soleil au plan rapproché de Barbe-Grise avec Pi sur l’épaule.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : mouvement continu et fluide, du plan large au plan rapproché.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–3 s : Pi descend du soleil en planant vers Barbe-Grise et se pose sur son épaule gauche, ailes qui freinent.
+3–5 s : Barbe-Grise rit et salue la caméra.
+
+[Son]
+Battements d’ailes, rire chaleureux, vent et vagues. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+First frame and last frame: the two uploaded images. The video starts exactly on the first frame and ends exactly on the last frame; keep every character’s face, costume and proportions strictly consistent with them.
+
+[Overall settings]
+Scene: on the ship at sunset, from Pi flying in the sun halo to a medium close-up of Captain Greybeard with Pi on his shoulder.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: smooth continuous move in from the wide shot to the medium close-up.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–3 s: Pi glides down out of the sun toward Captain Greybeard and lands on his left shoulder, wings braking.
+3–5 s: Captain Greybeard laughs and waves at the camera.
+
+[Audio]
+Wing flaps, warm laugh, wind and waves. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 <section class="scene" id="clip-3-5">
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-3.png" target="_blank" rel="noopener"><img src="images-depart/image-3.png" alt="Image 3"><span>début</span></a><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span>fin</span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="3-5" aria-label="Clip 3-5 testé"><div class="scene-num">3-5</div>
-      <div><div class="scene-desc">Barbe-Grise se retourne</div><div class="use">Du capitaine vu de dos au salut face caméra (Pi arrive en volant dans le champ).</div>
+      <div><div class="scene-desc">Barbe-Grise se retourne</div><div class="use">Du capitaine vu de dos au salut face caméra, Pi arrive en volant.</div>
       <div class="use"><b>Image de début :</b> <code>design\com\images-depart\image-3.png</code> · <b>image de fin :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le vieux capitaine au bastingage se retourne vers la caméra et salue en riant ; le perroquet entre en volant par le haut de l’image et se pose sur son épaule. La caméra passe de derrière lui à un plan rapproché face à lui. Mouvement continu et fluide.
-Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The old captain at the rail turns around toward the camera and waves with a big laugh; the parrot flies in from the top of the frame and lands on his shoulder. The camera moves in from behind him to a medium close-up in front of him. Smooth continuous move.
-Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
-    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 6 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">[Images]
+Image de début et image de fin : les deux images envoyées. La vidéo commence exactement sur l’image de début et se termine exactement sur l’image de fin ; garder le visage, le costume et les proportions de chaque personnage strictement identiques à ces images.
+
+[Réglages d’ensemble]
+Scène : sur la proue au coucher du soleil, de Barbe-Grise vu de dos au bastingage au plan rapproché face caméra, Pi sur l’épaule.
+Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
+Caméra : arc continu et fluide autour de lui, de dos à face.
+Un seul plan continu. Vertical 9:16.
+
+[Déroulé]
+0–3 s : Barbe-Grise se retourne vers la caméra pendant que la caméra tourne autour de lui.
+3–6 s : Pi entre en volant par le haut de l’image et se pose sur son épaule ; Barbe-Grise rit et salue.
+
+[Son]
+Vent, vagues, battements d’ailes et rire chaleureux. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
+First frame and last frame: the two uploaded images. The video starts exactly on the first frame and ends exactly on the last frame; keep every character’s face, costume and proportions strictly consistent with them.
+
+[Overall settings]
+Scene: on the bow at sunset, from Captain Greybeard seen from behind at the rail to a medium close-up of him facing the camera with Pi on his shoulder.
+Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
+Camera: smooth continuous arc around him, from behind to in front.
+One continuous shot. Vertical 9:16.
+
+[Sequence of events]
+0–3 s: Captain Greybeard turns around toward the camera while the camera arcs around him.
+3–6 s: Pi flies in from the top of the frame and lands on his shoulder; Captain Greybeard laughs and waves.
+
+[Audio]
+Wind, waves, wing flaps and a warm laugh. Natural ambience only. No background music, no subtitles.</pre></div>
   </div></div>
 </section>
 </div>
 <script>
 document.querySelectorAll('.scene input[type="checkbox"]').forEach(cb => {
-  const key = 'moussaillon-test-video-v2-' + cb.dataset.scene;
+  const key = 'moussaillon-test-kling4-' + cb.dataset.scene;
   try { if (localStorage.getItem(key) === '1') { cb.checked = true; cb.closest('.scene').classList.add('done'); } } catch (e) {}
   cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {} cb.closest('.scene').classList.toggle('done', cb.checked); });
 });
