@@ -28,11 +28,11 @@ const SEQUENCE = [
     seq: [['0–1.5 s', 'The bow charges at the camera and slams into the wave; a huge wall of spray explodes upward in glittering gold.', 'La proue fonce sur la caméra et percute la vague ; un énorme mur d’écume explose vers le haut en gerbes dorées.'],
       ['1.5–4 s', 'Spray splashes across the lens, the camera shakes, and the bow towers overhead as the ship surges past; the red sails snap in the wind and the young captain points ahead.', 'L’écume éclabousse l’objectif, la caméra tremble, et la proue surplombe l’image pendant que le navire passe en force ; les voiles rouges claquent au vent et le jeune capitaine montre l’horizon.']],
     son: ['huge wave impact, roaring spray, creaking wood', 'énorme impact de vague, écume qui rugit, bois qui craque'] },
-  { id: '3', titre: 'Le capitaine dévoilé', prio: 2.5, dur: 4, test: 'Le dévoilement en force : la caméra traverse la voile et tourne autour de Barbe-Grise.',
+  { id: '3', titre: 'Le capitaine dévoilé', prio: 2.5, dur: 4, dos: true, test: 'Personnage vu de dos au départ : la caméra ne tourne pas autour de lui. Léger travelling avant à l’épaule ; c’est Barbe-Grise qui se retourne.',
     scene: ['Captain Greybeard seen from behind at the bow rail at sunset, holding a rope, a blurred red sail in the foreground at the left', 'Barbe-Grise vu de dos au bastingage de la proue au coucher du soleil, une main sur un cordage, une voile rouge floue au premier plan à gauche'],
-    cam: ['fast dolly-in through the sail, then a quick orbit around the captain to reveal his face', 'travelling avant rapide à travers la voile, puis orbite rapide autour du capitaine pour découvrir son visage'],
-    seq: [['0–1.5 s', 'A violent gust whips the red sail out of the frame as the camera rushes forward through the gap; his beard braids, feather and coat tails lash in the wind.', 'Une rafale violente arrache la voile rouge hors de l’image pendant que la caméra fonce dans l’ouverture ; les tresses de sa barbe, la plume et les pans du manteau fouettent le vent.'],
-      ['1.5–4 s', 'The camera swings around him as he snaps his head toward the lens with a confident grin, the sunset flaring behind him.', 'La caméra tourne autour de lui au moment où il tourne vivement la tête vers l’objectif avec un sourire assuré, le soleil couchant qui flamboie derrière lui.']],
+    cam: ['slight dolly-in with organic handheld movement, staying behind the captain', 'léger travelling avant avec un mouvement organique de caméra à l’épaule, qui reste derrière le capitaine'],
+    seq: [['0–1.5 s', 'A violent gust whips the red sail out of the frame, revealing the captain; his beard braids, feather and coat tails lash in the wind.', 'Une rafale violente arrache la voile rouge hors de l’image et dévoile le capitaine ; les tresses de sa barbe, la plume et les pans du manteau fouettent le vent.'],
+      ['1.5–4 s', 'He turns his head over his shoulder toward the lens and breaks into a confident grin, the sunset flaring ahead of him.', 'Il tourne la tête par-dessus son épaule vers l’objectif et lance un sourire assuré, le soleil couchant qui flamboie devant lui.']],
     son: ['sail snapping in a gust, wind and waves', 'voile qui claque dans une rafale, vent et vagues'] },
   { id: '4', titre: 'L’apparition de Pi', prio: 5, dur: 4, test: 'Pi pique droit sur l’objectif : test des ailes en vol rapide.',
     scene: ['Pi the parrot flying in front of a glowing sun halo above the ship, Captain Greybeard below at the bow rail with his arm raised', 'Pi le perroquet en vol devant un halo de soleil lumineux au-dessus du navire, Barbe-Grise en bas au bastingage, le bras levé'],
@@ -138,10 +138,10 @@ const LIENS = [
     seq: [['0–2 s', 'Pi dives out of the sun and the camera whips down with him toward Captain Greybeard.', 'Pi pique hors du soleil et la caméra plonge avec lui vers Barbe-Grise.'],
       ['2–4 s', 'Pi lands on his left shoulder with a flurry of wings and the captain bursts out laughing and waves at the lens.', 'Pi se pose sur son épaule gauche dans un tourbillon d’ailes et le capitaine éclate de rire en saluant l’objectif.']],
     son: ['wing whoosh, hearty laugh, wind and waves', 'souffle d’ailes, rire sonore, vent et vagues'] },
-  { id: '3-5', debut: '3', fin: '5', titre: 'Barbe-Grise se retourne', dur: 5, test: 'Du capitaine vu de dos au salut face caméra, en orbite rapide.',
+  { id: '3-5', debut: '3', fin: '5', titre: 'Barbe-Grise se retourne', dur: 5, dos: true, test: 'Du capitaine vu de dos au salut face caméra : c’est lui qui se retourne, la caméra ne tourne pas autour de lui.',
     scene: ['on the bow at sunset, from Captain Greybeard seen from behind at the rail to a medium close-up of him facing the camera with Pi on his shoulder', 'sur la proue au coucher du soleil, de Barbe-Grise vu de dos au bastingage au plan rapproché face caméra, Pi sur l’épaule'],
-    cam: ['fast 180-degree orbit around him, from behind to in front', 'orbite rapide à 180 degrés autour de lui, de dos à face'],
-    seq: [['0–2.5 s', 'The camera whips around Captain Greybeard as he spins to face it, coat flaring.', 'La caméra tourne vivement autour de Barbe-Grise pendant qu’il pivote pour lui faire face, le manteau qui s’évase.'],
+    cam: ['slight dolly-in with organic handheld movement; the camera keeps its position and the captain turns around to face it', 'léger travelling avant avec un mouvement organique de caméra à l’épaule ; la caméra garde sa place et c’est le capitaine qui se retourne vers elle'],
+    seq: [['0–2.5 s', 'Captain Greybeard lets go of the rope and turns around to face the camera, coat flaring in the wind.', 'Barbe-Grise lâche le cordage et se retourne face à la caméra, le manteau qui s’évase au vent.'],
       ['2.5–5 s', 'Pi shoots into the frame from above and lands on his shoulder; the captain laughs and waves at the lens.', 'Pi entre en flèche par le haut de l’image et se pose sur son épaule ; le capitaine rit et salue l’objectif.']],
     son: ['wind gust, wing whoosh, hearty laugh', 'rafale de vent, souffle d’ailes, rire sonore'] },
 ];
@@ -152,16 +152,18 @@ const T = {
     start: 'Start frame: the uploaded image. The video starts exactly on it; preserve its lighting, colours and painterly style, and keep every character’s face, costume and proportions strictly consistent with it from the first to the last second.',
     frames: 'First frame and last frame: the two uploaded images. The video starts exactly on the first frame and ends exactly on the last frame; keep every character’s face, costume and proportions strictly consistent with them.',
     scene: 'Scene', style: 'Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.', cam: 'Camera', shot: 'Action-movie energy: fast, bold, motivated camera movement from the very first frame, natural motion blur. One continuous shot. Vertical 9:16.',
+    shotDos: 'Organic handheld camera: subtle natural sway and a slight dolly-in only; the camera stays on the same side of the character throughout. The energy comes from the wind and the character’s own movement. One continuous shot. Vertical 9:16.',
     after: 'Natural ambience only. No background music, no subtitles.' },
   fr: { assets: '[Images]', set: '[Réglages d’ensemble]', seq: '[Déroulé]', audio: '[Son]',
     start: 'Image de départ : l’image envoyée. La vidéo commence exactement sur elle ; conserver sa lumière, ses couleurs et son style peint, et garder le visage, le costume et les proportions de chaque personnage strictement identiques à l’image, de la première à la dernière seconde.',
     frames: 'Image de début et image de fin : les deux images envoyées. La vidéo commence exactement sur l’image de début et se termine exactement sur l’image de fin ; garder le visage, le costume et les proportions de chaque personnage strictement identiques à ces images.',
     scene: 'Scène', style: 'Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.', cam: 'Caméra', shot: 'Énergie de film d’action : mouvement de caméra rapide, franc et motivé dès la première image, flou de mouvement naturel. Un seul plan continu. Vertical 9:16.',
+    shotDos: 'Caméra à l’épaule organique : léger balancement naturel et léger travelling avant seulement ; la caméra reste du même côté du personnage du début à la fin. L’énergie vient du vent et du mouvement du personnage lui-même. Un seul plan continu. Vertical 9:16.',
     after: 'Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.' },
 };
 const prompt = (p, lang, lien) => {
   const L = T[lang], k = lang === 'fr' ? 1 : 0, sep = lang === 'fr' ? ' : ' : ': ';
-  return [L.assets, lien ? L.frames : L.start, '', L.set, `${L.scene}${sep}${p.scene[k]}.`, L.style, `${L.cam}${sep}${p.cam[k]}.`, L.shot, '',
+  return [L.assets, lien ? L.frames : L.start, '', L.set, `${L.scene}${sep}${p.scene[k]}.`, L.style, `${L.cam}${sep}${p.cam[k]}.`, p.dos ? L.shotDos : L.shot, '',
     L.seq, ...p.seq.map(s => `${s[0]}${sep}${s[k + 1]}`), '', L.audio, `${p.son[k][0].toUpperCase()}${p.son[k].slice(1)}. ${L.after}`].join('\n');
 };
 
@@ -235,6 +237,7 @@ pre{margin:0;padding:14px;background:var(--panel-2);font:12.5px/1.5 Consolas,'SF
 <li>Colle le prompt (<b>« Copier EN »</b>). <b>Pas de prompt négatif</b> : le guide de Kling 4.0 déconseille les instructions négatives et ne garde que « pas de sous-titres, pas de musique de fond », déjà dans chaque prompt. Tout le reste est dit en positif (« garder les visages strictement identiques »).</li>
 <li>Chaque prompt suit la structure du guide : rôle de l’image, réglages d’ensemble, déroulé minuté, son. « Un seul plan continu » empêche Kling 4.0 de découper tout seul (le multi-plan est activé par défaut).</li>
 <li><b>Caméra de film d’action</b> : chaque prompt nomme un mouvement franc (drone FPV en piqué, panoramique éclair, orbite rapide, travelling avant rapide, caméra à l’épaule) et l’action démarre dès la première image. Si un visage se déforme dans un mouvement trop violent, garde le mouvement et passe la durée à 5 s.</li>
+<li><b>Personnage vu de dos au départ</b> (clip 3, enchaînement 3 → 5) : jamais d’orbite ni de caméra qui tourne autour de lui. Léger travelling avant et caméra à l’épaule organique ; c’est le personnage qui se retourne.</li>
 <li>Commence par les clips encadrés en or (<b>${ordre}</b>) : visages, main, regard caméra. S’ils tiennent, les autres passeront.</li>
 <li>Les <b>enchaînements</b>, en bas : première image et dernière image dans l’onglet Frames, le modèle invente le mouvement entre les deux.</li>
 </ol>

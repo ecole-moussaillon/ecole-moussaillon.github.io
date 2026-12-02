@@ -48,6 +48,7 @@ pre{margin:0;padding:14px;background:var(--panel-2);font:12.5px/1.5 Consolas,'SF
 <li>Colle le prompt (<b>« Copier EN »</b>). <b>Pas de prompt négatif</b> : le guide de Kling 4.0 déconseille les instructions négatives et ne garde que « pas de sous-titres, pas de musique de fond », déjà dans chaque prompt. Tout le reste est dit en positif (« garder les visages strictement identiques »).</li>
 <li>Chaque prompt suit la structure du guide : rôle de l’image, réglages d’ensemble, déroulé minuté, son. « Un seul plan continu » empêche Kling 4.0 de découper tout seul (le multi-plan est activé par défaut).</li>
 <li><b>Caméra de film d’action</b> : chaque prompt nomme un mouvement franc (drone FPV en piqué, panoramique éclair, orbite rapide, travelling avant rapide, caméra à l’épaule) et l’action démarre dès la première image. Si un visage se déforme dans un mouvement trop violent, garde le mouvement et passe la durée à 5 s.</li>
+<li><b>Personnage vu de dos au départ</b> (clip 3, enchaînement 3 → 5) : jamais d’orbite ni de caméra qui tourne autour de lui. Léger travelling avant et caméra à l’épaule organique ; c’est le personnage qui se retourne.</li>
 <li>Commence par les clips encadrés en or (<b>5, 9, 3</b>) : visages, main, regard caméra. S’ils tiennent, les autres passeront.</li>
 <li>Les <b>enchaînements</b>, en bas : première image et dernière image dans l’onglet Frames, le modèle invente le mouvement entre les deux.</li>
 </ol>
@@ -146,7 +147,7 @@ Huge wave impact, roaring spray, creaking wood. Natural ambience only. No backgr
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-3.png" target="_blank" rel="noopener"><img src="images-depart/image-3.png" alt="Image 3"><span></span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="3" aria-label="Clip 3 testé"><div class="scene-num">3</div>
-      <div><div class="scene-desc">Le capitaine dévoilé</div><div class="use">Le dévoilement en force : la caméra traverse la voile et tourne autour de Barbe-Grise.</div>
+      <div><div class="scene-desc">Le capitaine dévoilé</div><div class="use">Personnage vu de dos au départ : la caméra ne tourne pas autour de lui. Léger travelling avant à l’épaule ; c’est Barbe-Grise qui se retourne.</div>
       <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-3.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 4 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
     <pre class="prompt-fr">[Images]
@@ -155,12 +156,12 @@ Image de départ : l’image envoyée. La vidéo commence exactement sur elle ; 
 [Réglages d’ensemble]
 Scène : Barbe-Grise vu de dos au bastingage de la proue au coucher du soleil, une main sur un cordage, une voile rouge floue au premier plan à gauche.
 Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
-Caméra : travelling avant rapide à travers la voile, puis orbite rapide autour du capitaine pour découvrir son visage.
-Énergie de film d’action : mouvement de caméra rapide, franc et motivé dès la première image, flou de mouvement naturel. Un seul plan continu. Vertical 9:16.
+Caméra : léger travelling avant avec un mouvement organique de caméra à l’épaule, qui reste derrière le capitaine.
+Caméra à l’épaule organique : léger balancement naturel et léger travelling avant seulement ; la caméra reste du même côté du personnage du début à la fin. L’énergie vient du vent et du mouvement du personnage lui-même. Un seul plan continu. Vertical 9:16.
 
 [Déroulé]
-0–1.5 s : Une rafale violente arrache la voile rouge hors de l’image pendant que la caméra fonce dans l’ouverture ; les tresses de sa barbe, la plume et les pans du manteau fouettent le vent.
-1.5–4 s : La caméra tourne autour de lui au moment où il tourne vivement la tête vers l’objectif avec un sourire assuré, le soleil couchant qui flamboie derrière lui.
+0–1.5 s : Une rafale violente arrache la voile rouge hors de l’image et dévoile le capitaine ; les tresses de sa barbe, la plume et les pans du manteau fouettent le vent.
+1.5–4 s : Il tourne la tête par-dessus son épaule vers l’objectif et lance un sourire assuré, le soleil couchant qui flamboie devant lui.
 
 [Son]
 Voile qui claque dans une rafale, vent et vagues. Ambiance naturelle uniquement. Pas de musique de fond, pas de sous-titres.</pre><pre class="prompt-en" hidden>[Assets]
@@ -169,12 +170,12 @@ Start frame: the uploaded image. The video starts exactly on it; preserve its li
 [Overall settings]
 Scene: Captain Greybeard seen from behind at the bow rail at sunset, holding a rope, a blurred red sail in the foreground at the left.
 Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
-Camera: fast dolly-in through the sail, then a quick orbit around the captain to reveal his face.
-Action-movie energy: fast, bold, motivated camera movement from the very first frame, natural motion blur. One continuous shot. Vertical 9:16.
+Camera: slight dolly-in with organic handheld movement, staying behind the captain.
+Organic handheld camera: subtle natural sway and a slight dolly-in only; the camera stays on the same side of the character throughout. The energy comes from the wind and the character’s own movement. One continuous shot. Vertical 9:16.
 
 [Sequence of events]
-0–1.5 s: A violent gust whips the red sail out of the frame as the camera rushes forward through the gap; his beard braids, feather and coat tails lash in the wind.
-1.5–4 s: The camera swings around him as he snaps his head toward the lens with a confident grin, the sunset flaring behind him.
+0–1.5 s: A violent gust whips the red sail out of the frame, revealing the captain; his beard braids, feather and coat tails lash in the wind.
+1.5–4 s: He turns his head over his shoulder toward the lens and breaks into a confident grin, the sunset flaring ahead of him.
 
 [Audio]
 Sail snapping in a gust, wind and waves. Natural ambience only. No background music, no subtitles.</pre></div>
@@ -798,7 +799,7 @@ Wing whoosh, hearty laugh, wind and waves. Natural ambience only. No background 
   <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-3.png" target="_blank" rel="noopener"><img src="images-depart/image-3.png" alt="Image 3"><span>début</span></a><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span>fin</span></a></div>
   <div class="body">
     <div class="scene-header"><input type="checkbox" data-scene="3-5" aria-label="Clip 3-5 testé"><div class="scene-num">3-5</div>
-      <div><div class="scene-desc">Barbe-Grise se retourne</div><div class="use">Du capitaine vu de dos au salut face caméra, en orbite rapide.</div>
+      <div><div class="scene-desc">Barbe-Grise se retourne</div><div class="use">Du capitaine vu de dos au salut face caméra : c’est lui qui se retourne, la caméra ne tourne pas autour de lui.</div>
       <div class="use"><b>Image de début :</b> <code>design\com\images-depart\image-3.png</code> · <b>image de fin :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt Kling 4.0 · 5 s · 9:16 · 720p</span><button class="copy-btn" type="button">Copier EN</button></div>
     <pre class="prompt-fr">[Images]
@@ -807,11 +808,11 @@ Image de début et image de fin : les deux images envoyées. La vidéo commence 
 [Réglages d’ensemble]
 Scène : sur la proue au coucher du soleil, de Barbe-Grise vu de dos au bastingage au plan rapproché face caméra, Pi sur l’épaule.
 Style visuel : animation cinématographique peinte à la main, exactement comme sur l’image envoyée ; lumière dorée et chaude, image nette et propre.
-Caméra : orbite rapide à 180 degrés autour de lui, de dos à face.
-Énergie de film d’action : mouvement de caméra rapide, franc et motivé dès la première image, flou de mouvement naturel. Un seul plan continu. Vertical 9:16.
+Caméra : léger travelling avant avec un mouvement organique de caméra à l’épaule ; la caméra garde sa place et c’est le capitaine qui se retourne vers elle.
+Caméra à l’épaule organique : léger balancement naturel et léger travelling avant seulement ; la caméra reste du même côté du personnage du début à la fin. L’énergie vient du vent et du mouvement du personnage lui-même. Un seul plan continu. Vertical 9:16.
 
 [Déroulé]
-0–2.5 s : La caméra tourne vivement autour de Barbe-Grise pendant qu’il pivote pour lui faire face, le manteau qui s’évase.
+0–2.5 s : Barbe-Grise lâche le cordage et se retourne face à la caméra, le manteau qui s’évase au vent.
 2.5–5 s : Pi entre en flèche par le haut de l’image et se pose sur son épaule ; le capitaine rit et salue l’objectif.
 
 [Son]
@@ -821,11 +822,11 @@ First frame and last frame: the two uploaded images. The video starts exactly on
 [Overall settings]
 Scene: on the bow at sunset, from Captain Greybeard seen from behind at the rail to a medium close-up of him facing the camera with Pi on his shoulder.
 Visual style: painterly cinematic hand-painted animation, exactly as in the uploaded image; warm golden light, clean frame.
-Camera: fast 180-degree orbit around him, from behind to in front.
-Action-movie energy: fast, bold, motivated camera movement from the very first frame, natural motion blur. One continuous shot. Vertical 9:16.
+Camera: slight dolly-in with organic handheld movement; the camera keeps its position and the captain turns around to face it.
+Organic handheld camera: subtle natural sway and a slight dolly-in only; the camera stays on the same side of the character throughout. The energy comes from the wind and the character’s own movement. One continuous shot. Vertical 9:16.
 
 [Sequence of events]
-0–2.5 s: The camera whips around Captain Greybeard as he spins to face it, coat flaring.
+0–2.5 s: Captain Greybeard lets go of the rope and turns around to face the camera, coat flaring in the wind.
 2.5–5 s: Pi shoots into the frame from above and lands on his shoulder; the captain laughs and waves at the lens.
 
 [Audio]
