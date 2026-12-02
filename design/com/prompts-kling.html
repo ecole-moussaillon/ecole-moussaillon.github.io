@@ -8,21 +8,26 @@ body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-a
 .container{max-width:1000px;margin:0 auto}
 h1{font:600 30px/1.1 Georgia,serif;margin:0 0 4px;color:var(--accent)}
 h2{font:600 20px Georgia,serif;color:var(--accent);margin:0 0 8px}
+h2.part{font-size:22px;margin:34px 0 6px}
+.intro{color:var(--dim);font-size:14px;margin:0 0 14px}
 .subtitle{color:var(--dim);font-size:14px;margin-bottom:24px}
 .howto{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:14px 18px;font-size:14px;color:var(--dim);margin-bottom:20px}
-.howto ol,.howto ul{margin:4px 0 8px;padding-left:22px}
+.howto ol{margin:4px 0 8px;padding-left:22px}
 .howto b{color:var(--text)}
 table{width:100%;border-collapse:collapse;font-size:14px;color:var(--text);margin-top:6px}
 td,th{border-bottom:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
 th{color:var(--accent);font-weight:600}
 .scene{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+.scene.prio{border-color:var(--accent)}
 .row{display:flex;gap:18px;align-items:flex-start}
-.start{flex:none;width:170px}
-.start img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block}
+.thumbs{flex:none;display:flex;gap:8px}
+.start{width:150px;color:var(--dim);font-size:12px;text-decoration:none;text-align:center}
+.thumbs .start + .start{width:150px}
+.start img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px;border:1px solid var(--border);display:block;margin-bottom:2px}
 .body{flex:1;min-width:0}
 .scene-header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
 .scene-header input{width:20px;height:20px;margin-top:3px;accent-color:var(--done);flex:none;cursor:pointer}
-.scene-num{font-size:20px;font-weight:700;color:var(--accent);min-width:28px}
+.scene-num{font-size:20px;font-weight:700;color:var(--accent);min-width:30px}
 .scene-desc{font-size:17px;font-weight:600}
 .use{font-size:13px;color:var(--dim)}
 .use b{color:var(--text);font-weight:600}
@@ -32,104 +37,320 @@ pre{margin:0;padding:14px;background:var(--panel-2);font:12.5px/1.5 Consolas,'SF
 .prompt-label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--border);font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
 .copy-btn{background:var(--accent);color:var(--bg);border:0;border-radius:5px;padding:6px 12px;font:600 12px system-ui,sans-serif;cursor:pointer;flex:none}
 .copy-btn.copied{background:var(--done)}
-@media (max-width:640px){.row{flex-direction:column}.start{width:140px}}
+@media (max-width:700px){.row{flex-direction:column}.start{width:120px}}
 </style></head><body><div class="container">
 <h1>Moussaillon : test vidéo à petit coût</h1>
-<div class="subtitle">Image → vidéo (Kling ou équivalent) · 5 plans · 5 s · 9:16 · avant de lancer Seedance</div>
+<div class="subtitle">Image → vidéo (Kling ou équivalent) · 10 clips de la séquence, 8 idées, 2 enchaînements · 5 s · 9:16 · avant de lancer Seedance</div>
 <div class="howto">
 <h2>Comment tester</h2>
 <ol>
-<li>Choisis le mode <b>image → vidéo</b>, joins l’<b>image de départ</b> du plan (vignette à gauche), format <b>9:16</b>, durée <b>5 s</b>, qualité <b>standard</b> : c’est le moins cher et ça suffit pour juger.</li>
+<li>Mode <b>image → vidéo</b>, joins l’<b>image de départ</b> (vignette à gauche, clic pour la pleine définition), format <b>9:16</b>, durée <b>5 s</b>, qualité <b>standard</b> : le moins cher, et ça suffit pour juger.</li>
 <li>Colle le prompt (<b>« Copier EN »</b>) et, si l’outil a un champ « prompt négatif », le prompt négatif.</li>
-<li>Commence par les plans <b>1</b> et <b>4</b> : s’ils tiennent les visages, les autres passeront. Si un modèle échoue sur le plan 1, inutile d’aller plus loin avec lui.</li>
+<li>Commence par les clips encadrés en or (<b>5, 9, 3</b>) : ce sont les plus durs (visages, main, regard caméra). Si un modèle échoue dessus, inutile d’aller plus loin avec lui.</li>
 <li>Pour comparer deux modèles, garde exactement la même image, le même prompt et la même durée.</li>
+<li>Les <b>enchaînements</b>, en bas, demandent un outil qui accepte une <b>image de fin</b> : le modèle invente le mouvement entre les deux.</li>
 </ol>
-<p>Les images de départ sont pour l’instant les maquettes composées avec les visuels du jeu. Les images ChatGPT (<code>prompts-images.html</code>) les remplaceront ensuite.</p>
-<p>Les répliques (« Ohé, moussaillon ! », « Raté de peu ! ») sont retirées pour ce test : la voix off des scripts parle par-dessus.</p>
+<p>Images : série ChatGPT « peinture cinématographique » du 02/12/2026, rangées dans <code>design/com/images-depart/</code> (hors git). Les répliques (« Ohé, moussaillon ! ») sont retirées : la voix off des scripts parle par-dessus.</p>
 <h2 style="margin-top:14px">Grille de jugement</h2>
 <table><thead><tr><th>Critère</th><th>Ce qu’on regarde</th></tr></thead><tbody>
 <tr><td>Identité</td><td>Le visage, la barbe, le chapeau et les couleurs restent ceux de l’image jusqu’à la dernière seconde.</td></tr>
-<tr><td>Mains et ailes</td><td>Pas de doigts en trop, l’aile de Pi garde ses plumes.</td></tr>
+<tr><td>Mains et ailes</td><td>Pas de doigts en trop, les ailes de Pi gardent leurs plumes et leurs couleurs.</td></tr>
 <tr><td>Mouvement</td><td>Fluide, sans saccade ni déformation ; l’action demandée est bien jouée.</td></tr>
-<tr><td>Style</td><td>Le rendu peint du jeu, pas un rendu photo ni un dessin plat.</td></tr>
+<tr><td>Style</td><td>Le rendu peint de l’image, pas un rendu photo ni un dessin plat.</td></tr>
 <tr><td>Propreté</td><td>Aucun texte, aucun logo, aucun scintillement.</td></tr>
 <tr><td>Utilisable</td><td>Au moins 3 s d’affilée gardables au montage.</td></tr>
 </tbody></table>
 </div>
-<section class="scene" id="plan-1">
-  <div class="row"><a class="start" href="images-depart/plan-1.png" target="_blank" rel="noopener"><img src="images-depart/plan-1.png" alt="Image de départ du plan 1"></a>
+<h2 class="part">La séquence d’ouverture</h2>
+<p class="intro">Le navire, la proue, le capitaine dévoilé, l’apparition de Pi, puis l’aventure jusqu’au plan final.</p>
+<section class="scene" id="clip-1">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-1.png" target="_blank" rel="noopener"><img src="images-depart/image-1.png" alt="Image 1"><span></span></a></div>
   <div class="body">
-    <div class="scene-header"><input type="checkbox" data-scene="1" aria-label="Plan 1 testé"><div class="scene-num">1.</div>
-      <div><div class="scene-desc">Barbe-Grise salue sur le quai</div><div class="use">À tester en premier : un visage qui rit et une main en mouvement, le plus dur à tenir.</div>
-      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\plan-1.png</code></div></div></div>
+    <div class="scene-header"><input type="checkbox" data-scene="1" aria-label="Clip 1 testé"><div class="scene-num">1</div>
+      <div><div class="scene-desc">Le navire sur la mer</div><div class="use">Ouverture. Sans visage : bon test de fluidité de l’eau et du sillage.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-1.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le capitaine pirate barbu termine son salut d’un grand geste amical de la main droite et rit chaleureusement ; sa barbe tressée rebondit et la plume rouge frémit dans la brise. Le perroquet sur son épaule hoche la tête et gonfle ses plumes. Les lanternes scintillent dans le port flou derrière. Lent travelling avant.
-Animation 3D façon peinture, lumière dorée et chaude, mouvement fluide et naturel. Garder les personnages, les visages et les costumes exactement comme sur l’image.</pre><pre class="prompt-en" hidden>The bearded pirate captain finishes his wave with a big friendly swing of his right hand and laughs warmly; his braided beard bounces and the red feather flutters in the breeze. The parrot on his shoulder bobs its head and fluffs its feathers. Lantern lights twinkle in the blurred harbour behind. Slow push-in.
-Painterly 3D animation, warm golden light, smooth natural motion. Keep the characters, faces and costumes exactly as in the image.</pre></div>
+    <pre class="prompt-fr">Plan aérien en hauteur. Le navire aux voiles rouges avance sur la mer turquoise, son sillage blanc courbe s’allongeant derrière lui ; les reflets du soleil scintillent sur l’eau. Les mouettes du bas planent lentement à travers l’image. La caméra descend lentement et se rapproche du navire. Les îles à l’horizon restent immobiles.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>High aerial shot. The red-sailed ship sails forward across the turquoise sea, its curving white wake stretching behind it; sun glitter sparkles on the water. The seagulls at the bottom glide slowly across the frame. The camera slowly descends and pushes toward the ship. The islands on the horizon stay still.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing</pre></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
   </div></div>
 </section>
-<section class="scene" id="plan-4">
-  <div class="row"><a class="start" href="images-depart/plan-4.png" target="_blank" rel="noopener"><img src="images-depart/plan-4.png" alt="Image de départ du plan 4"></a>
+<section class="scene" id="clip-2">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-2.png" target="_blank" rel="noopener"><img src="images-depart/image-2.png" alt="Image 2"><span></span></a></div>
   <div class="body">
-    <div class="scene-header"><input type="checkbox" data-scene="4" aria-label="Plan 4 testé"><div class="scene-num">4.</div>
-      <div><div class="scene-desc">Pi réfléchit puis montre de l’aile</div><div class="use">À tester en second : un petit personnage expressif, des plumes, un geste d’aile.</div>
-      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\plan-4.png</code></div></div></div>
+    <div class="scene-header"><input type="checkbox" data-scene="2" aria-label="Clip 2 testé"><div class="scene-num">2</div>
+      <div><div class="scene-desc">La proue fend la vague</div><div class="use">Beaucoup d’eau et d’écume : test de physique.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-2.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le perroquet se tapote le bec deux fois du bout de l’aile, la tête penchée, en réfléchissant. Puis ses yeux s’illuminent, il sourit gentiment à la caméra et ouvre l’aile pour montrer le côté, avec un petit signe de tête. Les plumes bougent doucement. Lumières chaudes et floues du port derrière. Caméra fixe, puis léger travelling avant.
-Animation 3D façon peinture, lumière dorée et chaude, mouvement fluide et naturel. Garder les personnages, les visages et les costumes exactement comme sur l’image.</pre><pre class="prompt-en" hidden>The parrot taps its beak twice with the tip of its wing, head tilted, thinking. Then its eyes light up, it smiles kindly at the camera and opens its wing to point to the side, with a little nod. Feathers move softly. Warm blurred harbour lights behind. Static camera, then a gentle push-in.
-Painterly 3D animation, warm golden light, smooth natural motion. Keep the characters, faces and costumes exactly as in the image.</pre></div>
+    <pre class="prompt-fr">Contre-plongée au ras de l’eau. La proue du navire plonge vers l’avant à travers la vague ; une grande couronne d’écume jaillit et retombe en gouttelettes dorées scintillantes. Les voiles rouges se gonflent et les flammes claquent au vent. Le navire monte et descend sur la houle. Léger tremblement de caméra à l’impact, puis stable.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Low angle at water level. The bow of the ship plunges forward through the wave; a big crown of spray bursts up and falls back in glittering golden droplets. The red sails billow and the pennants snap in the wind. The ship rises and falls on the swell. Slight camera shake from the impact, then steady.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing</pre></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
   </div></div>
 </section>
-<section class="scene" id="plan-2">
-  <div class="row"><a class="start" href="images-depart/plan-2.png" target="_blank" rel="noopener"><img src="images-depart/plan-2.png" alt="Image de départ du plan 2"></a>
+<section class="scene prio" id="clip-3">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-3.png" target="_blank" rel="noopener"><img src="images-depart/image-3.png" alt="Image 3"><span></span></a></div>
   <div class="body">
-    <div class="scene-header"><input type="checkbox" data-scene="2" aria-label="Plan 2 testé"><div class="scene-num">2.</div>
-      <div><div class="scene-desc">Le jeune capitaine à la proue</div><div class="use">Un visage d’enfant en gros plan, le vent, un regard caméra.</div>
-      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\plan-2.png</code></div></div></div>
+    <div class="scene-header"><input type="checkbox" data-scene="3" aria-label="Clip 3 testé"><div class="scene-num">3</div>
+      <div><div class="scene-desc">Le capitaine dévoilé</div><div class="use">Le dévoilement : la voile s’écarte et le visage, vu de dos au départ, doit rester celui de Barbe-Grise.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-3.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le jeune garçon pirate sourit avec assurance ; le vent soulève la plume rouge et les pans du bandana rouge. Il tourne la tête vers l’île à l’horizon, plisse les yeux d’un air décidé, puis revient vers la caméra avec un grand sourire. La mer scintille derrière lui. Lent arc de caméra vers la droite.
-Animation 3D façon peinture, lumière dorée et chaude, mouvement fluide et naturel. Garder les personnages, les visages et les costumes exactement comme sur l’image.</pre><pre class="prompt-en" hidden>The young pirate boy smiles confidently; the wind lifts the red feather and the red bandana tails. He turns his head toward the island on the horizon, narrows his eyes with determination, then looks back at the camera with a wide grin. The sea sparkles behind him. Slow arc to the right.
-Painterly 3D animation, warm golden light, smooth natural motion. Keep the characters, faces and costumes exactly as in the image.</pre></div>
+    <pre class="prompt-fr">La voile rouge floue du premier plan s’écarte vers la gauche dans une rafale de vent et dévoile toute la scène. Le vieux capitaine pirate au bastingage lâche le cordage, tourne lentement la tête par-dessus son épaule vers la caméra et esquisse un sourire chaleureux et complice. Les tresses de sa barbe, la plume rouge et les pans du manteau volent au vent. La mer scintille au coucher du soleil. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The out-of-focus red sail in the foreground sweeps away to the left in a gust of wind, revealing the whole scene. The old pirate captain at the rail lets go of the rope, slowly turns his head over his shoulder toward the camera and breaks into a warm, knowing smile. His beard braids, red feather and coat tails blow in the wind. The sea sparkles in the sunset. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing</pre></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
   </div></div>
 </section>
-<section class="scene" id="plan-3">
-  <div class="row"><a class="start" href="images-depart/plan-3.png" target="_blank" rel="noopener"><img src="images-depart/plan-3.png" alt="Image de départ du plan 3"></a>
+<section class="scene" id="clip-4">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-4.png" target="_blank" rel="noopener"><img src="images-depart/image-4.png" alt="Image 4"><span></span></a></div>
   <div class="body">
-    <div class="scene-header"><input type="checkbox" data-scene="3" aria-label="Plan 3 testé"><div class="scene-num">3.</div>
-      <div><div class="scene-desc">Le Kraken dans la tempête</div><div class="use">L’eau, la pluie et un grand mouvement : on voit si le modèle tient la physique.</div>
-      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\plan-3.png</code></div></div></div>
+    <div class="scene-header"><input type="checkbox" data-scene="4" aria-label="Clip 4 testé"><div class="scene-num">4</div>
+      <div><div class="scene-desc">L’apparition de Pi</div><div class="use">Un vol : on regarde si les ailes gardent leurs plumes et leurs couleurs.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-4.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le Kraken violet sort encore plus haut de la mer d’orage avec une moue grognonne et comique, tentacules qui ondulent, énormes gerbes d’eau blanche. Au premier plan, le navire aux voiles rouges tangue sur les grosses vagues, voiles qui claquent. Des éclairs illuminent les nuages violets sombres, la pluie tombe en diagonale. Lent travelling avant, au ras des vagues.
-Animation 3D façon peinture, lumière dorée et chaude, mouvement fluide et naturel. Garder les personnages, les visages et les costumes exactement comme sur l’image.</pre><pre class="prompt-en" hidden>The purple kraken rises higher out of the stormy sea with a comic grumpy frown, tentacles waving, huge splashes of white water. In the foreground the red-sailed ship rocks on the big waves, sails flapping. Lightning flashes in the dark purple clouds, rain falls diagonally. Slow push-in, low over the waves.
-Painterly 3D animation, warm golden light, smooth natural motion. Keep the characters, faces and costumes exactly as in the image.</pre></div>
+    <pre class="prompt-fr">Le perroquet bat puissamment des ailes devant le halo lumineux du soleil, puis plane en descendant vers le capitaine, en laissant une traînée d’étincelles dorées et une plume détachée qui tourbillonne dans l’air. En bas, le capitaine rit et tend le bras plus haut vers le perroquet. La voile rouge ondule. La caméra s’incline légèrement vers le bas en suivant le perroquet.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot flaps its wings powerfully in front of the glowing sun halo, then glides down toward the captain, trailing golden sparkles and a loose feather that twirls in the air. Below, the captain laughs and reaches his arm higher toward the parrot. The red sail ripples. The camera tilts down slightly, following the parrot.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing</pre></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
   </div></div>
 </section>
-<section class="scene" id="plan-6">
-  <div class="row"><a class="start" href="images-depart/plan-6.png" target="_blank" rel="noopener"><img src="images-depart/plan-6.png" alt="Image de départ du plan 6"></a>
+<section class="scene prio" id="clip-5">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span></span></a></div>
   <div class="body">
-    <div class="scene-header"><input type="checkbox" data-scene="6" aria-label="Plan 6 testé"><div class="scene-num">6.</div>
-      <div><div class="scene-desc">Le navire file vers les îles (plan final)</div><div class="use">Le plus simple : la mer et le navire, sans visage. Bon test de fluidité et de format.</div>
-      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\plan-6.png</code></div></div></div>
+    <div class="scene-header"><input type="checkbox" data-scene="5" aria-label="Clip 5 testé"><div class="scene-num">5</div>
+      <div><div class="scene-desc">Barbe-Grise et Pi : « Ohé, moussaillon ! »</div><div class="use">À tester en premier : un visage qui rit, une main qui salue, Pi qui bouge. Le plus dur à tenir.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">Le navire aux voiles rouges avance vers les îles tropicales à l’horizon, voiles gonflées, en laissant un sillage blanc ; les vagues roulent et scintillent sous le soleil bas. Lente grue qui monte et recule. Le ciel du tiers supérieur reste dégagé et calme.
-Animation 3D façon peinture, lumière dorée et chaude, mouvement fluide et naturel. Garder les personnages, les visages et les costumes exactement comme sur l’image.</pre><pre class="prompt-en" hidden>The red-sailed ship sails forward toward the tropical islands on the horizon, sails full, leaving a white wake; waves roll and glitter in the low sun. Slow crane up and back. The sky in the top third stays clear and calm.
-Painterly 3D animation, warm golden light, smooth natural motion. Keep the characters, faces and costumes exactly as in the image.</pre></div>
+    <pre class="prompt-fr">Le vieux capitaine pirate salue la caméra de la main droite d’un grand geste amical et rit chaleureusement, les yeux plissés, sa barbe tressée qui rebondit. Le perroquet sur son épaule replie ses ailes, s’installe et hoche joyeusement la tête. La voile rouge ondule dans la brise derrière eux. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The old pirate captain waves his right hand at the camera in a big friendly greeting and laughs warmly, eyes crinkling, his braided beard bouncing. The parrot on his shoulder folds its wings, settles down and bobs its head happily. The red sail ripples in the breeze behind them. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
     <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
-    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing</pre></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-6">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-6.png" target="_blank" rel="noopener"><img src="images-depart/image-6.png" alt="Image 6"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="6" aria-label="Clip 6 testé"><div class="scene-num">6</div>
+      <div><div class="scene-desc">Le jeune capitaine prend la barre</div><div class="use">Deux personnages et des mains sur la barre : test de cohérence à deux.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-6.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le jeune garçon pirate empoigne la barre et la tourne fermement vers la droite avec un sourire décidé ; la barre tourne sous ses mains. Derrière lui, le vieux capitaine continue de montrer l’île à l’horizon et rit, le perroquet battant des ailes sur son épaule. Les voiles rouges se gonflent, l’horizon s’incline lentement pendant que le navire vire. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate boy grips the ship’s wheel and turns it firmly to the right with a determined grin; the wheel rotates under his hands. Behind him, the old captain keeps pointing at the island on the horizon and laughs, the parrot on his shoulder flapping its wings. The red sails billow, the horizon slowly tilts as the ship turns. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-7">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-7.png" target="_blank" rel="noopener"><img src="images-depart/image-7.png" alt="Image 7"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="7" aria-label="Clip 7 testé"><div class="scene-num">7</div>
+      <div><div class="scene-desc">Le Kraken surgit</div><div class="use">Tempête, tentacules, pluie : grand mouvement.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-7.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le Kraken violet sort un peu plus haut de la mer d’orage avec une moue grognonne et comique ; ses tentacules ondulent et s’enroulent autour du navire, l’eau en ruisselle. D’énormes vagues se brisent, la pluie tombe en diagonale, des éclairs illuminent les nuages violets. Le navire aux voiles rouges tangue fortement sur les vagues. Lent travelling avant, au ras de l’eau.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The purple kraken rises a little higher out of the stormy sea with a grumpy comic frown; its tentacles sway and curl around the ship, water streaming off them. Huge waves crash, rain falls diagonally, lightning flashes in the purple clouds. The red-sailed ship rocks heavily on the waves. Slow push-in, low over the water.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-8">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-8.png" target="_blank" rel="noopener"><img src="images-depart/image-8.png" alt="Image 8"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="8" aria-label="Clip 8 testé"><div class="scene-num">8</div>
+      <div><div class="scene-desc">Touché !</div><div class="use">Une action en chaîne (tir, boulet, Kraken qui plonge) : si 5 s ne suffisent pas, passer à 10 s.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-8.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le canon recule dans une gerbe de feu orange et une épaisse fumée blanche. Le boulet vole vers le Kraken, qui sursaute de surprise comique, les yeux écarquillés, et plonge sous les vagues dans une grande gerbe d’eau. Le jeune garçon pirate lâche le cordon et lève le poing en l’air en criant de joie. La pluie scintille, des éclairs éclatent. Caméra fixe.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The cannon recoils with a burst of orange fire and thick white smoke. The cannonball flies toward the kraken, which jolts in comic surprise, eyes wide, and ducks under the waves with a big splash. The young pirate boy lets go of the cord and pumps his fist in the air, cheering. Rain glitters, lightning flashes. Static camera.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene prio" id="clip-9">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-9.png" target="_blank" rel="noopener"><img src="images-depart/image-9.png" alt="Image 9"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="9" aria-label="Clip 9 testé"><div class="scene-num">9</div>
+      <div><div class="scene-desc">Pi t’explique</div><div class="use">À tester en second : Pi en gros plan, un regard caméra, un geste d’aile.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-9.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le perroquet regarde le parchemin, puis lève la tête vers la caméra avec un sourire gentil et rassurant et tapote le dessin du parchemin du bout de l’aile, en hochant doucement la tête. La flamme de la lanterne vacille, des poussières flottent dans la lumière chaude, la mer scintille par le hublot. Léger travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot looks down at the parchment scroll, then lifts its head toward the camera with a kind, reassuring smile and taps the drawing on the scroll with the tip of its wing, nodding gently. The lantern flame flickers, dust motes drift in the warm light, the sea glitters through the porthole. Gentle push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-10">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-10.png" target="_blank" rel="noopener"><img src="images-depart/image-10.png" alt="Image 10"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="10" aria-label="Clip 10 testé"><div class="scene-num">10</div>
+      <div><div class="scene-desc">Cap sur l’archipel (plan final)</div><div class="use">La fin de toutes les vidéos : le haut doit rester un ciel vide pour le titre.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-10.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le navire aux voiles rouges avance vers les îles en laissant un sillage blanc ; de petites vagues roulent et scintillent sous le soleil bas, les palmiers des îles se balancent doucement. Lente grue qui monte et recule. Le haut de l’image reste un ciel lumineux, calme et dégagé, que rien ne traverse.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The red-sailed ship sails forward toward the islands, leaving a white wake; small waves roll and glitter in the low sun, palm trees sway gently on the islands. Slow crane up and back. The upper part of the frame stays clear, calm glowing sky with nothing crossing it.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<h2 class="part">Les idées en plus</h2>
+<p class="intro">D’autres ouvertures, transitions et fins, à piocher selon les scripts.</p>
+<section class="scene" id="clip-A">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-A.png" target="_blank" rel="noopener"><img src="images-depart/image-A.png" alt="Image A"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="A" aria-label="Clip A testé"><div class="scene-num">A</div>
+      <div><div class="scene-desc">Du cahier à l’océan</div><div class="use">Ouverture pour les parents (script « Encore un écran ? »).</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-A.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">De la magie sur le bureau : les vagues sortent du cahier ouvert et débordent du bord du bureau en une petite cascade scintillante. Le minuscule navire aux voiles rouges avance et quitte la page en tanguant sur les vagues. Des étincelles dorées s’élèvent, le rideau se balance dans la brise de la fenêtre. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Magic on the desk: the waves rise out of the open notebook and spill over the edge of the desk in a glittering little waterfall. The tiny red-sailed ship sails forward off the page, rocking on the waves. Golden sparkles float up, the curtain sways in the breeze from the window. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-B">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-B.png" target="_blank" rel="noopener"><img src="images-depart/image-B.png" alt="Image B"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="B" aria-label="Clip B testé"><div class="scene-num">B</div>
+      <div><div class="scene-desc">La bouteille à la mer</div><div class="use">Une invitation : enchaîne sur le screencast de la carte.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-B.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">La bouteille de verre danse sur les vagues et dérive lentement vers la caméra, le parchemin roulé brillant doucement à l’intérieur ; des reflets de soleil dansent sur le verre. À l’arrière-plan, le navire aux voiles rouges longe l’horizon. Caméra au ras de l’eau, qui se balance doucement avec les vagues.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The glass bottle bobs on the waves and drifts slowly toward the camera, the rolled parchment glowing softly inside; sun glints dance on the glass. In the background the red-sailed ship sails along the horizon. Water-level camera, gentle bobbing with the waves.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-C">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-C.png" target="_blank" rel="noopener"><img src="images-depart/image-C.png" alt="Image C"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="C" aria-label="Clip C testé"><div class="scene-num">C</div>
+      <div><div class="scene-desc">À travers les nuages</div><div class="use">Autre ouverture, très spectaculaire.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-C.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">La caméra plonge lentement par l’ouverture des nuages dorés vers l’archipel ; les nuages s’écartent sur les côtés, les rayons de lumière miroitent. Tout en bas, le minuscule navire aux voiles rouges navigue entre les îles en laissant un sillage blanc.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The camera dives slowly down through the opening in the golden clouds toward the archipelago; the clouds drift apart on the sides, light rays shimmer. Far below, the tiny red-sailed ship sails between the islands, leaving a white wake.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-D">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-D.png" target="_blank" rel="noopener"><img src="images-depart/image-D.png" alt="Image D"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="D" aria-label="Clip D testé"><div class="scene-num">D</div>
+      <div><div class="scene-desc">Nuit étoilée et mer phosphorescente</div><div class="use">Fin apaisante : « une session courte, puis au lit ».</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-D.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le navire glisse lentement sur la mer de nuit ; son sillage et la crête des vagues brillent d’un turquoise vif. Le perroquet ensommeillé sur la lanterne bâille, cligne lentement des yeux et s’assoupit. Les lanternes vacillent chaudement, une étoile filante traverse le ciel étoilé. Très lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The ship glides slowly forward on the night sea; its wake and the wave crests glow bright turquoise. The sleepy parrot on the lantern yawns, blinks slowly and nods off. The lanterns flicker warmly, a shooting star crosses the starry sky. Very slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-E">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-E.png" target="_blank" rel="noopener"><img src="images-depart/image-E.png" alt="Image E"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="E" aria-label="Clip E testé"><div class="scene-num">E</div>
+      <div><div class="scene-desc">Sous la surface : l’œil du Kraken</div><div class="use">Transition vers le boss, drôle et intrigante.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-E.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Sous l’eau. Le Kraken violet cligne lentement des yeux, puis sourit d’un air malicieux en regardant le navire au-dessus. Un tentacule s’enroule doucement vers le haut, des bulles montent, de petits poissons filent. Les rayons du soleil miroitent dans l’eau. Lent travelling avant vers le visage du Kraken.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>Underwater. The purple kraken blinks slowly, then grins mischievously while looking up at the ship above. A tentacle curls gently upward, bubbles rise, small fish dart past. Rays of sunlight shimmer through the water. Slow push-in toward the kraken’s face.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-F">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-F.png" target="_blank" rel="noopener"><img src="images-depart/image-F.png" alt="Image F"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="F" aria-label="Clip F testé"><div class="scene-num">F</div>
+      <div><div class="scene-desc">La tempête s’apaise</div><div class="use">Après l’erreur, la lumière revient : raccord avec « Pi t’explique ».</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-F.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le perroquet sur le bastingage mouillé s’ébroue vigoureusement de tout son corps, projetant des gouttelettes scintillantes dans toutes les directions, puis ouvre les yeux et sourit, heureux. Les rayons du soleil balaient le pont, l’arc-en-ciel brille, les voiles rouges ondulent. Caméra fixe.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot on the wet rail shakes its whole body vigorously, spraying glittering droplets in all directions, then opens its eyes and smiles happily. Rays of sunlight sweep across the deck, the rainbow glows, the red sails ripple. Static camera.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-G">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-G.png" target="_blank" rel="noopener"><img src="images-depart/image-G.png" alt="Image G"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="G" aria-label="Clip G testé"><div class="scene-num">G</div>
+      <div><div class="scene-desc">Le trésor sur la plage</div><div class="use">La récompense, pour les vidéos destinées aux enfants.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-G.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le jeune garçon pirate prend une poignée de pièces d’or dans le coffre ouvert et les laisse retomber en scintillant, le visage illuminé d’émerveillement. Le perroquet sur le couvercle bat des ailes et sautille de joie. La lumière dorée miroite depuis le coffre, les palmes se balancent. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate boy scoops up a handful of gold coins from the open chest and lets them pour back down, sparkling, his face glowing with wonder. The parrot on the lid flaps its wings and bounces with joy. Golden light shimmers from the chest, palm leaves sway. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-H">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-H.png" target="_blank" rel="noopener"><img src="images-depart/image-H.png" alt="Image H"><span></span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="H" aria-label="Clip H testé"><div class="scene-num">H</div>
+      <div><div class="scene-desc">Une jeune capitaine à la barre</div><div class="use">Variante du 6 avec l’avatar d.</div>
+      <div class="use"><b>Image de départ :</b> <code>design\com\images-depart\image-H.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">La jeune fille pirate empoigne la barre et la tourne fermement vers la droite avec un sourire décidé, sa tresse et son manteau moutarde volant au vent. Derrière elle, le vieux capitaine continue de montrer l’île à l’horizon et rit, le perroquet battant des ailes sur son épaule. Les voiles rouges se gonflent. Lent travelling avant.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The young pirate girl grips the ship’s wheel and turns it firmly to the right with a determined grin, her braid and mustard coat flying in the wind. Behind her, the old captain keeps pointing at the island on the horizon and laughs, the parrot on his shoulder flapping its wings. The red sails billow. Slow push-in.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<h2 class="part">Les enchaînements (image de début et image de fin)</h2>
+<p class="intro">Pour relier deux images en un seul clip continu.</p>
+<section class="scene" id="clip-4-5">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-4.png" target="_blank" rel="noopener"><img src="images-depart/image-4.png" alt="Image 4"><span>début</span></a><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span>fin</span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="4-5" aria-label="Clip 4-5 testé"><div class="scene-num">4-5</div>
+      <div><div class="scene-desc">Pi se pose sur l’épaule de Barbe-Grise</div><div class="use">Relie l’apparition de Pi au salut : un seul clip continu.</div>
+      <div class="use"><b>Image de début :</b> <code>design\com\images-depart\image-4.png</code> · <b>image de fin :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le perroquet descend en planant depuis le soleil et se pose sur l’épaule gauche du vieux capitaine, ailes qui freinent, pendant que la caméra passe d’un plan large à un plan rapproché du capitaine, qui rit et salue la caméra. Mouvement continu et fluide.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The parrot glides down out of the sun and lands on the old captain’s left shoulder, wings braking, while the camera moves in from a wide shot to a medium close-up of the captain, who laughs and waves at the camera. Smooth continuous move.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
+  </div></div>
+</section>
+<section class="scene" id="clip-3-5">
+  <div class="row"><div class="thumbs"><a class="start" href="images-depart/image-3.png" target="_blank" rel="noopener"><img src="images-depart/image-3.png" alt="Image 3"><span>début</span></a><a class="start" href="images-depart/image-5.png" target="_blank" rel="noopener"><img src="images-depart/image-5.png" alt="Image 5"><span>fin</span></a></div>
+  <div class="body">
+    <div class="scene-header"><input type="checkbox" data-scene="3-5" aria-label="Clip 3-5 testé"><div class="scene-num">3-5</div>
+      <div><div class="scene-desc">Barbe-Grise se retourne</div><div class="use">Du capitaine vu de dos au salut face caméra (Pi arrive en volant dans le champ).</div>
+      <div class="use"><b>Image de début :</b> <code>design\com\images-depart\image-3.png</code> · <b>image de fin :</b> <code>design\com\images-depart\image-5.png</code></div></div></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt · 5 s · 9:16</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">Le vieux capitaine au bastingage se retourne vers la caméra et salue en riant ; le perroquet entre en volant par le haut de l’image et se pose sur son épaule. La caméra passe de derrière lui à un plan rapproché face à lui. Mouvement continu et fluide.
+Animation cinématographique façon peinture, exactement le style, la lumière et les couleurs de l’image. Garder chaque personnage, visage et costume exactement comme sur l’image. Mouvement fluide et naturel.</pre><pre class="prompt-en" hidden>The old captain at the rail turns around toward the camera and waves with a big laugh; the parrot flies in from the top of the frame and lands on his shoulder. The camera moves in from behind him to a medium close-up in front of him. Smooth continuous move.
+Painterly cinematic animation, exactly the style, light and colours of the image. Keep every character, face and costume exactly as in the image. Smooth natural motion.</pre></div>
+    <div class="prompt-block"><div class="prompt-label"><span>Prompt négatif</span><button class="copy-btn" type="button">Copier EN</button></div>
+    <pre class="prompt-fr">texte, lettres, sous-titres, logo, filigrane, personnages en plus, doigts en trop, mains déformées, visage qui change, changement d’identité, photoréaliste, effrayant, scintillement, déformation, changement de style</pre><pre class="prompt-en" hidden>text, letters, subtitles, logo, watermark, extra characters, extra fingers, deformed hands, face change, identity change, photorealistic, scary, flicker, morphing, style change</pre></div>
   </div></div>
 </section>
 </div>
 <script>
 document.querySelectorAll('.scene input[type="checkbox"]').forEach(cb => {
-  const key = 'moussaillon-test-video-' + cb.dataset.scene;
+  const key = 'moussaillon-test-video-v2-' + cb.dataset.scene;
   try { if (localStorage.getItem(key) === '1') { cb.checked = true; cb.closest('.scene').classList.add('done'); } } catch (e) {}
   cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch (e) {} cb.closest('.scene').classList.toggle('done', cb.checked); });
 });
