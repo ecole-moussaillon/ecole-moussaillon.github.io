@@ -350,7 +350,10 @@ def fresh_project():
 
 def build(steps, proj):
     """Étape « prep » puis une séquence par appel ; une étape sans « OK fin » (Premiere bloqué) : redémarrage, 2e essai."""
-    for st in steps:
+    for n, st in enumerate(steps):
+        # une étape lancée juste après une autre restait bloquée (7 min perdues à chaque fois) : Premiere neuf avant chacune
+        if st != "prep":
+            premiere_restart()
         for essai in (1, 2):
             subprocess.run(["taskkill", "/IM", "AfterFX.exe", "/F"], capture_output=True)   # relais neuf à chaque étape
             var = {"SPEC_PATH": f(OUT / "spec.js"), "PROJ_PATH": proj, "STEP": str(st)}

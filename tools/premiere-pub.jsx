@@ -4,6 +4,9 @@
 // Le projet ouvert est une amorce vide (ou une construction précédente : tout est vidé puis refait).
 // Pistes : V1 images, V2 textes (MOGRT « Moussaillon Texte »), V3 carton de fin (MOGRT « Moussaillon Fin »), V4 icône ;
 //          A1 son des plans IA, A2 voix off, A3 musique du jeu, A4 bruitages.
+// Titres (textes MOGRT, carton de fin, icône) : non posés depuis le 03/12/2026, Pierre les fait lui-même
+// (la pose des MOGRT par script figeait Premiere 2027). TITRES = true pour les remettre.
+var TITRES = false;
 var LOG = new File(LOG_PATH);
 function log(s) { LOG.encoding = "UTF-8"; LOG.open("a"); LOG.writeln(s); LOG.close(); }
 var ZERO_DB = 0.17782794;                     // Volume interne de Premiere = gain linéaire × 0,1778 (plafond 1,0 = +15 dB)
@@ -138,6 +141,7 @@ try {
     msg.push(nOK + "/" + S.clips.length + " plans");
     // 2. textes
     var nT = 0;
+    if (TITRES) {
     for (var t = 0; t < S.texts.length; t++) {
       var X = S.texts[t], mg = mogrt(s, SPEC.mogrt_texte, X.start, X.end, 1, X.name);
       if (!mg) continue;
@@ -146,8 +150,9 @@ try {
       nT++;
     }
     msg.push(nT + "/" + S.texts.length + " textes");
+    }
     // 3. carton de fin + icône
-    if (S.end_card) {
+    if (TITRES && S.end_card) {
       var E = S.end_card, mf = mogrt(s, SPEC.mogrt_fin, E.start, E.end, 2, "Carton de fin");
       if (mf) { setParam(mf, "Accroche", E.accroche, "Carton de fin"); setParam(mf, "Durée (s)", E.end - E.start, "Carton de fin"); }
       var ic = still(s.videoTracks[3], BP(E.icon), E.start, E.end);
