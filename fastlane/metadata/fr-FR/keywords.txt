@@ -1,1 +1,1 @@
-calcul mental,tables,multiplication,fractions,géométrie,anglais,conjugaison,lecture,CE1,CE2,CM1
+calcul mental,tables,multiplication,fractions,conjugaison,anglais,devoirs,révisions,CE1,CE2,CM1

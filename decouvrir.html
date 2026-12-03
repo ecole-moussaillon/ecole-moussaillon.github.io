@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2230">
+<title>Moussaillon : l’école pirate · maths, français et anglais du CP au CM2</title>
+<meta name="description" content="Un jeu d’aventure pirate pour progresser en maths, français, anglais et culture, du CP au CM2. Sans publicité, sans achat dans l’appli, sans collecte de données, même hors ligne.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Moussaillon : l’école pirate">
+<meta property="og:description" content="Maths, français, anglais et culture du CP au CM2, dans un jeu pirate. Sans pub, sans achat dans l’appli, sans collecte de données.">
+<meta property="og:url" content="https://ecole-moussaillon.github.io/decouvrir.html">
+<meta property="og:image" content="https://ecole-moussaillon.github.io/presse/partage-1200.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>@font-face{font-family:'Fraunces';font-weight:600 900;font-display:swap;src:url(assets/fonts/fraunces.woff2) format('woff2')}@font-face{font-family:'Lexend';font-weight:400 800;font-display:swap;src:url(assets/fonts/lexend.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-display:swap;src:url(assets/fonts/im-fell-english-sc.woff2) format('woff2')}</style>
+<style>
+:root{--abyss:#0B2230;--foam:#E9F3EE;--mist:#9fb9bb;--parch:#F4E8CC;--ink:#2A1C12;--ink2:#5b4636;--brass:#C9973F;--brass-hi:#f3d58c;--line:rgba(233,243,238,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#174052,#0b2230 55%) fixed,#0b2230;color:var(--foam);font:400 16px/1.6 Lexend,system-ui,sans-serif}
+a{color:var(--brass-hi)}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.hero{position:relative;min-height:min(78vh,640px);display:flex;align-items:flex-end;overflow:hidden}
+header.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 52%}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,48,.15) 0%,rgba(11,34,48,.35) 45%,#0b2230 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-top:120px;padding-bottom:36px}
+.kick{font:600 13px Lexend;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-hi)}
+h1{font:400 clamp(44px,9vw,84px)/1 'IM Fell English SC',Fraunces,serif;margin:6px 0 12px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.tag{font-size:clamp(18px,2.6vw,22px);max-width:620px;margin:0 0 22px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#c9973f);color:#2a1a07;font:700 16px Lexend;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.btn:focus-visible,.ghost:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn svg{width:20px;height:20px}
+.ghost{display:inline-flex;padding:13px 20px;border-radius:999px;color:var(--foam);text-decoration:none;box-shadow:inset 0 0 0 1px rgba(233,243,238,.35);font:600 15px Lexend;background:rgba(11,34,48,.4)}
+.soon{font-size:14px;color:var(--mist)}
+.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 8px}
+.promise div{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);border-radius:18px;padding:14px;text-align:center;font-size:14.5px;line-height:1.35}
+.promise b{display:block;font:800 19px Fraunces,serif;color:var(--brass-hi);margin-bottom:4px}
+section{margin:48px 0}
+h2{font:800 clamp(26px,4vw,34px)/1.15 Fraunces,serif;margin:0 0 14px}
+.lead{color:#cfe0df;max-width:680px;margin:0 0 18px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--line);border-radius:22px;padding:20px}
+.card h3{font:800 20px/1.2 Fraunces,serif;margin:0 0 10px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:7px 0;color:#d6e4e2}
+.paper{background:var(--parch);color:var(--ink2);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.paper h3,.paper h2,.paper b{color:var(--ink)}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin:0 -16px;padding-left:16px;padding-right:16px}
+.shots figure{flex:0 0 auto;width:min(62vw,230px);margin:0;scroll-snap-align:start}
+.shots img{width:100%;height:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 12px 28px rgba(0,0,0,.45);display:block;background:#123}
+.shots figcaption{font-size:13.5px;color:var(--mist);margin-top:8px;line-height:1.35}
+.story{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start}
+.story p{margin:0 0 12px}
+.story .card{font-size:15px}
+details{background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--line);border-radius:16px;padding:14px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:#fff}
+details p{margin:10px 0 2px;color:#cfe0df}
+footer{border-top:1px solid var(--line);padding:26px 0 calc(env(safe-area-inset-bottom,0px) + 34px);text-align:center;font-size:14px;color:#7d9aa0}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-bottom:10px}
+footer a{color:#cfe0df}
+@media (max-width:820px){.cols{grid-template-columns:1fr}.story{grid-template-columns:1fr}.promise{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="bg" src="assets/bg-title.webp" alt="" fetchpriority="high">
+  <div class="wrap">
+    <div class="kick">L’école pirate · du CP au CM2</div>
+    <h1>Moussaillon</h1>
+    <p class="tag">Un jeu d’aventure pour progresser en maths, en français, en anglais et en culture, d’île en île.</p>
+    <div class="cta">
+      <a class="btn" href="https://apps.apple.com/fr/app/id6825742947">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.9-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.1.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2-1.1 2.8-2.2.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-.9-2.5-3.7zM14.1 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg>
+        Sur l’App Store, iPhone et iPad
+      </a>
+      <span class="soon">Android : bientôt sur Google Play</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="promise" role="list">
+    <div role="listitem"><b>16 îles</b>maths, français, anglais et culture</div>
+    <div role="listitem"><b>Sans pub</b>aucune publicité, jamais</div>
+    <div role="listitem"><b>Sans achat</b>aucun achat dans l’appli</div>
+    <div role="listitem"><b>Aucune donnée</b>pas de compte, tout reste sur l’appareil</div>
+  </div>
+
+  <section aria-labelledby="t-jeu">
+    <h2 id="t-jeu">Un vrai jeu, un vrai entraînement</h2>
+    <p class="lead">Votre enfant navigue d’île en île à bord de son navire. Chaque île travaille une notion du programme de sa classe, sur dix niveaux, avec un coffre à mi-parcours et un boss qui parle à la fin.</p>
+    <div class="shots" tabindex="0" aria-label="Captures d’écran du jeu">
+      <figure><img src="presse/mini/ecran-1-titre.webp" width="480" height="853" loading="lazy" alt="Écran titre : un navire pirate et le nom Moussaillon"><figcaption>L’aventure commence au port.</figcaption></figure>
+      <figure><img src="presse/mini/ecran-2-carte.webp" width="480" height="853" loading="lazy" alt="La carte des îles, avec la Mine aux blocs et le bouton Jouer"><figcaption>La carte : une île par notion.</figcaption></figure>
+      <figure><img src="presse/mini/ecran-3-ile.webp" width="480" height="853" loading="lazy" alt="Une île et ses dix niveaux"><figcaption>Dix niveaux par île, un coffre, un boss.</figcaption></figure>
+      <figure><img src="presse/mini/ecran-4-canons.webp" width="480" height="853" loading="lazy" alt="Combat de canons : une multiplication à résoudre pour tirer"><figcaption>Calcul mental en combat de canons.</figcaption></figure>
+      <figure><img src="presse/mini/ecran-5-explication.webp" width="480" height="853" loading="lazy" alt="Pi le perroquet explique l’erreur de l’enfant"><figcaption>Une erreur ? Pi explique pourquoi.</figcaption></figure>
+      <figure><img src="presse/mini/ecran-6-anglais.webp" width="480" height="853" loading="lazy" alt="Une question d’anglais illustrée"><figcaption>L’anglais, du CE2 au CM2.</figcaption></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pour">
+    <h2 id="t-pour">Pour qui ?</h2>
+    <div class="cols">
+      <div class="card">
+        <h3>Pour les enfants</h3>
+        <ul>
+          <li>Combats de canons, boss d’île, coffres et équipiers à collectionner.</li>
+          <li>Un navire à améliorer, un capitaine à habiller, un port à construire.</li>
+          <li>Une histoire en chapitres et des quêtes de la semaine.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pour les parents</h3>
+        <ul>
+          <li>Un espace parents protégé : progression par notion, dernières erreurs, minutes de jeu.</li>
+          <li>Durée des sessions réglable.</li>
+          <li>Plusieurs enfants sur le même appareil, chacun sa progression.</li>
+          <li>Fonctionne sans connexion.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pour les enseignants</h3>
+        <ul>
+          <li>Un entraînement par classe, du CP au CM2.</li>
+          <li>Les erreurs sont expliquées, puis reviennent plus tard pour une revanche.</li>
+          <li>Aucun compte à créer, aucune donnée d’élève collectée.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-appr">
+    <h2 id="t-appr">Ce qui aide à apprendre</h2>
+    <div class="cols">
+      <div class="card"><h3>Toutes les matières</h3><ul><li>Tables, calcul mental, grands nombres, fractions, monnaie, heures, géométrie.</li><li>Lecture, conjugaison, grammaire, accords, vocabulaire.</li><li>Anglais et culture générale.</li><li>Résolution de problèmes, avec des schémas.</li></ul></div>
+      <div class="card"><h3>Au bon niveau</h3><ul><li>Le test du capitaine trouve le niveau de départ.</li><li>La difficulté s’adapte toute seule.</li><li>Trois rangs par île : bronze, argent, or.</li></ul></div>
+      <div class="card"><h3>Apprendre de ses erreurs</h3><ul><li>Pi le perroquet explique l’erreur précise.</li><li>Dix mini-leçons animées, « Pi t’explique ».</li><li>Les questions ratées reviennent pour une revanche.</li></ul></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-histoire">
+    <h2 id="t-histoire">L’histoire de Moussaillon</h2>
+    <div class="story">
+      <div>
+        <p>Moussaillon est né d’un rendez-vous avec la maîtresse. Pierre, vidéaste et papa de trois garçons, venait d’apprendre que son aîné, en CE2, avait des lacunes en maths. À la maison, les devoirs tournaient vite au bras de fer.</p>
+        <p>Il s’est lancé un défi : créer de petits jeux d’entraînement, dans un univers qui plaît aux enfants, avec des récompenses à gagner. Aux vacances de la Toussaint, tous les enfants du groupe d’amis se sont retrouvés autour du jeu, et ne le lâchaient plus.</p>
+        <p>Devant tant d’enthousiasme, Pierre a construit les exercices à partir des programmes officiels, du CP au CM2. Moussaillon était né.</p>
+      </div>
+      <div class="card paper">
+        <h3>Une promesse simple</h3>
+        <p>Pas de publicité, pas d’achat dans l’appli, pas de compte, aucune donnée collectée. Juste un jeu qui donne envie de progresser.</p>
+        <p><a href="presse.html" style="color:#7a3f20;font-weight:700">Espace presse →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-faq">
+    <h2 id="t-faq">Questions fréquentes</h2>
+    <details><summary>Pour quel âge ?</summary><p>Du CP au CM2, soit de 6 à 11 ans environ. On choisit la classe de l’enfant, et on peut en changer à tout moment.</p></details>
+    <details><summary>Faut-il une connexion internet ?</summary><p>Non. Une fois installé, le jeu fonctionne hors ligne.</p></details>
+    <details><summary>Quelles données sont collectées ?</summary><p>Aucune. Pas de compte, pas de publicité, pas de mesure d’audience : la progression reste sur l’appareil. <a href="confidentialite.html">Politique de confidentialité</a>.</p></details>
+    <details><summary>Plusieurs enfants peuvent-ils jouer ?</summary><p>Oui, chacun a son profil et sa propre progression sur le même appareil.</p></details>
+    <details><summary>Et sur Android ?</summary><p>La version Android est en test et arrive bientôt sur Google Play.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Liens"><a href="presse.html">Presse</a><a href="aide.html">Aide</a><a href="support.html">Assistance</a><a href="confidentialite.html">Confidentialité</a></nav>
+    Moussaillon : l’école pirate · ce site n’utilise ni cookie ni mesure d’audience.
+  </div>
+</footer>
+</body>
+</html>

@@ -42,6 +42,7 @@ Jeu éducatif pirate, du CP au CM2. 15 îles : 8 de maths (canons, stade, mine, 
    - Reste à faire : régénérer et téléverser le paquet Android (.aab) pointant vers la nouvelle adresse ; vérifier que l'installation de l'application GitHub de Claude sur le compte est faite.
    - Vérifier que l'empreinte dans `assetlinks.json` est bien celle de la clé de signature Google Play (et pas seulement la clé d'upload) ; sinon l'ajouter.
 2. **Communication** (`design/com`, `design/video-reseaux.md`, `design/seedance-refs`) : vidéo d'aperçu App Store, visuels, invites Seedance des 4 plans et voix off. Le montage de la vidéo des réseaux attend les plans Seedance.
+   - Campagne de lancement (03/12/2026) : plan dans le doc Claude « Moussaillon : plan de campagne de lancement » (https://claude.ai/artifact/9RJXzDLYodPqRCHThCmrKk). Décisions de Pierre : prix 4,99 €, pas de visage, il crée lui-même les comptes réseaux. Prénoms des enfants jamais publiés. Phase 1 faite : `decouvrir.html` (page de présentation, URL marketing de la fiche App Store), `presse.html` et `presse/` (communiqué HTML et PDF, visuels HD, versions `mini/` en WebP), fiche App Store retravaillée dans fastlane (part avec la prochaine version iOS). Aucun traceur sur ces pages.
 3. **Monétisation envisagée plus tard** : gratuit, puis achat unique à 4,99 € (étude de marché dans un document Claude).
 
 ## Audit global demandé
