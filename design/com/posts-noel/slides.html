@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousels de Noël · Moussaillon</title>
+<!-- Gabarit des carrousels Instagram et Facebook (1080 × 1350). Rendu en PNG par tools/posts-noel.mjs.
+     Ouvrir ?c=2 pour ne voir qu'un carrousel. -->
+<style>
+@font-face{font-family:'Fraunces';font-weight:600 900;src:url(../../../assets/fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:400 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';src:url(../../../assets/fonts/im-fell-english-sc.woff2) format('woff2')}
+:root{--abyss:#0B2230;--foam:#E9F3EE;--parch:#F4E8CC;--ink:#2A1C12;--ink2:#5b4636;--brass:#C9973F;--brass-hi:#f3d58c}
+*{box-sizing:border-box}
+body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;background:radial-gradient(ellipse at 50% -10%,#1b4a5e,#0b2230 60%);color:var(--foam);font-family:Lexend,sans-serif;flex:0 0 auto}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,48,.55) 0%,rgba(11,34,48,.15) 35%,rgba(11,34,48,.35) 60%,rgba(11,34,48,.96) 100%)}
+.shade.top{background:linear-gradient(180deg,rgba(11,34,48,.96) 0%,rgba(11,34,48,.7) 38%,rgba(11,34,48,.1) 70%,rgba(11,34,48,.5) 100%)}
+.brand{position:absolute;left:72px;top:64px;display:flex;align-items:center;gap:18px;z-index:3}
+.brand img{width:68px;height:68px;border-radius:17px;box-shadow:0 8px 20px rgba(0,0,0,.45)}
+.brand span{font:600 22px Lexend;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-hi)}
+.count{position:absolute;right:72px;top:82px;font:600 22px Lexend;color:rgba(233,243,238,.7);z-index:3}
+.txt{position:absolute;left:72px;right:72px;z-index:3}
+.txt.bottom{bottom:96px}
+.txt.topz{top:190px}
+h1{font:900 92px/1.02 Fraunces,serif;margin:0 0 26px;text-shadow:0 6px 30px rgba(0,0,0,.5);letter-spacing:-.01em}
+h1.fell{font:400 112px/1 'IM Fell English SC',serif}
+h1 em{font-style:normal;color:var(--brass-hi)}
+.sub{font:500 38px/1.35 Lexend;margin:0;color:#fff;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.card{background:var(--parch);color:var(--ink2);border-radius:34px;padding:38px 44px;box-shadow:0 20px 50px rgba(0,0,0,.45);font:500 36px/1.4 Lexend}
+.card b{color:var(--ink)}
+.phone{position:absolute;z-index:2;width:500px;aspect-ratio:9/16;border-radius:56px;overflow:hidden;box-shadow:0 0 0 12px #0a1a24,0 0 0 14px rgba(243,213,140,.5),0 30px 70px rgba(0,0,0,.6)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.phone.right{right:96px;top:560px;width:430px;transform:rotate(3deg)}
+.shot{position:absolute;z-index:2;left:130px;right:130px;top:520px;border-radius:34px;overflow:hidden;box-shadow:0 0 0 3px rgba(243,213,140,.45),0 30px 70px rgba(0,0,0,.6)}
+.shot img{width:100%;display:block}
+.phone.left{left:80px;bottom:-140px;transform:rotate(-4deg)}
+.phone.center{left:290px;bottom:-200px}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;align-items:center;gap:26px;font:700 52px/1.2 Fraunces,serif;margin:0 0 34px}
+.checks li i{flex:0 0 auto;width:72px;height:72px;border-radius:50%;background:linear-gradient(180deg,#f6dc98,#c9973f);display:grid;place-items:center;color:#2a1a07;font:800 40px Lexend;font-style:normal}
+.cta{display:inline-flex;align-items:center;gap:16px;padding:26px 40px;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#c9973f);color:#2a1a07;font:800 38px Lexend;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.small{font:500 30px/1.4 Lexend;color:rgba(233,243,238,.85);margin-top:22px}
+.char{position:absolute;z-index:2;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
+.quote{font:700 64px/1.15 Fraunces,serif;margin:0 0 28px}
+.quote::before{content:"«\00a0"}.quote::after{content:"\00a0»"}
+.sig{font:600 30px Lexend;color:var(--brass-hi)}
+.icon-big{width:220px;height:220px;border-radius:52px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin-bottom:40px}
+</style>
+</head>
+<body>
+<script>
+const A = '../../../assets/', P = '../../../presse/', S = 'src/';
+const brand = `<div class="brand"><img src="../../../icon-192.png" alt=""><span>Moussaillon</span></div>`;
+const CAR = [
+  { id: 'bienvenue', slides: [
+    `<img class="bg" src="${A}bg-title.webp" style="object-position:30% 55%"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1 class="fell">Moussaillon</h1><p class="sub">Réviser du CP au CM2…<br>en pirate.</p></div>`,
+    `${brand}<div class="txt topz"><h1>16 îles.<br><em>Une notion</em> par île.</h1><p class="sub">Maths, français, anglais, culture : le programme de sa classe, du CP au CM2.</p></div>
+     <div class="phone right"><img src="${P}ecran-2-carte.jpg"></div>`,
+    `${brand}<div class="txt topz"><h1>Une erreur ?<br><em>Pi explique</em> pourquoi.</h1><p class="sub">Puis la question revient plus tard, pour une revanche.</p></div>
+     <div class="phone right"><img src="${P}ecran-5-explication.jpg"></div>
+     <img class="char" src="${A}guide-perroquet-montre.webp" style="width:400px;left:60px;bottom:90px">`,
+    `<img class="bg" src="${A}bg-sea-golden.webp" style="opacity:.35"><div class="shade top"></div>${brand}
+     <div class="txt topz"><h1 style="margin-bottom:60px">Ce que vous<br><em>ne trouverez pas.</em></h1>
+     <ul class="checks"><li><i>0</i>publicité</li><li><i>0</i>achat intégré</li><li><i>0</i>abonnement</li><li><i>0</i>compte à créer</li><li><i>0</i>donnée collectée</li></ul></div>`,
+    `<img class="bg" src="${A}bg-port-dusk.webp"><div class="shade"></div>${brand}
+     <div class="txt bottom"><img class="icon-big" src="../../../icon-512.png"><h1>Montez à bord.</h1><div class="cta">Sur l’App Store · lien en bio</div><p class="small">iPhone et iPad · Android bientôt</p></div>`,
+  ]},
+  { id: 'histoire', slides: [
+    `<img class="bg" src="${A}bg-sea-golden.webp"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>Comment un papa a inventé <em>une école pirate.</em></h1><p class="sub">L’histoire de Moussaillon, en 5 images.</p></div>`,
+    `${brand}<div class="txt topz"><p class="quote">Tout a commencé par un rendez-vous avec la maîtresse.</p><div class="card">Mon aîné, en CE2, avait des <b>lacunes en maths</b>.</div></div>
+     <img class="char" src="${A}guide-capitaine.webp" style="width:560px;right:40px;bottom:-20px">`,
+    `${brand}<div class="txt topz"><p class="quote">À la maison, les devoirs tournaient au bras de fer.</p><div class="card">Alors je me suis lancé un défi : un jeu, un univers qui leur plaît, <b>des récompenses à gagner</b>.</div></div>
+     <img class="char" src="${A}chest-open.webp" style="width:520px;left:280px;bottom:20px">`,
+    `<img class="bg" src="${A}bg-port-dusk.webp" style="opacity:.5"><div class="shade top"></div>${brand}
+     <div class="txt topz"><p class="quote">Aux vacances de la Toussaint, tous les enfants s’y sont mis.</p><div class="card">Entre amis, ils ne <b>lâchaient plus</b> le jeu. Il fallait aller plus loin.</div></div>`,
+    `<img class="bg" src="${A}bg-title.webp" style="object-position:30% 55%"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>Aujourd’hui : <em>16 îles</em>, du CP au CM2.</h1><p class="sub">Construites à partir des programmes officiels.</p><p class="sig" style="margin-top:26px">Pierre, papa et créateur de Moussaillon</p><p class="small">Lien en bio</p></div>`,
+  ]},
+  { id: 'sapin', slides: [
+    `<img class="bg" src="${A}bg-port-dusk.webp"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>Une tablette<br><em>sous le sapin ?</em></h1><p class="sub">Installez Moussaillon avant de l’emballer.</p></div>`,
+    `<img class="bg" src="${A}bg-sea-golden.webp" style="opacity:.35"><div class="shade top"></div>${brand}
+     <div class="txt topz"><h1 style="margin-bottom:60px">Aucune <em>mauvaise surprise</em> le 25.</h1>
+     <ul class="checks"><li><i>0</i>publicité</li><li><i>0</i>achat intégré</li><li><i>0</i>compte à créer</li></ul></div>`,
+    `${brand}<div class="txt topz"><h1>C’est vous qui<br><em>réglez la durée.</em></h1><p class="sub">5 minutes par session au départ, ou 10, ou 15. Dans l’espace parents.</p></div>
+     <div class="shot"><img src="${S}parents-duree-crop.jpg"></div>`,
+    `<img class="bg" src="${A}bg-title.webp" style="object-position:30% 55%"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>Même chez <em>les grands-parents.</em></h1><p class="sub">Il marche sans connexion.</p><div class="cta" style="margin-top:34px">Sur l’App Store · lien en bio</div></div>`,
+  ]},
+  { id: 'vacances', slides: [
+    `<img class="bg" src="${A}bg-sea-golden.webp"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>Les vacances,<br><em>sans tout oublier.</em></h1><p class="sub">Une petite escale de révision, et la rentrée se passe en douceur.</p></div>`,
+    `${brand}<div class="txt topz"><h1>Une escale,<br><em>puis le navire se repose.</em></h1><p class="sub">Des sessions courtes, pas de vidéo qui s’enchaîne, pas de notification.</p></div>
+     <div class="phone right"><img src="${S}fin-repose.jpg"></div>`,
+    `${brand}<div class="txt topz"><h1>Ce qu’il a travaillé,<br><em>vous le voyez.</em></h1><p class="sub">Réussite par notion, dernières erreurs, minutes de jeu.</p></div>
+     <div class="shot" style="left:190px;right:190px"><img src="${S}parents-tableau-crop.jpg"></div>`,
+    `<img class="bg" src="${A}bg-port-dusk.webp"><div class="shade"></div>${brand}
+     <div class="txt bottom"><h1>En voiture, en train, <em>hors ligne.</em></h1><p class="sub">Du CP au CM2, plusieurs enfants sur la même tablette.</p><div class="cta" style="margin-top:34px">Sur l’App Store · lien en bio</div></div>`,
+  ]},
+];
+const only = +new URLSearchParams(location.search).get('c') || 0;
+CAR.forEach((c, ci) => { if (only && only !== ci + 1) return;
+  c.slides.forEach((html, si) => { const d = document.createElement('div'); d.className = 'slide';
+    d.dataset.name = `${ci + 1}-${c.id}-${si + 1}`;
+    d.innerHTML = html + `<div class="count">${si + 1}/${c.slides.length}</div>`; document.body.append(d); }); });
+</script>
+</body>
+</html>

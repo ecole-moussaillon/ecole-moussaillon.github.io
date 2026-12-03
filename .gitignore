@@ -8,3 +8,8 @@ design/com/galerie/
 design/com/personnage-capitaine/**/*.png
 design/com/screencasts/
 design/com/images-depart/
+
+# Carrousels de Noël : images rendues, images source tirées des screencasts, planches de contrôle
+design/com/posts-noel/png/
+design/com/posts-noel/src/
+design/com/posts-noel/_*.jpg
