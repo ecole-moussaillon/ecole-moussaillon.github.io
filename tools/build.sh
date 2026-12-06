@@ -8,8 +8,14 @@ cat <<'HEAD'
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>/* Tablette (iPad) : le jeu, pensé en portrait pour téléphone, est agrandi d'un bloc avec une mise en page de 560 px de large, celle du jeu */
-(function(){try{if(Math.min(screen.width,screen.height)>=700)document.querySelector('meta[name=viewport]').setAttribute('content','width=560, viewport-fit=cover')}catch(e){}})()</script>
+<script>/* Tablette (iPad) : le jeu, pensé en portrait pour téléphone, est agrandi d'un bloc avec une mise en page de 560 px de large, celle du jeu.
+   Tablette couchée ou pliable presque carré : 560 px de large ne laisseraient que 350 à 530 px de haut et le bas du jeu sortirait de l'écran.
+   La mise en page est alors élargie pour garder 790 px de haut : fitTablet() affiche le jeu en colonne centrée, comme sur un ordinateur.
+   Sur iOS, screen.width et screen.height ne tournent pas avec l'appareil : on lit l'orientation. Ailleurs, ils suffisent (et le clavier ne les change pas). */
+(function(){try{var m=document.querySelector('meta[name=viewport]'),cur=0,ios=/iP(ad|hone|od)/.test(navigator.platform)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function land(){try{var t=screen.orientation&&screen.orientation.type;if(t)return /landscape/.test(t)}catch(e){}return typeof window.orientation==='number'&&Math.abs(window.orientation)===90}
+function fit(){var a=Math.max(screen.width,screen.height),b=Math.min(screen.width,screen.height);if(b<700)return;var r=ios?(land()?a/b:b/a):screen.width/screen.height,w=r>560/600?Math.max(700,Math.round(790*r)):560;if(w===cur)return;cur=w;m.setAttribute('content','width='+w+', viewport-fit=cover')}
+fit();addEventListener('orientationchange',fit);addEventListener('resize',fit);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',fit)}catch(e){}})()</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Moussaillon">
