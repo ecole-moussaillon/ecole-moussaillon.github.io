@@ -483,25 +483,140 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .tassem{position:relative;width:min(100%,340px);aspect-ratio:4/3;margin:-70px auto 4px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .tassem i{position:absolute;width:25%;height:33.4%;background:url('assets/tmap-full.webp');background-size:400% 300%;opacity:0;animation:tpiece .55s cubic-bezier(.25,.8,.35,1.1) both}
 @keyframes tpiece{0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rr)) scale(.55)}100%{opacity:1;transform:none}}
-/* Pi t'explique : mini-leçons */
-.modal.lesson .box{max-width:370px;position:relative}
-/* « Retour » ne prend que sa largeur : sans cela il occupait toute la ligne et « Suite » tombait à 0 px, leçon sans issue */
-.modal.lesson .errbtns .ghost-btn{width:auto;flex:none;padding:0 18px}.modal.lesson .errbtns .brass-btn{min-width:120px}
+/* Pi t'explique : mini-leçons en plein écran. Un décor par leçon : le pont du navire (lzA) quand on manipule des objets,
+   le carnet de Pi (lzB) quand on trace ou qu'on écrit. La leçon est dessinée sur une toile de 390 px de large, agrandie ou réduite
+   d'un bloc par fitLesson() (--lzs, --lzh). Toutes les classes des dessins portent le préfixe lz- (posé par lzClass). */
+.modal.lesson{display:block;padding:var(--st) 0 var(--sbm);overflow:hidden;-webkit-backdrop-filter:none;backdrop-filter:none;--lzs:1;--wax-hi:#d9503f;--blue:#1f6fb0;--f-h:'Segoe Print','Bradley Hand','Noteworthy',var(--f-u)}
+.modal.lesson::before{content:"";position:absolute;pointer-events:none}
+.modal.lesson.lzA{background:#1b120a url(assets/tex-wood.webp) center/calc(420px * var(--lzs))}
+.modal.lesson.lzA::before{inset:0;background:radial-gradient(120% 70% at 50% 40%,rgba(255,190,90,.16),rgba(8,5,2,.72) 78%)}
+.modal.lesson.lzB{background:#f4e8cc url(assets/tex-parchment.webp) center/calc(300px * var(--lzs));box-shadow:inset calc(22px * var(--lzs)) 0 calc(26px * var(--lzs)) calc(-14px * var(--lzs)) rgba(90,58,20,.55)}
+.modal.lesson.lzB::before{left:0;top:0;bottom:0;width:calc(15px * var(--lzs));background:linear-gradient(90deg,#24160b,#5a3a1c);box-shadow:inset -3px 0 6px rgba(0,0,0,.5)}
+.modal.lesson .box{position:absolute;left:50%;top:var(--st);width:390px;max-width:none;height:var(--lzh,788px);padding:0;border-radius:0;display:block;text-align:left;transform:translateX(-50%) scale(var(--lzs));transform-origin:50% 0}
+/* La croix : 58 px de zone tactile pour rester au-dessus de 40 px sur les plus petits écrans, le rond visible en fait 42 */
+.lz-x{position:absolute;top:6px;right:10px;width:58px;height:58px;display:grid;place-items:center;z-index:5}
+.lz-x span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center}.lz-x svg{width:20px;height:20px}
+.lz-hd{position:absolute;top:16px;left:22px;right:76px;z-index:2}
+.lz-hd small{display:block;font:600 11.5px var(--f-u);letter-spacing:.22em;text-transform:uppercase}
+.lz-hd b{font:400 25px/1.1 var(--f-p)}
+.lesson .ldots{position:absolute;top:100px;left:22px;display:flex;gap:7px;z-index:2}
+.lesson .ldots i{width:34px;height:7px;border-radius:4px}
+.lz-stage{position:absolute;top:118px;left:0;right:0;bottom:258px;display:grid;place-items:center;z-index:2}
+.lz-talk{position:absolute;left:12px;right:18px;bottom:96px;height:160px;z-index:2}
+.lz-talk img{position:absolute;left:-4px;bottom:-4px;width:132px;max-width:none}
+.lz-bub{position:absolute;left:126px;right:0;bottom:20px;margin:0;padding:14px 16px;border-radius:20px 20px 20px 6px;color:var(--ink);font:500 17px/1.42 var(--f-u)}
+.lz-bub b{font-weight:800}
+/* « Retour » ne prend que sa largeur et « Suite » garde au moins 120 px : la leçon a toujours une issue */
+.lz-btns{position:absolute;left:18px;right:18px;bottom:18px;display:flex;gap:10px;z-index:2}
+.lz-back{flex:none;padding:0 20px;min-height:58px;border-radius:18px;font:600 16px var(--f-u)}
+.lz-next{flex:1;min-width:120px;min-height:58px;border-radius:18px;font:700 18px var(--f-u);color:#2a1a07;background:linear-gradient(180deg,#f7dc93 0%,#d9a74a 48%,#b07f2c 52%,#c9973f 100%);box-shadow:0 6px 0 var(--brass-lo),0 12px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.lz-next:active{transform:translateY(4px);box-shadow:0 2px 0 var(--brass-lo),inset 0 1px 0 rgba(255,255,255,.7)}
+.lz-hw{font-family:var(--f-h)}
+.lzA .lz-x span{color:var(--foam);background:rgba(8,26,36,.6);box-shadow:inset 0 0 0 1px rgba(243,213,140,.3)}
+.lzA .lz-hd small{color:var(--brass-hi)}.lzA .lz-hd b{color:var(--parch)}
+.lzA .ldots i{background:rgba(243,213,140,.22)}.lzA .ldots i.on{background:linear-gradient(180deg,#f7dc93,#c9973f)}
+.lzA .lz-talk img{filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.lzA .lz-bub{background:#f4e8cc url(assets/tex-parchment.webp) center/300px;box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(138,98,36,.35)}
+.lzA .lz-back{color:var(--parch);background:rgba(8,5,2,.45);box-shadow:inset 0 0 0 1px rgba(243,213,140,.4)}
+.lzB .lz-x span{color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.35)}
+.lzB .lz-hd small{color:var(--ink-2)}.lzB .lz-hd b{color:var(--ink)}
+.lzB .ldots i{background:rgba(42,28,18,.16)}.lzB .ldots i.on{background:linear-gradient(180deg,#d9a74a,#a87726)}
+.lzB .lz-stage{place-items:start center;padding:14px 0 0 12px}
+.lzB .lz-talk img{filter:drop-shadow(0 6px 6px rgba(42,28,18,.35))}
+.lzB .lz-bub{background:rgba(255,250,238,.82);box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.4),0 4px 10px rgba(42,28,18,.15)}
+.lzB .lz-back{color:var(--ink);background:rgba(42,28,18,.06);box-shadow:inset 0 0 0 1px rgba(42,28,18,.28)}
+/* nombres clés : laiton, cire rouge, bleu. La taille suit font-size */
+.lz-k{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .28em;font-family:var(--f-d);font-weight:800;line-height:1;white-space:nowrap}
+.lz-kg{border-radius:.34em;color:#2a1a07;background:linear-gradient(180deg,#f7dc93,#c9973f);box-shadow:0 .12em 0 var(--brass-lo),0 .2em .35em rgba(0,0,0,.3)}
+.lz-kr{border-radius:.75em;color:#fff;background:linear-gradient(180deg,var(--wax-hi),var(--wax));box-shadow:0 .1em 0 #7c2318,0 .2em .3em rgba(0,0,0,.3)}
+.lz-kb{border-radius:.34em;color:#fff;background:linear-gradient(180deg,#5aaee6,var(--blue));box-shadow:0 .12em 0 #0e3f6b,0 .2em .35em rgba(0,0,0,.3)}
+.lz-ke{border-radius:.34em;color:transparent;background:rgba(8,5,2,.35);box-shadow:inset 0 0 0 2px rgba(243,213,140,.6)}
+.lz-res{border-bottom:.1em double currentColor;line-height:1.05}
+/* ---------- décor A : le pont ---------- */
+.lzA .lz-wrap{display:grid;justify-items:center;gap:20px}
+.lzA .lz-line{display:flex;align-items:center;justify-content:center;gap:12px}
+.lzA .lz-cap{font:600 13px var(--f-u);letter-spacing:.05em;color:var(--parch);opacity:.9;text-align:center}
+.lzA .lz-eqs{font:800 34px var(--f-d);color:var(--parch);text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.lz-plate{display:inline-flex;align-items:center;gap:.26em;padding:.26em .5em .38em;border-radius:16px;background:#f4e8cc url(assets/tex-parchment.webp) center/300px;box-shadow:0 10px 18px rgba(0,0,0,.5),inset 0 0 0 1px rgba(138,98,36,.4);font:800 34px var(--f-d);color:var(--ink);white-space:nowrap}
+.lz-plate.lz-small{font-size:21px;border-radius:12px;opacity:.82;box-shadow:0 6px 10px rgba(0,0,0,.4)}
+.lz-plate.lz-big{box-shadow:0 0 0 3px var(--brass-hi),0 0 26px rgba(243,213,140,.55),0 10px 18px rgba(0,0,0,.5)}
+.lz-plate.lz-txt{font:700 18px var(--f-u);padding:.5em .8em}
+/* canons */
+.lz-ball{background:url(assets/cannonball.webp) center/contain no-repeat}
+.lzA .lz-grid{position:relative;display:grid;grid-template-columns:repeat(4,58px);gap:18px 10px;transform:translateX(-8px)}
+.lzA .lz-ball{width:58px;height:58px;filter:drop-shadow(0 7px 5px rgba(0,0,0,.55))}
+.lzA .lz-halo{position:absolute;left:-11px;right:-11px;top:-9px;height:76px;border-radius:40px;border:3px solid var(--brass-hi);background:rgba(243,213,140,.16);box-shadow:0 0 26px rgba(243,213,140,.5)}
+.lzA .lz-grid .lz-kg{position:absolute;right:-68px;font-size:30px}
+.lzA .lz-grid .lz-kr{position:absolute;left:-50px;font-size:21px}
+.lzA .lz-q{position:absolute;right:-66px;bottom:-4px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 28px var(--f-d);color:var(--parch);box-shadow:inset 0 0 0 2px rgba(243,213,140,.55);background:rgba(8,5,2,.45)}
+/* stade : la boîte de dix */
+.lz-tray{display:grid;grid-template-columns:repeat(5,50px);gap:8px;padding:12px;border-radius:18px;background:linear-gradient(rgba(196,138,66,.42),rgba(196,138,66,.42)),url(assets/tex-wood.webp) center/260px;box-shadow:inset 0 0 0 2px rgba(243,213,140,.4),0 10px 18px rgba(0,0,0,.55)}
+.lz-tray.lz-full{box-shadow:inset 0 0 0 2px rgba(243,213,140,.4),0 0 0 3px var(--brass-hi),0 0 24px rgba(243,213,140,.5),0 10px 18px rgba(0,0,0,.55)}
+.lz-slot{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#0e0703,#2b1a0c);box-shadow:inset 0 3px 6px rgba(0,0,0,.85),0 1px 0 rgba(255,220,160,.2)}
+.lz-slot.lz-miss{outline:3px dashed #ff8d7c;outline-offset:-2px}
+.lz-mb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#e4f5ff 0 7%,#6cbcf0 20%,#1f6fb0 62%,#0e3f6b 100%);box-shadow:0 3px 4px rgba(0,0,0,.55)}
+.lz-mb.lz-o{background:radial-gradient(circle at 34% 30%,#fff4d6 0 7%,#f7cf6a 20%,#d18a1f 62%,#7a4a0c 100%)}
+/* mine */
+.lz-g3{display:grid;grid-template-columns:repeat(3,112px);justify-items:center;align-items:end;gap:12px 4px}
+.lz-cols3{display:flex;gap:10px;align-items:flex-end}
+.lz-cols3>div{display:grid;justify-items:center;gap:10px;width:112px}
+.lz-dg{font:900 60px/1 var(--f-d);color:var(--parch);text-shadow:0 4px 0 rgba(0,0,0,.45)}
+.lz-pile{position:relative;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.lz-pile img{position:absolute;display:block}
+.lz-cubes{display:flex;flex-wrap:wrap-reverse;gap:2px;justify-content:center;width:82px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}
+.lz-cubes img{width:25px;display:block}
+.lz-runs{display:flex;gap:1px;filter:drop-shadow(0 6px 5px rgba(0,0,0,.55))}.lz-runs img{width:22px;display:block}
+/* cuisine */
+.lz-tart{position:relative;width:208px;height:208px;border-radius:50%;background:url(assets/food-cake.webp) center/108% no-repeat;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.lz-tart svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lz-frac{display:grid;justify-items:center;gap:7px;font-size:34px}
+.lz-frac i{width:1.9em;height:5px;border-radius:3px;background:var(--parch)}
+/* marché */
+.lz-coin,.lz-bill{display:inline-grid;place-items:center;font:800 20px var(--f-u);line-height:1;color:#2a1a07;background:center/100% 100% no-repeat;filter:drop-shadow(0 6px 4px rgba(0,0,0,.5));text-shadow:0 1px 0 rgba(255,240,200,.6);white-space:nowrap}
+.lz-coin{width:74px;height:74px;border-radius:50%}
+.lz-coin.lz-bi{background-image:url(assets/coin-bimetal.webp)}.lz-coin.lz-au{background-image:url(assets/coin-gold.webp)}.lz-coin.lz-cu{background-image:url(assets/coin-copper.webp)}
+.lz-bill{width:128px;height:82px;border-radius:8px;font-size:26px;background-image:url(assets/bill-green.webp)}
+.lz-ptag{display:inline-grid;place-items:center;position:relative;min-width:92px;height:66px;padding:0 18px;border-radius:12px;background:#f4e8cc url(assets/tex-parchment.webp) center/300px;font:800 30px var(--f-d);color:var(--ink);box-shadow:0 8px 12px rgba(0,0,0,.5),inset 0 0 0 1px rgba(138,98,36,.45);white-space:nowrap}
+.lz-item{display:grid;justify-items:center;gap:8px}
+/* horloge */
+.lz-clock{width:286px;height:286px;filter:drop-shadow(0 12px 10px rgba(0,0,0,.55));overflow:visible}
+/* ---------- décor B : le carnet ---------- */
+.lzB .lz-pg{display:grid;justify-items:center;gap:14px;width:340px}
+.lz-hand{font:400 17px var(--f-h);color:var(--wax);white-space:nowrap}
+.lz-hand.lz-q{color:var(--ink-2)}
+/* une annotation accrochée à ce qu’elle désigne : la flèche part du centre de la cible */
+.lz-tg{position:relative;display:inline-block}
+.lz-pt{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;font:400 16px/1.2 var(--f-h);color:var(--wax);white-space:nowrap;text-align:center}
+.lz-pt::before{content:"↑";display:block;font-size:19px;line-height:1}
+.lz-pt.lz-q{color:var(--ink-2)}.lz-pt.lz-plain::before{content:none}
+.lz-m{color:var(--wax)}
+.lz-seal{position:absolute;width:78px;height:78px;background:url(assets/wax-seal.webp) center/contain no-repeat;display:grid;place-items:center;transform:rotate(-9deg);filter:drop-shadow(0 5px 5px rgba(42,28,18,.4))}
+.lz-seal span{font:400 13px/1 var(--f-p);color:#ffe9d6;text-align:center}
+/* conjugaison */
+table.lz-conj{border-collapse:collapse}
+.lz-conj th{font:400 15px var(--f-h);color:var(--wax);text-align:left;padding:0 6px 4px;height:28px;white-space:nowrap}
+.lz-conj td{height:50px;font:800 28px var(--f-d);color:var(--ink);border-bottom:2px solid rgba(42,28,18,.5);padding:0 6px}
+.lz-conj td:first-child{font:500 18px var(--f-u);color:var(--ink-2);width:88px}
+.lz-conj td:nth-child(2){width:96px;text-align:right;padding-right:2px}
+.lz-conj td:last-child{color:var(--wax);width:92px;border-left:2px dashed var(--wax);padding-left:8px}
+.lz-conj tr.lz-new td{background:rgba(243,213,140,.45)}.lz-conj tr.lz-old td{opacity:.72}
+/* accords */
+.lz-wl{font:800 38px/1.1 var(--f-d);color:var(--ink);white-space:nowrap}
+.lz-wl.lz-old{font-size:21px;color:var(--ink-2);opacity:.75}
+.lz-wl .lz-circ{display:inline-block;padding:0 .18em .04em;border:3px solid var(--wax);border-radius:50%/60%;transform:rotate(-2deg)}
+.lz-duo{display:grid;grid-template-columns:auto auto;gap:6px 18px;align-items:baseline;justify-content:center}
+/* tracés */
+.lz-sk{overflow:visible}
+.lz-thumbs{display:flex;gap:10px}
+.lz-thumbs div{width:98px;display:grid;justify-items:center;gap:0;padding:6px 0 4px;border-radius:10px;box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.3)}
+.lz-thumbs div.lz-no{box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.18);opacity:.5}
+.lz-thumbs span{font:700 13px var(--f-u);color:var(--ink)}
+.lz-box7{display:inline-grid;place-items:center;min-width:56px;height:56px;border:3px solid var(--wax);border-radius:10px;font:800 36px var(--f-d);color:var(--wax)}
 /* Durée de jeu, proposée aux parents à la première arrivée sur la carte */
 .modal.lim .limc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal.lim .limc button{min-height:54px;border-radius:14px;font:700 17px var(--f-u);color:var(--ink);background:rgba(42,28,18,.06);box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.3)}.modal.lim .limc button:last-child{grid-column:1/-1}
 .modal.lim .limn{margin:0;color:var(--ink-2);font-size:14px;line-height:1.4}
 /* Un message en bas d'écran ne prend jamais le toucher destiné au bouton qu'il recouvre */
 .toast{pointer-events:none}
-.lesson .pil{width:106px;margin:-72px auto 0;filter:drop-shadow(0 10px 10px rgba(0,0,0,.3))}
-.lesson .lviz{min-height:138px;display:grid;place-items:center;margin:2px 0}
-.lesson .lviz svg{max-width:250px;max-height:168px;width:100%;height:auto}
-.lesson .lbig{font:800 29px var(--f-d);color:var(--ink);letter-spacing:.02em}
-.lesson .ltxt{min-height:48px;margin:0;color:var(--ink-2);font-size:16px;line-height:1.45}
-.lesson .ldots{display:flex;gap:7px;justify-content:center;margin-top:2px}
-.lesson .ldots i{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.15)}
-.lesson .ldots i.on{background:var(--brass)}
-.lesson .lcoins{display:flex;gap:12px;align-items:center}
-.lesson .lcoins img{width:62px}
 .lchip{height:40px;border-radius:20px;cursor:pointer;color:#ffe2a6;font:700 14px var(--f-u);flex:none}
 /* Pastille de rang de l'écran d'île : sur deux lignes, elle se resserre au lieu de passer sous « Pi t'explique » */
 .topbar{gap:8px}
@@ -1144,9 +1259,14 @@ button.medal{display:block;padding:0;cursor:pointer}
 .g-bottom{padding-bottom:calc(var(--sbm) + calc(5 * var(--vh)))}
 /* La zone de réponses défile en mode « tall » : de la place au-dessus de la carte pour le bandeau Revanche */
 .game.tall .g-bottom{padding-top:16px}
-/* Vagues de premier plan : la crête la plus haute monte à 49 % de l'image. La boîte est assez haute pour
-   la montrer en entier (0,39 × la largeur), sinon le haut de la vague était coupé net. */
-.g-scene .waves{height:max(34%,min(calc(40 * var(--vw)),224px))}
+/* Vagues de premier plan : l'image (1536 × 1024) n'est peinte que dans sa moitié basse, la crête la plus haute monte à 49 %.
+   Scène haute : la boîte montre la vague en entier (0,39 × la largeur), sinon le haut de la vague était coupé net.
+   Scène basse (tablette, ordinateur, petit téléphone) : la vague entière couvrait jusqu'à 60 % de la scène et cachait le navire
+   du joueur. La boîte est plafonnée à 40 % de la scène et l'image est alors calée par le haut de la vague (47,5 % de l'image,
+   soit 35,5 × la largeur / 100) : c'est le bas, sombre, qui sort du cadre, jamais la crête. */
+.g-scene .waves{height:min(40%,max(34%,min(calc(40 * var(--vw)),224px)));background-position:50% max(calc(-35.5 * var(--vw)),100%)}
+/* Le premier navire est une barque, peinte au centre de son image : décalée à gauche, dans le creux, elle reste devant la grande crête */
+.ship.me[data-lv="0"]:not(.sail){left:-11%}
 /* Compteur de doublons : plus grand, et il ne se laisse plus écraser par le nom */
 .purse{flex:none;height:42px;gap:7px;padding:0 15px 0 6px;border-radius:21px}
 .purse img{width:30px;height:30px}
@@ -5724,67 +5844,149 @@ function cm2Enig(l) {
 function genEnigmes(l) { return CP() ? cpEnig(l) : CE1() ? ce1Enig(l) : CM1() ? cm1Enig(l) : CM2() ? cm2Enig(l) : ce2Enig(l); }
 
 /* ================= Pi t'explique : mini-leçons ================= */
-// Une leçon par île : 4 étapes (visuel + une phrase), avancées par l'enfant, lues par la voix vo-l-<île>-<n>
+// Une leçon par notion : 4 étapes (dessin + une phrase de Pi), avancées par l'enfant, lues par la voix vo-l-<île>-<n>
 // (chargée à l'ouverture, hors cache initial comme la saga ; sans fichier, le texte affiché suffit).
-// Visuels : SVG légers dédiés + les dessins du jeu (horloge, pizza), tous décoratifs (aria-hidden), le texte porte tout.
-const ldots = (rows, cols, hl = -1) => `<svg class="lsvg" viewBox="0 0 ${cols * 26 + 6} ${rows * 26 + 6}" aria-hidden="true">${range(0, rows - 1).map(r => range(0, cols - 1).map(c => `<circle cx="${c * 26 + 16}" cy="${r * 26 + 16}" r="10" fill="${r === hl ? '#c9973f' : '#4f8aa8'}" stroke="#2e1c0a" stroke-width="1.5"/>`).join('')).join('')}</svg>`;
-const ldix = n => `<svg class="lsvg" viewBox="0 0 266 36" aria-hidden="true">${range(0, 9).map(k => `<circle cx="${k * 26 + 16}" cy="18" r="10" fill="${k < n ? '#4f8aa8' : '#f4e8cc'}" stroke="#2e1c0a" stroke-width="1.5"/>`).join('')}</svg>`;
-const lline = at => `<svg class="lsvg" viewBox="0 0 264 62" aria-hidden="true"><line x1="10" y1="34" x2="254" y2="34" stroke="#2e1c0a" stroke-width="3"/>${range(0, 10).map(k => `<line x1="${10 + k * 24.4}" y1="${k % 5 ? 27 : 24}" x2="${10 + k * 24.4}" y2="${k % 5 ? 41 : 44}" stroke="#2e1c0a" stroke-width="${k % 5 ? 2 : 3}"/>`).join('')}<text x="10" y="60" text-anchor="middle" font-size="14" font-weight="700">0</text><text x="132" y="60" text-anchor="middle" font-size="14" font-weight="700">5</text><text x="254" y="60" text-anchor="middle" font-size="14" font-weight="700">10</text>${at == null ? '' : `<path d="M${10 + at * 24.4} 20l-7 -12h14z" fill="#c9973f" stroke="#2e1c0a"/>`}</svg>`;
-const langle = (deg, mark) => { const r = deg * Math.PI / 180, x = 90 + 78 * Math.cos(r), y = 92 - 78 * Math.sin(r); return `<svg class="lsvg" viewBox="0 0 190 104" aria-hidden="true"><line x1="90" y1="92" x2="178" y2="92" stroke="#2e1c0a" stroke-width="4"/><line x1="90" y1="92" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#2e1c0a" stroke-width="4"/>${mark ? '<path d="M90 74 h18 v18" fill="none" stroke="#b8442c" stroke-width="3"/>' : `<path d="M118 92 A28 28 0 0 0 ${(90 + 28 * Math.cos(r)).toFixed(1)} ${(92 - 28 * Math.sin(r)).toFixed(1)}" fill="none" stroke="#b8442c" stroke-width="3"/>`}</svg>`; };
-const lbig = t => `<div class="lbig" aria-hidden="true">${t}</div>`;
-const lcoin = list => `<div class="lcoins" aria-hidden="true">${list.map(c => `<img src="${IMG(c)}" alt="">`).join('')}</div>`;
-const LESSONS = {
-  canons: { t: 'La multiplication', steps: [
-    [() => ldots(3, 4), 'Trois rangées de quatre boulets… Combien de boulets en tout ?'],
-    [() => ldots(3, 4, 0), 'Une rangée, c’est 4 boulets. Et il y a 3 rangées pareilles.'],
-    [() => lbig('4 + 4 + 4 = 12'), 'On peut additionner : 4 plus 4 plus 4, ça fait 12.'],
-    [() => lbig('3 × 4 = 12'), 'Multiplier, c’est plus rapide : 3 fois 4 égale 12 !']] },
-  stade: { t: 'Passer par le 10', steps: [
-    [() => ldix(10), 'Pour calculer vite, cherche toujours ce qui manque pour faire 10.'],
-    [() => ldix(7), '7 billes… il en manque 3 pour en avoir 10 : 7 plus 3 égale 10.'],
-    [() => lbig('8 + 5 = 8 + 2 + 3'), 'Pour 8 plus 5 : je prends 2 pour aller à 10, et il reste 3.'],
-    [() => lbig('10 + 3 = 13'), 'Dix plus 3, c’est facile : 13 ! Passe toujours par le 10.']] },
-  mine: { t: 'Dizaines et centaines', steps: [
-    [() => lbig('235'), 'Un nombre se lit par paquets : centaines, dizaines, unités.'],
-    [() => lbig('235 = 200 + 30 + 5'), 'Dans 235 : 2 centaines, 3 dizaines et 5 unités.'],
-    [() => ldix(10), 'Dix unités font une dizaine. Et dix dizaines font une centaine !'],
-    [() => lbig('3__ → 300'), 'La place d’un chiffre fait sa valeur : un 3 suivi de deux chiffres vaut 300.']] },
-  cuisine: { t: 'Les fractions', steps: [
-    [() => pizzaSVG(4, new Set(), 'food-pizza', false), 'Une fraction, c’est un partage en parts égales.'],
-    [() => pizzaSVG(4, new Set([0]), 'food-pizza', false), 'La tarte est coupée en 4 parts égales : chaque part est un quart.'],
-    [() => pizzaSVG(4, new Set([0, 1, 2]), 'food-pizza', false), 'Trois parts sur quatre : ça s’écrit 3 sur 4, trois quarts.'],
-    [() => pizzaSVG(4, new Set([0, 1, 2, 3]), 'food-pizza', false), 'Quatre parts sur quatre, c’est la tarte entière !']] },
-  horloge: { t: 'Lire l’heure', steps: [
-    [() => clockSVG(3, 0), 'La petite aiguille montre les heures : ici, elle est sur le 3.'],
-    [() => clockSVG(3, 0), 'La grande aiguille, sur le 12, dit que c’est l’heure pile : 3 heures.'],
-    [() => clockSVG(3, 30), 'Quand la grande aiguille est sur le 6, c’est la demie : 3 heures et demie.'],
-    [() => clockSVG(4, 15), 'Pour la grande aiguille, chaque chiffre vaut 5 minutes : sur le 3, c’est 15.']] },
-  jungle: { t: 'La droite graduée', steps: [
-    [() => lline(null), 'Une droite graduée, c’est une règle : les nombres sont rangés dans l’ordre.'],
-    [() => lline(0), 'On part toujours de zéro, tout à gauche.'],
-    [() => lline(7), 'Pour lire la flèche, compte les sauts depuis zéro : un, deux, trois… sept !'],
-    [() => lline(7), 'Chaque petit trait vaut 1. La flèche est sur le 7.']] },
-  marche: { t: 'Payer et rendre la monnaie', steps: [
-    [() => lcoin(['bill-blue', 'coin-gold', 'coin-copper']), 'Pour payer, on assemble des billets et des pièces.'],
-    [() => lbig('2 € + 1 € = 3 €'), 'Commence par les grosses pièces, puis complète avec les petites.'],
-    [() => lbig('5 € − 3 € = 2 €'), 'Je paie 5 euros, ça coûte 3 : on me rend 2 euros de monnaie.'],
-    [() => lbig('1 € = 100 c'), 'Un euro, c’est 100 centimes. Un euro cinquante, c’est 150 centimes !']] },
-  formes: { t: 'L’angle droit', steps: [
-    [() => langle(90, true), 'Un angle droit, c’est le coin d’un carré, comme le coin d’une feuille.'],
-    [() => langle(50, false), 'Plus fermé qu’un angle droit ? C’est un angle aigu.'],
-    [() => langle(135, false), 'Plus ouvert qu’un angle droit ? C’est un angle obtus.'],
-    [() => langle(90, true), 'Pour vérifier, pose le coin d’une équerre ou d’une feuille dessus !']] },
-  accords: { t: 'L’accord du pluriel', steps: [
-    [() => lbig('le chat → les chats'), 'Au pluriel, le nom prend presque toujours un s.'],
-    [() => lbig('les chats noirs'), 'L’adjectif s’accorde aussi : il prend la marque du pluriel.'],
-    [() => lbig('ils jouent'), 'Avec ils ou elles, le verbe prend -ent. On ne l’entend pas, mais il s’écrit !'],
-    [() => lbig('les · des · mes'), 'Repère les petits mots : les, des, mes… ils annoncent le pluriel.']] },
-  conjug: { t: 'Le présent des verbes en -er', steps: [
-    [() => lbig('je chante · tu chantes'), 'Au présent, la terminaison change avec la personne.'],
-    [() => lbig('-e · -es · -e'), 'Je chante, tu chantes, il chante : e, e-s, e.'],
-    [() => lbig('nous -ons · vous -ez'), 'Nous chantons, vous chantez : faciles à reconnaître !'],
-    [() => lbig('ils chantent'), 'Ils chantent : -ent ne s’entend pas, mais ne l’oublie jamais à l’écrit.']] },
-};
+// Chaque leçon garde un seul décor : deco 'A' le pont du navire (objets à manipuler), deco 'B' le carnet de Pi (tracés, mots).
+// Une étape = [dessin, phrase de Pi, passages en gras]. La phrase est celle de la voix enregistrée : la changer, c'est réenregistrer.
+// Les dessins sont décoratifs (aria-hidden), la phrase porte tout. Règle des annotations : une flèche pointe exactement ce qu'elle nomme (pt()).
+const LESSONS = (() => {
+  const N = n => Array.from({ length: n }, (_, i) => i);
+  const k = (c, t, fs) => `<span class="k k${c}"${fs ? ` style="font-size:${fs}px"` : ''}>${t}</span>`;
+  const pt = (target, note, cls = '') => `<span class="tg">${target}<span class="pt ${cls}">${note}</span></span>`;
+
+  /* ----- canons ----- */
+  const balls = '<div class="ball"></div>'.repeat(12);
+  const nums = [13, 89, 165].map((y, i) => `<span class="k kr" style="top:${y}px">${i + 1}</span>`).join('');
+  const fours = [6, 82, 158].map(y => `<span class="k kg" style="top:${y}px">4</span>`).join('');
+  const sum4 = cls => `<div class="plate ${cls}">${k('g', 4)}+${k('g', 4)}+${k('g', 4)}=<span class="res">12</span></div>`;
+
+  /* ----- stade : boîte de dix ----- */
+  const tray = (cells, full) => `<div class="tray${full ? ' full' : ''}">${cells.split('').map(c => `<div class="slot${c === '?' ? ' miss' : ''}">${c === 'b' ? '<i class="mb"></i>' : c === 'o' ? '<i class="mb o"></i>' : ''}</div>`).join('')}</div>`;
+  const loose = n => `<div class="line" style="gap:8px">${'<i class="mb o"></i>'.repeat(n)}</div>`;
+
+  /* ----- mine : blocs ----- */
+  const plates = n => `<div class="pile" style="width:${88 + (n - 1) * 10}px;height:${80 + (n - 1) * 22}px">${N(n).map(i => `<img src="assets/block-100.webp" alt="" style="width:88px;left:${i * 10}px;top:${(n - 1 - i) * 22}px">`).join('')}</div>`;
+  const bars = (n, dx = 18, dy = 13) => `<div class="pile" style="width:${62 + (n - 1) * dx}px;height:${62 + (n - 1) * dy}px">${N(n).map(i => `<img src="assets/block-10.webp" alt="" style="width:62px;left:${i * dx}px;top:${i * dy}px">`).join('')}</div>`;
+  const cubes = n => `<div class="cubes">${'<img src="assets/block-1.webp" alt="">'.repeat(n)}</div>`;
+  const col235 = under => `<div class="g3">${['2', '3', '5'].map(d => `<b class="dg">${d}</b>`).join('')}${plates(2)}${bars(3)}${cubes(5)}${under.join('')}</div>`;
+
+  const cap = t => `<span class="cap">${t}</span>`;
+
+  /* ----- cuisine : la tarte ----- */
+  const QUAD = ['M50,50 L50,0 A50,50 0 0 1 100,50 Z', 'M50,50 L100,50 A50,50 0 0 1 50,100 Z', 'M50,50 L50,100 A50,50 0 0 1 0,50 Z', 'M50,50 L0,50 A50,50 0 0 1 50,0 Z'];
+  const tart = sel => `<div class="tart"><svg viewBox="0 0 100 100">${QUAD.map((d, i) => sel && !sel.includes(i) ? `<path d="${d}" fill="rgba(12,7,3,.72)"/>` : '').join('')}
+    <path d="M50,0 V100 M0,50 H100" stroke="#fff7e0" stroke-width="1.6"/>${sel ? QUAD.map((d, i) => sel.includes(i) ? `<path d="${d}" fill="none" stroke="#f3d58c" stroke-width="2.6" stroke-linejoin="round"/>` : '').join('') : ''}</svg></div>`;
+  const frac = (a, b) => `<div class="frac">${k('g', a)}<i></i>${k('r', b)}</div>`;
+
+  /* ----- marché ----- */
+  const coin = (c, v, s) => `<span class="coin ${c}" style="${s ? `width:${s}px;height:${s}px;font-size:${Math.round(s * .27)}px` : ''}">${v}</span>`;
+  const bill5 = '<span class="bill">5 €</span>';
+  const item = (what, label) => `<div class="item">${what}${cap(label)}</div>`;
+
+  /* ----- horloge ----- */
+  const clock = (h, m, o = {}) => { const P = (r, a) => [r * Math.sin(a * Math.PI / 180), -r * Math.cos(a * Math.PI / 180)];
+    const ha = (h % 12 + m / 60) * 30, ma = m * 6, [hx, hy] = P(52, ha), [mx, my] = P(76, ma);
+    const mark = o.mark ? (() => { const [x, y] = P(77, o.mark[0] * 30); return `<circle cx="${x}" cy="${y}" r="16" fill="${o.mark[1]}" fill-opacity=".2" stroke="${o.mark[1]}" stroke-width="3.5"/>`; })() : '';
+    return `<svg class="clock" viewBox="-150 -150 300 300"><defs><linearGradient id="lzrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc93"/><stop offset="1" stop-color="#a87726"/></linearGradient></defs>
+    <circle r="118" fill="url(#lzrim)" stroke="#6e4c18" stroke-width="2"/><circle r="104" fill="#f8f0da" stroke="#6e4c18" stroke-width="1.5"/>
+    ${N(60).map(i => { const [a, b] = P(101, i * 6), [c, d] = P(i % 5 ? 97 : 94, i * 6); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2a1c12" stroke-width="${i % 5 ? 1 : 2.4}"/>`; }).join('')}
+    ${mark}${N(12).map(i => { const n = i + 1, [x, y] = P(77, n * 30); return `<text x="${x}" y="${y + 7.5}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="21" fill="#2a1c12">${n}</text>`; }).join('')}
+    ${(o.mins || []).map(n => { const [x, y] = P(137, n * 30); return `<text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="19" fill="#8fd0f5">${n * 5}</text>`; }).join('')}
+    <line x1="0" y1="0" x2="${mx}" y2="${my}" stroke="#1f6fb0" stroke-width="6" stroke-linecap="round" opacity="${o.dim === 'm' ? .28 : 1}"/>
+    <line x1="0" y1="0" x2="${hx}" y2="${hy}" stroke="#b8382a" stroke-width="10" stroke-linecap="round" opacity="${o.dim === 'h' ? .4 : 1}"/>
+    <circle r="7" fill="#2a1c12"/></svg>`; };
+  const dot = c => `<i style="display:inline-block;width:.8em;height:.8em;border-radius:50%;background:${c}"></i>`;
+
+  /* ----- jungle : droite graduée (carnet) ----- */
+  const X = n => 20 + 29 * n, LY = 92;
+  const gline = (o = {}) => `<svg class="sk" width="330" height="150" viewBox="0 0 330 150">
+    <line x1="12" y1="${LY}" x2="322" y2="${LY}" stroke="#2a1c12" stroke-width="3" stroke-linecap="round"/>
+    ${N(11).map(n => `<line x1="${X(n)}" y1="${LY - (n % 5 ? 8 : 13)}" x2="${X(n)}" y2="${LY + (n % 5 ? 8 : 13)}" stroke="#2a1c12" stroke-width="${n % 5 ? 2 : 3}"/>
+      <text x="${X(n)}" y="${LY + 34}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="${o.ring === n ? 800 : 600}" font-size="16" fill="${o.ring === n ? '#b8382a' : '#2a1c12'}">${n}</text>`).join('')}
+    ${o.ring != null ? `<circle cx="${X(o.ring)}" cy="${LY + 28}" r="14" fill="none" stroke="#b8382a" stroke-width="2.5"/>` : ''}
+    ${o.hops ? N(o.hops).map(i => `<path d="M${X(i)},${LY - 4} Q${X(i) + 14.5},${LY - 34} ${X(i + 1)},${LY - 4}" fill="none" stroke="#b8382a" stroke-width="2.2" stroke-linecap="round"/>
+      <text x="${X(i) + 14.5}" y="${LY - 30}" text-anchor="middle" class="hw" font-size="14" fill="#b8382a">${i + 1}</text>`).join('') : ''}
+    ${o.unit ? `<path d="M${X(3)},${LY - 16} v-8 h29 v8" fill="none" stroke="#8a6a2c" stroke-width="2.2"/><text x="${X(3) + 14.5}" y="${LY - 32}" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="19" fill="#8a6a2c">1</text>` : ''}
+    ${o.at != null ? `<path d="M${X(o.at) - 9},${o.hops ? 16 : 40} h18 l-9,13 z" fill="#b8382a"/><line x1="${X(o.at)}" y1="${o.hops ? 29 : 53}" x2="${X(o.at)}" y2="${LY - (o.hops ? 4 : 14)}" stroke="#b8382a" stroke-width="2" stroke-dasharray="3 4"/>` : ''}
+    ${o.start ? `<path d="M${X(0)},${LY + 76} V${LY + 50} m-6,8 l6,-8 l6,8" fill="none" stroke="#b8382a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="${X(0) + 14}" y="${LY + 74}" class="hw" font-size="17" fill="#b8382a">le départ : zéro</text>` : ''}
+    ${o.order ? `<path d="M40,${LY + 52} H290 m-10,-6 l10,6 l-10,6" fill="none" stroke="#8a6a2c" stroke-width="2.2" stroke-linecap="round"/>` : ''}</svg>`;
+
+  /* ----- formes : les angles (carnet) ----- */
+  const ray = (deg, len = 130) => [120 + len * Math.cos(deg * Math.PI / 180), 175 - len * Math.sin(deg * Math.PI / 180)];
+  const angle = (deg, o = {}) => { const [x, y] = ray(deg), [ax, ay] = ray(deg, 38);
+    return `<svg class="sk" width="${o.w || 270}" height="${(o.w || 270) * 200 / 270}" viewBox="0 0 270 200">
+    ${o.ghost ? `<line x1="120" y1="175" x2="120" y2="45" stroke="#6b5440" stroke-width="2.5" stroke-dasharray="6 7"/><path d="M120,155 h20 v20" fill="none" stroke="#6b5440" stroke-width="2" stroke-dasharray="4 4"/>` : ''}
+    ${o.eq ? `<path d="M120,175 L222,175 L120,97 Z" fill="rgba(201,151,63,.5)" stroke="#8a6a2c" stroke-width="2.5" stroke-linejoin="round"/><path d="M134,161 L176,161 L134,129 Z" fill="#f4e8cc" stroke="#8a6a2c" stroke-width="2"/>` : ''}
+    <path d="M250,175 L120,175 L${x},${y}" fill="none" stroke="#2a1c12" stroke-width="${o.thin ? 5 : 5.5}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${deg === 90 ? `<path d="M120,153 h22 v22" fill="none" stroke="#b8382a" stroke-width="3.5"/>` : `<path d="M158,175 A38,38 0 0 0 ${ax},${ay}" fill="none" stroke="#b8382a" stroke-width="3.5"/>`}
+    ${o.eq ? `<text x="196" y="118" class="hw" font-size="17" fill="#8a6a2c">l’équerre</text><path d="M192,124 Q178,132 172,142 m-1,-9 l1,9 l8,-3" fill="none" stroke="#8a6a2c" stroke-width="2" stroke-linecap="round"/>` : ''}</svg>`; };
+  const thumbs = seen => `<div class="thumbs">${[['aigu', 50], ['droit', 90], ['obtus', 135]].map(([n, d]) => `<div class="${seen.includes(n) ? '' : 'no'}">${seen.includes(n) ? angle(d, { w: 84 }) : '<svg width="84" height="62"></svg>'}<span>${seen.includes(n) ? n : '?'}</span></div>`).join('')}</div>`;
+  const corner = kind => kind === 'carre'
+    ? `<svg class="sk" width="92" height="86" viewBox="0 0 92 86"><rect x="14" y="8" width="64" height="64" fill="none" stroke="#2a1c12" stroke-width="3"/><path d="M14,58 h14 v14" fill="none" stroke="#b8382a" stroke-width="3"/></svg>`
+    : `<svg class="sk" width="92" height="86" viewBox="0 0 92 86"><rect x="20" y="4" width="54" height="70" fill="#fffaf0" stroke="#2a1c12" stroke-width="3"/><path d="M30,20 h34 M30,32 h34 M30,44 h24" stroke="#6b5440" stroke-width="2"/><path d="M20,60 h14 v14" fill="none" stroke="#b8382a" stroke-width="3"/></svg>`;
+
+  /* ----- conjugaison ----- */
+  const row = (p, e, cls = '') => `<tr class="${cls}"><td>${p}</td><td>chant</td><td>${e}</td></tr>`;
+  const table = rows => `<table class="conj"><tr><th></th><th>le radical</th><th>la terminaison</th></tr>${rows}</table>`;
+  return {
+    canons: { t: 'La multiplication', deco: 'A', steps: [
+      [() => `<div class="wrap"><div class="grid">${balls}<div class="q">?</div></div></div>`, 'Trois rangées de quatre boulets… Combien de boulets en tout ?', ['Combien de boulets en tout ?']],
+      [() => `<div class="wrap"><div class="grid"><div class="halo"></div>${balls}${nums}<span class="k kg" style="top:6px">4</span></div></div>`, 'Une rangée, c’est 4 boulets. Et il y a 3 rangées pareilles.', ['4 boulets', '3 rangées']],
+      [() => `<div class="wrap"><div class="grid">${balls}${nums}${fours}</div>${sum4('big')}</div>`, 'On peut additionner : 4 plus 4 plus 4, ça fait 12.', ['ça fait 12']],
+      [() => `<div class="wrap" style="gap:14px"><div class="grid">${balls}${nums}${fours}</div>${sum4('small')}<div class="plate big">${k('r', 3)}×${k('g', 4)}=<span class="res">12</span></div></div>`, 'Multiplier, c’est plus rapide : 3 fois 4 égale 12 !', ['3 fois 4 égale 12 !']]] },
+    stade: { t: 'Passer par le 10', deco: 'A', steps: [
+      [() => `<div class="wrap">${tray('bbbbbbbbbb', 1)}<div class="plate big">${k('b', 10)}</div></div>`, 'Pour calculer vite, cherche toujours ce qui manque pour faire 10.', ['ce qui manque pour faire 10']],
+      [() => `<div class="wrap">${tray('bbbbbbb???')}<div class="plate big">${k('b', 7)}+${k('r', 3)}=<span class="res">10</span></div></div>`, '7 billes… il en manque 3 pour en avoir 10 : 7 plus 3 égale 10.', ['il en manque 3']],
+      [() => `<div class="wrap" style="gap:16px">${tray('bbbbbbbboo', 1)}${loose(3)}<div class="plate" style="font-size:26px">${k('b', 8)}+${k('g', 5)}=${k('b', 8)}+${k('g', 2)}+${k('g', 3)}</div></div>`, 'Pour 8 plus 5 : je prends 2 pour aller à 10, et il reste 3.', ['je prends 2', 'il reste 3']],
+      [() => `<div class="wrap" style="gap:16px">${tray('bbbbbbbboo', 1)}${loose(3)}<div class="plate big">${k('b', 10)}+${k('g', 3)}=<span class="res">13</span></div></div>`, 'Dix plus 3, c’est facile : 13 ! Passe toujours par le 10.', ['13 !']]] },
+    mine: { t: 'Dizaines et centaines', deco: 'A', steps: [
+      [() => `<div class="wrap">${col235([cap('centaines'), cap('dizaines'), cap('unités')])}</div>`, 'Un nombre se lit par paquets : centaines, dizaines, unités.', ['centaines, dizaines, unités']],
+      [() => `<div class="wrap">${col235([k('g', 200, 22), k('g', 30, 22), k('g', 5, 22)])}<div class="plate" style="font-size:25px">235 = ${k('g', 200)}+${k('g', 30)}+${k('g', 5)}</div></div>`, 'Dans 235 : 2 centaines, 3 dizaines et 5 unités.', ['2 centaines', '3 dizaines', '5 unités']],
+      [() => `<div class="wrap" style="gap:14px"><div class="line"><div class="runs">${'<img src="assets/block-1.webp" alt="">'.repeat(10)}</div><span class="eqs">=</span>${bars(1)}</div><div class="plate txt">10 unités = 1 dizaine</div>
+      <div class="line" style="margin-top:8px">${bars(10, 10, 7)}<span class="eqs">=</span>${plates(1)}</div><div class="plate txt">10 dizaines = 1 centaine</div></div>`, 'Dix unités font une dizaine. Et dix dizaines font une centaine !', ['Dix unités', 'dix dizaines']],
+      [() => `<div class="wrap" style="gap:16px"><div class="cols3" style="gap:8px;align-items:start"><div style="width:86px;gap:6px">${k('g', 3, 46)}${cap('centaines')}</div><div style="width:86px;gap:6px">${k('e', 0, 46)}${cap('dizaines')}</div><div style="width:86px;gap:6px">${k('e', 0, 46)}${cap('unités')}</div></div>
+      <span class="eqs">↓</span><div class="line">${plates(3)}<span class="eqs">=</span>${k('g', 300, 34)}</div></div>`, 'La place d’un chiffre fait sa valeur : un 3 suivi de deux chiffres vaut 300.', ['un 3 suivi de deux chiffres vaut 300']]] },
+    cuisine: { t: 'Les fractions', deco: 'A', steps: [
+      [() => `<div class="wrap">${tart(null)}<div class="plate txt">des parts égales</div></div>`, 'Une fraction, c’est un partage en parts égales.', ['en parts égales']],
+      [() => `<div class="wrap"><div class="line" style="gap:22px">${tart([0])}${frac(1, 4)}</div><div class="plate txt">${k('g', 1, 17)} part sur ${k('r', 4, 17)} : un quart</div></div>`, 'La tarte est coupée en 4 parts égales : chaque part est un quart.', ['4 parts égales', 'un quart']],
+      [() => `<div class="wrap"><div class="line" style="gap:22px">${tart([0, 1, 2])}${frac(3, 4)}</div><div class="plate txt">${k('g', 3, 17)} parts sur ${k('r', 4, 17)} : trois quarts</div></div>`, 'Trois parts sur quatre : ça s’écrit 3 sur 4, trois quarts.', ['Trois parts sur quatre']],
+      [() => `<div class="wrap"><div class="line" style="gap:22px">${tart([0, 1, 2, 3])}${frac(4, 4)}</div><div class="plate txt">${k('g', 4, 17)} parts sur ${k('r', 4, 17)} : la tarte entière</div></div>`, 'Quatre parts sur quatre, c’est la tarte entière !', ['Quatre parts sur quatre']]] },
+    marche: { t: 'Payer et rendre la monnaie', deco: 'A', steps: [
+      [() => `<div class="wrap" style="gap:26px">${item(bill5, 'un billet')}<div class="item"><div class="line">${coin('bi', '2 €', 84)}${coin('bi', '1 €', 74)}${coin('au', '50 c', 66)}</div>${cap('des pièces')}</div></div>`, 'Pour payer, on assemble des billets et des pièces.', ['des billets et des pièces']],
+      [() => `<div class="wrap" style="gap:22px">${item('<span class="ptag">3 €</span>', 'le prix')}<div class="line" style="gap:18px;align-items:flex-start">${item(coin('bi', '2 €', 88), 'd’abord la grosse')}<span class="eqs" style="margin-top:22px">+</span>${item(coin('bi', '1 €', 72), 'puis la petite')}</div><div class="plate" style="font-size:27px">2 € + 1 € = <span class="res">3 €</span></div></div>`, 'Commence par les grosses pièces, puis complète avec les petites.', ['les grosses pièces', 'les petites']],
+      [() => `<div class="wrap" style="gap:24px"><div class="line" style="gap:10px;align-items:flex-start">${item(bill5, 'je paie')}<span class="eqs" style="margin-top:20px">−</span>${item('<span class="ptag">3 €</span>', 'ça coûte')}</div><span class="eqs">↓</span>${item(coin('bi', '2 €', 84), 'on me rend')}<div class="plate" style="font-size:27px">5 € − 3 € = <span class="res">2 €</span></div></div>`, 'Je paie 5 euros, ça coûte 3 : on me rend 2 euros de monnaie.', ['on me rend 2 euros']],
+      [() => `<div class="wrap" style="gap:26px"><div class="line">${coin('bi', '1 €', 78)}<span class="eqs">=</span><div class="plate" style="font-size:27px">100 c</div></div><div class="line">${coin('bi', '1 €', 78)}<span class="eqs">+</span>${coin('au', '50 c', 66)}<span class="eqs">=</span><div class="plate" style="font-size:27px">150 c</div></div></div>`, 'Un euro, c’est 100 centimes. Un euro cinquante, c’est 150 centimes !', ['Un euro, c’est 100 centimes.']]] },
+    horloge: { t: 'Lire l’heure', deco: 'A', steps: [
+      [() => `<div class="wrap" style="gap:14px">${clock(3, 0, { dim: 'm', mark: [3, '#b8382a'] })}<div class="plate txt">${dot('#b8382a')} petite aiguille : les heures</div></div>`, 'La petite aiguille montre les heures : ici, elle est sur le 3.', ['La petite aiguille', 'sur le 3']],
+      [() => `<div class="wrap" style="gap:14px">${clock(3, 0, { dim: 'h', mark: [12, '#1f6fb0'] })}<div class="plate txt">${dot('#1f6fb0')} sur le 12 : 3 heures pile</div></div>`, 'La grande aiguille, sur le 12, dit que c’est l’heure pile : 3 heures.', ['La grande aiguille, sur le 12']],
+      [() => `<div class="wrap" style="gap:14px">${clock(3, 30, { mark: [6, '#1f6fb0'] })}<div class="plate txt">${dot('#1f6fb0')} sur le 6 : 3 heures et demie</div></div>`, 'Quand la grande aiguille est sur le 6, c’est la demie : 3 heures et demie.', ['la grande aiguille est sur le 6']],
+      [() => `<div class="wrap" style="gap:14px">${clock(4, 15, { mark: [3, '#1f6fb0'], mins: [1, 2, 3] })}<div class="plate txt">${dot('#1f6fb0')} 1 chiffre = 5 minutes · sur le 3 : 15</div></div>`, 'Pour la grande aiguille, chaque chiffre vaut 5 minutes : sur le 3, c’est 15.', ['chaque chiffre vaut 5 minutes']]] },
+    jungle: { t: 'La droite graduée', deco: 'B', steps: [
+      [() => `<div class="pg" style="margin-top:34px">${gline({ order: 1 })}<div class="hand">de plus en plus grand</div></div>`, 'Une droite graduée, c’est une règle : les nombres sont rangés dans l’ordre.', ['les nombres sont rangés dans l’ordre']],
+      [() => `<div class="pg" style="margin-top:34px">${gline({ at: 0, ring: 0, start: 1 })}</div>`, 'On part toujours de zéro, tout à gauche.', ['de zéro']],
+      [() => `<div class="pg" style="margin-top:34px">${gline({ at: 7, hops: 7 })}<div class="hand">7 sauts depuis zéro</div></div>`, 'Pour lire la flèche, compte les sauts depuis zéro : un, deux, trois… sept !', ['compte les sauts depuis zéro']],
+      [() => `<div class="pg" style="margin-top:34px">${gline({ at: 7, ring: 7, unit: 1 })}<div class="line" style="display:flex;align-items:center;gap:12px"><span class="hand">la flèche est sur le</span><span class="box7">7</span></div><div class="seal" style="right:26px;top:288px"><span>à<br>retenir</span></div></div>`, 'Chaque petit trait vaut 1. La flèche est sur le 7.', ['Chaque petit trait vaut 1.']]] },
+    formes: { t: 'L’angle droit', deco: 'B', steps: [
+      [() => `<div class="pg" style="gap:6px">${angle(90)}<div style="display:flex;gap:26px"><div class="item" style="display:grid;justify-items:center">${corner('carre')}<span class="hand q" style="font-size:14px">le coin d’un carré</span></div><div class="item" style="display:grid;justify-items:center">${corner('feuille')}<span class="hand q" style="font-size:14px">le coin d’une feuille</span></div></div></div>`, 'Un angle droit, c’est le coin d’un carré, comme le coin d’une feuille.', ['Un angle droit']],
+      [() => `<div class="pg" style="gap:8px">${angle(50, { ghost: 1 })}<div class="wl" style="font-size:30px">angle <span class="m">aigu</span></div><span class="hand q" style="font-size:14px">en pointillés : l’angle droit</span>${thumbs(['droit', 'aigu'])}</div>`, 'Plus fermé qu’un angle droit ? C’est un angle aigu.', ['Plus fermé']],
+      [() => `<div class="pg" style="gap:8px">${angle(135, { ghost: 1 })}<div class="wl" style="font-size:30px">angle <span class="m">obtus</span></div><span class="hand q" style="font-size:14px">en pointillés : l’angle droit</span>${thumbs(['droit', 'aigu', 'obtus'])}</div>`, 'Plus ouvert qu’un angle droit ? C’est un angle obtus.', ['Plus ouvert']],
+      [() => `<div class="pg" style="gap:8px">${angle(90, { eq: 1 })}<div class="wl" style="font-size:30px">angle <span class="m">droit</span></div>${thumbs(['droit', 'aigu', 'obtus'])}<div class="seal" style="right:34px;top:356px"><span>à<br>retenir</span></div></div>`, 'Pour vérifier, pose le coin d’une équerre ou d’une feuille dessus !', ['pose le coin d’une équerre']]] },
+    accords: { t: 'L’accord du pluriel', deco: 'B', steps: [
+      [() => `<div class="pg" style="gap:20px;margin-top:24px"><div class="duo"><span class="hand q">un seul</span><span class="wl">le chat</span><span class="hand q">plusieurs</span><span class="wl">les chat${pt('<span class="m">s</span>', 'le s du pluriel')}</span></div></div>`, 'Au pluriel, le nom prend presque toujours un s.', ['le nom prend presque toujours un s']],
+      [() => `<div class="pg" style="gap:26px;margin-top:10px"><div class="wl old">le chat → les chat<span class="m">s</span></div><div class="wl">les ${pt('chat<span class="m">s</span>', 'le nom', 'q plain')} ${pt('noir<span class="m">s</span>', 'l’adjectif', 'q plain')}</div></div>`, 'L’adjectif s’accorde aussi : il prend la marque du pluriel.', ['L’adjectif s’accorde aussi']],
+      [() => `<div class="pg" style="gap:18px;margin-top:10px"><div class="wl old">le chat → les chat<span class="m">s</span></div><div class="wl old">les chat<span class="m">s</span> noir<span class="m">s</span></div><div class="wl" style="margin-top:10px">ils jou${pt('<span class="m">ent</span>', 'on ne l’entend pas,<br>mais on l’écrit')}</div></div>`, 'Avec ils ou elles, le verbe prend -ent. On ne l’entend pas, mais il s’écrit !', ['le verbe prend -ent']],
+      [() => `<div class="pg" style="gap:12px;margin-top:4px"><div class="wl old">les chat<span class="m">s</span> noir<span class="m">s</span> · ils jou<span class="m">ent</span></div><div class="wl" style="font-size:34px;margin-top:10px"><span class="circ">les</span> chat<span class="m">s</span></div><div class="wl" style="font-size:34px"><span class="circ">des</span> chat<span class="m">s</span></div><div class="wl" style="font-size:34px"><span class="circ">mes</span> chat<span class="m">s</span></div><div class="hand" style="margin-top:6px">ils annoncent le pluriel</div><div class="seal" style="right:34px;top:300px"><span>à<br>retenir</span></div></div>`, 'Repère les petits mots : les, des, mes… ils annoncent le pluriel.', ['les, des, mes']]] },
+    conjug: { t: 'Le présent des verbes en -er', deco: 'B', steps: [
+      [() => table(row('je', 'e', 'new') + row('tu', 'es', 'new')), 'Au présent, la terminaison change avec la personne.', ['la terminaison change']],
+      [() => table(row('je', 'e') + row('tu', 'es') + row('il, elle', 'e', 'new')), 'Je chante, tu chantes, il chante : e, e-s, e.', ['e, e-s, e']],
+      [() => table(row('je', 'e', 'old') + row('tu', 'es', 'old') + row('il, elle', 'e', 'old') + row('nous', 'ons', 'new') + row('vous', 'ez', 'new')), 'Nous chantons, vous chantez : faciles à reconnaître !', ['ons', 'ez']],
+      [() => table(row('je', 'e', 'old') + row('tu', 'es', 'old') + row('il, elle', 'e', 'old') + row('nous', 'ons', 'old') + row('vous', 'ez', 'old') + row('ils, elles', pt('ent', 'on ne l’entend pas !'), 'new')) + '<div class="seal" style="left:44px;top:352px"><span>à<br>retenir</span></div>', 'Ils chantent : -ent ne s’entend pas, mais ne l’oublie jamais à l’écrit.', ['-ent']]] },
+  };
+})();
+// Pose le préfixe lz- sur toutes les classes d'un dessin : ses règles CSS ne croisent jamais celles du jeu
+const lzClass = h => h.replace(/class="([^"]*)"/g, (m, c) => `class="${c.split(/\s+/).filter(Boolean).map(x => 'lz-' + x).join(' ')}"`);
+// La phrase de Pi, avec ses passages importants en gras
+const lzTalk = (t, em) => { let h = esc(typo(t)); (em || []).forEach(e => { const x = esc(typo(e)), i = h.indexOf(x); if (i >= 0) h = h.slice(0, i) + '\u0001' + x + '\u0002' + h.slice(i + x.length); }); return h.replace(/\u0001/g, '<b>').replace(/\u0002/g, '</b>'); };
 const lessonVoLoad = {};
 // Une leçon n'est proposée que si elle porte sur ce que l'enfant travaille : [leçon, île, classe, niveaux].
 // Il n'y a qu'une leçon par notion, écrite pour une classe : ailleurs, elle contredisait la question (« chaque petit trait vaut 1 » devant une graduation de 1 000 en 1 000).
@@ -5800,29 +6002,38 @@ const LFOR = [
   ['accords', 'accords', 'cp', [3, 4]], ['accords', 'accords', 'ce1', [1, 2, 3, 4]], ['accords', 'accords', 'ce2', [1, 2, 3, 4]], ['accords', 'accords', 'cm1', [1, 2, 3]], ['accords', 'accords', 'cm2', [1, 2]],
   ['conjug', 'conjug', 'ce1', [1, 2]], ['conjug', 'conjug', 'ce2', [1]]];
 const lessonFor = (isle, lv) => { const r = LFOR.find(x => x[1] === isle && x[2] === GR() && x[3].includes(+lv)); return r && LESSONS[r[0]] ? r[0] : null; };
-function loadLessonVo(id, n) { if (!AC || location.protocol === 'file:') return;
-  range(1, n).forEach(k => { const f = `vo-l-${id}-${k}`; if (BUF[f] || lessonVoLoad[f]) return; lessonVoLoad[f] = 1; decode(f).then(b => { BUF[f] = b; }).catch(() => { delete lessonVoLoad[f]; }); }); }
+function loadLessonVo(id, n, ready) { if (!AC || location.protocol === 'file:') return;
+  range(1, n).forEach(k => { const f = `vo-l-${id}-${k}`; if (BUF[f] || lessonVoLoad[f]) return; lessonVoLoad[f] = 1; decode(f).then(b => { BUF[f] = b; ready && ready(f); }).catch(() => { delete lessonVoLoad[f]; }); }); }
+// La leçon occupe tout l'écran. Elle est dessinée sur une toile de 390 px de large et d'au moins 788 px de haut, mise à l'échelle
+// d'un bloc pour tenir dans l'écran (zones sûres retirées) : mêmes proportions du plus petit téléphone à la tablette.
+function fitLesson(m) {
+  const cs = getComputedStyle(m), w = m.clientWidth, h = m.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0); if (!(w > 0 && h > 0)) return;
+  const s = Math.min(w / 390, h / 788); m.style.setProperty('--lzs', s.toFixed(4)); m.style.setProperty('--lzh', Math.round(h / s) + 'px');
+}
 function openLesson(id) {
   const L = LESSONS[id]; if (!L || $('.modal.lesson')) return;
-  loadLessonVo(id, L.steps.length); let k = 0;
-  const m = document.createElement('div'); m.className = 'modal lesson';
-  m.innerHTML = `<div class="box paper" role="dialog" aria-label="${esc(L.t)}"><button type="button" class="obx" data-a="lclose" aria-label="Fermer la leçon">${ico('iClose')}</button>
-    <img class="pil" src="${IMG('guide-perroquet-montre')}" alt="">
-    <div class="smallcaps" style="color:var(--ink-2)">Pi t’explique</div><div class="disp" style="font-size:26px">${typo(L.t)}</div>
-    <div class="lviz" id="lviz"></div><p class="ltxt" id="ltxt"></p>
+  let k = 0;
+  const m = document.createElement('div'); m.className = 'modal lesson lz' + L.deco;
+  m.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${esc(L.t)}"><button type="button" class="lz-x" data-a="lclose" aria-label="Fermer la leçon"><span>${ico('iClose')}</span></button>
+    <div class="lz-hd"><small>Pi t’explique</small><b>${esc(typo(L.t)).replace(/(\S+ -\S+)$/, '<span style="white-space:nowrap">$1</span>')}</b></div>
     <div class="ldots" aria-hidden="true">${L.steps.map(() => '<i></i>').join('')}</div>
-    <div class="errbtns"><button class="ghost-btn dark" data-a="lprev">Retour</button><button class="brass-btn" data-a="lnext">Suite</button></div></div>`;
-  app.appendChild(m);
-  const show = () => { const [v, t] = L.steps[k];
-    $('#lviz', m).innerHTML = v(); $('#ltxt', m).textContent = typo(t);
+    <div class="lz-stage" id="lviz" aria-hidden="true"></div>
+    <div class="lz-talk"><img src="${IMG(L.deco === 'A' ? 'guide-perroquet-montre' : 'guide-perroquet-lit')}" alt=""><p class="lz-bub" id="ltxt"></p></div>
+    <div class="lz-btns"><button type="button" class="lz-back" data-a="lprev">Retour</button><button type="button" class="lz-next" data-a="lnext">Suite</button></div></div>`;
+  app.appendChild(m); fitLesson(m);
+  const onR = () => { if (m.isConnected) fitLesson(m); else removeEventListener('resize', onR); }; addEventListener('resize', onR);
+  const show = () => { const [v, t, em] = L.steps[k];
+    $('#lviz', m).innerHTML = lzClass(v()); $('#ltxt', m).innerHTML = lzTalk(t, em);
     $$('.ldots i', m).forEach((d, j) => d.classList.toggle('on', j <= k));
     $('[data-a="lprev"]', m).style.display = k ? '' : 'none';
     $('[data-a="lnext"]', m).textContent = k === L.steps.length - 1 ? 'J’ai compris !' : 'Suite';
     announce(t); say(`vo-l-${id}-${k + 1}`); };
   // Fermeture : dernière étape, croix ou touche Échap
-  m.lclose = () => { if (window.speechSynthesis) speechSynthesis.cancel(); stopVoice(); m.remove(); };
+  m.lclose = () => { if (window.speechSynthesis) speechSynthesis.cancel(); stopVoice(); removeEventListener('resize', onR); m.remove(); };
   m.lstep = d => { const end = k === L.steps.length - 1; if (d > 0 && end) { m.lclose(); return; } k = Math.max(0, Math.min(L.steps.length - 1, k + d)); show(); };
   show();
+  // Les voix arrivent après l'ouverture : celle de l'étape affichée est lue dès qu'elle est prête (sinon la première étape restait muette)
+  loadLessonVo(id, L.steps.length, f => { if (m.isConnected && f === `vo-l-${id}-${k + 1}`) say(f); });
 }
 /* ================= Plan du navire ================= */
 // Le navire se construit toute la saison : coque (étoiles des îles), voiles, figures de proue, canons, ancre, chaloupe, lanternes (doublons)

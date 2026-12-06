@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pi t’explique : trois pistes de design</title>
+<link rel="stylesheet" href="res/polices.css">
+<style>
+:root{--abyss:#0b2230;--deep:#0f3446;--lagoon:#1d6b74;--foam:#e9f3ee;--mist:#9dbcbe;--parch:#f4e8cc;--parch-2:#e9d6ad;--ink:#2a1c12;--ink-2:#6b5440;
+  --brass:#c9973f;--brass-hi:#f3d58c;--brass-lo:#6e4c18;--wax:#b8382a;--kelp:#5cbf86;--teal:#63d2dc;
+  --f-d:'Fraunces',Georgia,serif;--f-p:'IM Fell English SC',Georgia,serif;--f-u:'Lexend',system-ui,sans-serif;--f-h:'Segoe Print','Bradley Hand','Comic Sans MS',cursive}
+*{box-sizing:border-box}
+body{margin:0;background:#efe9df;color:#2b2118;font:16px/1.5 var(--f-u)}
+main{max-width:1330px;margin:auto;padding:36px 28px 90px}
+h1{font:800 32px var(--f-d);margin:0 0 8px}
+h2{font:800 25px var(--f-d);margin:64px 0 4px}
+h2 small{font:600 14px var(--f-u);color:#8a6a2c;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+p.lead{max-width:78ch;margin:0 0 10px;color:#55473a}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.col{width:390px}
+.col>b{display:block;font:600 13px var(--f-u);color:#6b5440;margin:0 0 8px 6px}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;max-width:1000px;margin-top:22px}
+.notes div{background:#fff;border-radius:12px;padding:14px 18px;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.notes h3{margin:0 0 6px;font:700 15px var(--f-u);color:#8a6a2c}
+.notes ul{margin:0;padding-left:18px}.notes li{margin:4px 0;font-size:14.5px}
+table.cmp{border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.1);margin-top:16px;max-width:1100px}
+.cmp th,.cmp td{padding:10px 16px;text-align:left;border-bottom:1px solid #eee3d2;font-size:14.5px;vertical-align:top}.cmp th{background:#efe4d0}
+
+/* ---------- cadre téléphone ---------- */
+.phone{width:390px;height:844px;border-radius:36px;overflow:hidden;position:relative;background:var(--abyss);box-shadow:0 14px 34px rgba(20,12,4,.28),0 0 0 6px #1a1410}
+.phone.now img{display:block;width:100%}
+.x{position:absolute;top:54px;right:18px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font:500 22px var(--f-u);z-index:5}
+.btns{position:absolute;left:18px;right:18px;bottom:26px;display:flex;gap:10px}
+.back{flex:none;padding:0 20px;min-height:58px;border-radius:18px;font:600 16px var(--f-u);display:grid;place-items:center}
+.next{flex:1;min-height:58px;border-radius:18px;display:grid;place-items:center;font:700 18px var(--f-u);color:#2a1a07;background:linear-gradient(180deg,#f7dc93 0%,#d9a74a 48%,#b07f2c 52%,#c9973f 100%);box-shadow:0 6px 0 var(--brass-lo),0 12px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.ball{width:62px;height:62px;background:url(res/cannonball.webp) center/contain no-repeat;filter:drop-shadow(0 7px 5px rgba(0,0,0,.55))}
+
+/* ======================= PISTE A : le pont du navire ======================= */
+.A{background:#1b120a url(res/tex-wood.webp) center/420px}
+.A::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 38%,rgba(255,190,90,.16),rgba(8,5,2,.72) 78%)}
+.A .x{color:var(--foam);background:rgba(8,26,36,.6);box-shadow:inset 0 0 0 1px rgba(243,213,140,.3)}
+.A .plate{position:absolute;top:56px;left:18px;right:74px;text-align:left}
+.A .plate small{display:block;font:600 11.5px var(--f-u);letter-spacing:.22em;color:var(--brass-hi);text-transform:uppercase}
+.A .plate b{font:400 25px/1.1 var(--f-p);color:var(--parch)}
+.A .pips{position:absolute;top:128px;left:18px;display:flex;gap:7px}
+.A .pips i{width:34px;height:7px;border-radius:4px;background:rgba(243,213,140,.22)}.A .pips i.on{background:linear-gradient(180deg,#f7dc93,#c9973f)}
+.A .stage{position:absolute;top:158px;left:0;right:0;height:440px;display:grid;place-items:center}
+.A .grid{position:relative;display:grid;grid-template-columns:repeat(4,58px);gap:16px 10px;transform:translateX(-10px)}.A .grid .ball{width:58px;height:58px}
+.A .grid .ball.dim{opacity:.5}
+.A .halo{position:absolute;left:-11px;right:-11px;top:-9px;height:76px;border-radius:40px;border:3px solid var(--brass-hi);background:rgba(243,213,140,.16);box-shadow:0 0 26px rgba(243,213,140,.5)}
+.A .tag{position:absolute;display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:12px;font:800 24px var(--f-d);color:#2a1a07;background:linear-gradient(180deg,#f7dc93,#c9973f);box-shadow:0 4px 0 var(--brass-lo),0 8px 14px rgba(0,0,0,.4)}
+.A .rn{position:absolute;left:-50px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--f-u);color:var(--parch);box-shadow:inset 0 0 0 2px rgba(243,213,140,.55);background:rgba(8,5,2,.45)}
+.A .talk{position:absolute;left:14px;right:18px;bottom:106px;height:170px}
+.A .talk img{position:absolute;left:-6px;bottom:-6px;width:138px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
+.A .bub{position:absolute;left:128px;right:0;bottom:22px;padding:15px 16px;border-radius:20px 20px 20px 6px;background:#f4e8cc url(res/tex-parchment.webp) center/300px;color:var(--ink);font:500 17px/1.42 var(--f-u);box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(138,98,36,.35)}
+.A .bub b{font-weight:800}
+.A .back{color:var(--parch);background:rgba(8,5,2,.45);box-shadow:inset 0 0 0 1px rgba(243,213,140,.4)}
+.A .num{font:900 64px/1 var(--f-d);color:var(--parch);text-shadow:0 4px 0 rgba(0,0,0,.45);letter-spacing:.04em}
+.A .piles{display:flex;gap:16px;align-items:flex-end;margin-top:18px}
+.A .pile{display:grid;justify-items:center;gap:12px}
+.A .pile .bl{display:flex;gap:2px;align-items:flex-end;height:120px;filter:drop-shadow(0 8px 6px rgba(0,0,0,.55))}
+.A .pile .tag{position:static;font-size:21px;height:40px}
+.A .signs{display:grid;gap:16px;width:300px}
+.A .sign{display:flex;align-items:center;gap:0;height:74px;padding:0 16px;border-radius:14px;background:#f4e8cc url(res/tex-parchment.webp) center/300px;box-shadow:0 8px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(138,98,36,.4);font:800 30px var(--f-d);color:var(--ink)}
+.A .sign span{width:78px;font:600 19px var(--f-u);color:var(--ink-2)}
+.A .sign em{font-style:normal;margin-left:4px;padding:2px 10px 4px;border-radius:10px;color:#2a1a07;background:linear-gradient(180deg,#f7dc93,#c9973f);box-shadow:0 3px 0 var(--brass-lo)}
+
+/* ======================= PISTE B : le carnet de bord ======================= */
+.B{background:#3a2616}
+.B .page{position:absolute;inset:44px 12px 14px 30px;border-radius:6px 22px 22px 6px;background:#f4e8cc url(res/tex-parchment.webp) center/300px;box-shadow:inset 0 0 0 1px rgba(138,98,36,.4),inset 14px 0 18px -10px rgba(90,58,20,.45),0 10px 24px rgba(0,0,0,.5)}
+.B .page::before{content:"";position:absolute;inset:150px 18px 190px 22px;background:repeating-linear-gradient(180deg,transparent 0 35px,rgba(42,28,18,.13) 35px 36px)}
+.B .spine{position:absolute;left:10px;top:44px;bottom:14px;width:24px;border-radius:8px 0 0 8px;background:linear-gradient(90deg,#24160b,#5a3a1c);box-shadow:inset -3px 0 6px rgba(0,0,0,.5)}
+.B .spine::after{content:"";position:absolute;left:10px;top:18px;bottom:18px;border-left:3px dashed rgba(243,213,140,.55)}
+.B .x{top:58px;right:26px;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.35)}
+.B .head{position:absolute;top:66px;left:58px;right:80px}
+.B .head small{display:block;font:600 11.5px var(--f-u);letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+.B .head b{font:400 25px/1.1 var(--f-p);color:var(--ink)}
+.B .fold{position:absolute;top:126px;right:30px;font:400 15px var(--f-h);color:var(--wax)}
+.B .draw{position:absolute;top:168px;left:54px;right:26px;height:292px}
+.B .ball{width:50px;height:50px;filter:sepia(.55) contrast(1.05) drop-shadow(0 3px 2px rgba(42,28,18,.35))}
+.B .grid{position:absolute;left:34px;top:62px;display:grid;grid-template-columns:repeat(4,50px);gap:10px 10px}
+.B .hand{position:absolute;font:400 19px var(--f-h);color:var(--wax);white-space:nowrap}
+.B svg.ann{position:absolute;overflow:visible}
+.B .trace{position:absolute;left:54px;right:26px;top:470px;display:grid;gap:0}
+.B .trace div{height:36px;display:flex;align-items:center;gap:10px;font:500 16px var(--f-u);color:var(--ink)}
+.B .trace i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--f-u);font-style:normal;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px rgba(42,28,18,.4)}
+.B .trace .done{color:var(--ink-2)}.B .trace .done i{background:rgba(42,28,18,.12)}
+.B .trace .cur{font-weight:700}.B .trace .cur i{background:var(--wax);color:#fff;box-shadow:none}
+.B .trace .todo{opacity:.4}
+.B .pi{position:absolute;left:38px;bottom:92px;width:86px;filter:drop-shadow(0 6px 6px rgba(42,28,18,.35))}
+.B .say{position:absolute;left:130px;right:28px;bottom:104px;font:500 15.5px/1.4 var(--f-u);color:var(--ink-2)}
+.B .btns{left:48px;right:28px;bottom:30px}
+.B .back{color:var(--ink);background:rgba(42,28,18,.06);box-shadow:inset 0 0 0 1px rgba(42,28,18,.28)}
+.B table.tab{position:absolute;left:18px;top:70px;border-collapse:collapse}
+.B .tab th{font:400 15px var(--f-h);color:var(--wax);padding:0 0 6px;width:84px}
+.B .tab td{width:84px;height:84px;text-align:center;font:900 54px var(--f-d);color:var(--ink);border:2.5px solid var(--ink)}
+.B .conj{position:absolute;left:6px;top:34px;border-collapse:collapse}
+.B .conj td{height:62px;font:800 29px var(--f-d);color:var(--ink);border-bottom:2px solid rgba(42,28,18,.55);padding:0 4px}
+.B .conj td:first-child{font:500 19px var(--f-u);color:var(--ink-2);width:86px}
+.B .conj td:last-child{color:var(--wax);width:64px;border-left:2px dashed var(--wax);padding-left:10px}
+.B .conj th{font:400 15px var(--f-h);color:var(--wax);text-align:left;padding:0 4px 4px}
+
+/* ======================= PISTE C : la lanterne ======================= */
+.C{background:radial-gradient(90% 50% at 50% 34%,#1d5a66 0%,#0f3446 45%,#081c27 100%)}
+.C .bar{position:absolute;top:60px;left:20px;right:74px;display:flex;gap:6px}
+.C .bar i{flex:1;height:8px;border-radius:5px;background:rgba(233,243,238,.16)}.C .bar i.on{background:var(--brass-hi)}
+.C .x{top:44px;color:var(--foam);background:rgba(8,26,36,.62);box-shadow:inset 0 0 0 1px rgba(243,213,140,.26)}
+.C .ttl{position:absolute;top:86px;left:20px;right:20px;font:600 13px var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+.C .ttl b{display:block;margin-top:2px;color:var(--foam);font:400 24px/1.1 var(--f-p);letter-spacing:0;text-transform:none}
+.C .viz{position:absolute;top:156px;left:0;right:0;height:330px;display:grid;place-items:center}
+.C .grid{position:relative;display:grid;grid-template-columns:repeat(4,60px);gap:16px 12px;margin-left:44px;margin-top:40px}
+.C .ring{position:absolute;left:-10px;right:-10px;top:-8px;height:76px;border-radius:40px;border:3px solid var(--teal);background:rgba(99,210,220,.14)}
+.C .brk{position:absolute;left:-40px;top:6px;bottom:6px;width:18px;border:3px solid var(--brass-hi);border-right:0;border-radius:12px 0 0 12px}
+.C .chip{position:absolute;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:21px;font:800 22px var(--f-d);color:#06202a}
+.C .chip.t{background:var(--teal)}.C .chip.g{background:var(--brass-hi)}.C .chip.k{background:var(--kelp)}.C .chip.s{background:#d9d2c4}
+.C .text{position:absolute;left:22px;right:22px;top:510px;font:500 21px/1.42 var(--f-u);color:var(--foam)}
+.C .text .t{color:var(--teal);font-weight:700}.C .text .g{color:var(--brass-hi);font-weight:700}.C .text .k{color:var(--kelp);font-weight:700}.C .text .s{color:#d9d2c4;font-weight:700}
+.C .pi{position:absolute;right:8px;bottom:98px;width:96px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.C .listen{position:absolute;left:22px;bottom:112px;height:44px;padding:0 16px 0 12px;border-radius:22px;display:flex;align-items:center;gap:8px;font:600 15px var(--f-u);color:var(--foam);background:rgba(8,26,36,.62);box-shadow:inset 0 0 0 1px rgba(243,213,140,.26)}
+.C .back{color:var(--foam);background:rgba(8,26,36,.62);box-shadow:inset 0 0 0 1px rgba(243,213,140,.26)}
+.C .digits{display:flex;gap:18px}
+.C .dg{display:grid;justify-items:center;gap:14px;width:96px}
+.C .dg b{font:900 78px/1 var(--f-d)}
+.C .dg .bl{display:flex;gap:2px;align-items:flex-end;justify-content:center;height:112px}
+.C .dg small{font:600 13px var(--f-u);letter-spacing:.06em}
+.C .rows{display:grid;gap:14px;width:310px}
+.C .rw{display:flex;align-items:baseline;height:70px;padding:0 18px;border-radius:18px;background:rgba(8,26,36,.5);box-shadow:inset 0 0 0 1px rgba(243,213,140,.2);font:800 32px/70px var(--f-d);color:var(--foam)}
+.C .rw span{width:82px;font:500 19px var(--f-u);color:var(--mist)}
+.C .rw em{font-style:normal;color:var(--brass-hi);border-bottom:4px solid var(--brass-hi);line-height:1.1}
+</style>
+
+<main>
+<h1>Pi t’explique : trois pistes de design</h1>
+<p class="lead">Maquettes statiques du 6 décembre 2026, à comparer avec l’état des lieux (<a href="index.html">index.html</a>). Chaque piste est appliquée aux trois mêmes écrans : une grille (multiplication, étape 2), une étape de maths aujourd’hui en texte seul (dizaines et centaines, étape 2) et une étape de français (présent des verbes en -er, étape 2).</p>
+<p class="lead">Les textes de Pi sont ceux du jeu, inchangés. Les images viennent toutes du dossier <code>assets/</code> du jeu : boulet, blocs de la Mine, bois, parchemin, poses de Pi. Rien n’est dans le jeu : ce sont des maquettes.</p>
+
+<h2><small>Référence</small>Aujourd’hui</h2>
+<div class="row">
+  <div class="col"><b>Multiplication, étape 2</b><div class="phone now"><img src="ecrans/canons-2.jpg" alt="Écran actuel"></div></div>
+  <div class="col"><b>Dizaines et centaines, étape 2</b><div class="phone now"><img src="ecrans/mine-2.jpg" alt="Écran actuel"></div></div>
+  <div class="col"><b>Présent des verbes en -er, étape 2</b><div class="phone now"><img src="ecrans/conjug-2.jpg" alt="Écran actuel"></div></div>
+</div>
+
+<!-- ================================================================= A -->
+<h2><small>Piste A</small>Le pont du navire</h2>
+<p class="lead">La leçon quitte la petite fenêtre et devient une scène du jeu, en plein écran : les vrais objets peints posés sur le pont, Pi en grand qui parle dans une bulle.</p>
+<div class="row">
+  <div class="col"><b>Multiplication, étape 2</b>
+    <div class="phone A"><div class="x">✕</div>
+      <div class="plate"><small>Pi t’explique</small><b>La multiplication</b></div>
+      <div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="stage"><div class="grid">
+        <div class="halo"></div>
+        <div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div>
+        <div class="ball dim"></div><div class="ball dim"></div><div class="ball dim"></div><div class="ball dim"></div>
+        <div class="ball dim"></div><div class="ball dim"></div><div class="ball dim"></div><div class="ball dim"></div>
+        <div class="rn" style="top:14px">1</div><div class="rn" style="top:88px">2</div><div class="rn" style="top:162px">3</div>
+        <div class="tag" style="right:-68px;top:7px">4</div>
+      </div></div>
+      <div class="talk"><img src="res/guide-perroquet-montre.webp" alt=""><div class="bub">Une rangée, c’est <b>4 boulets</b>. Et il y a <b>3 rangées</b> pareilles.</div></div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Dizaines et centaines, étape 2</b>
+    <div class="phone A"><div class="x">✕</div>
+      <div class="plate"><small>Pi t’explique</small><b>Dizaines et centaines</b></div>
+      <div class="pips"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="stage"><div style="display:grid;justify-items:center">
+        <div class="num">235</div>
+        <div class="piles">
+          <div class="pile"><div class="bl"><img src="res/block-100.webp" width="92" alt="" style="margin-right:-46px;margin-bottom:22px"><img src="res/block-100.webp" width="92" alt=""></div><div class="tag">200</div></div>
+          <div class="pile"><div class="bl"><img src="res/block-10.webp" width="64" alt="" style="margin-right:-40px;margin-bottom:36px"><img src="res/block-10.webp" width="64" alt="" style="margin-right:-40px;margin-bottom:18px"><img src="res/block-10.webp" width="64" alt=""></div><div class="tag">30</div></div>
+          <div class="pile"><div class="bl" style="width:76px;flex-wrap:wrap-reverse;align-content:flex-start;justify-content:center"><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""></div><div class="tag">5</div></div>
+        </div>
+      </div></div>
+      <div class="talk"><img src="res/guide-perroquet-montre.webp" alt=""><div class="bub">Dans 235 : <b>2 centaines</b>, <b>3 dizaines</b> et <b>5 unités</b>.</div></div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Présent des verbes en -er, étape 2</b>
+    <div class="phone A"><div class="x">✕</div>
+      <div class="plate"><small>Pi t’explique</small><b>Le présent des verbes en -er</b></div>
+      <div class="pips" style="top:156px"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="stage" style="top:176px;height:420px"><div class="signs">
+        <div class="sign"><span>je</span>chant<em>e</em></div>
+        <div class="sign"><span>tu</span>chant<em>es</em></div>
+        <div class="sign"><span>il, elle</span>chant<em>e</em></div>
+      </div></div>
+      <div class="talk"><img src="res/guide-perroquet-montre.webp" alt=""><div class="bub">Je chante, tu chantes, il chante : <b>e, e-s, e</b>.</div></div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+</div>
+<div class="notes">
+  <div><h3>Ce que ça change</h3><ul><li>Les boulets, les blocs et les pièces sont ceux que l’enfant manipule dans les îles : la leçon et le jeu parlent la même langue.</li><li>Pi parle dans une bulle : on comprend qui explique, et la phrase a une place fixe.</li><li>Des étiquettes de laiton portent les nombres sur le dessin (4, 200, 30, 5).</li></ul></div>
+  <div><h3>Ce que ça demande</h3><ul><li>Refaire les 8 sortes de visuel avec les images du jeu ; aucune nouvelle image à produire pour les maths.</li><li>Pour le français, il n’existe pas d’objet peint : les pancartes restent du texte habillé.</li><li>Le plein écran remplace la fenêtre : à tester sur les petits téléphones (constat B3 de l’audit).</li></ul></div>
+</div>
+
+<!-- ================================================================= B -->
+<h2><small>Piste B</small>Le carnet de bord</h2>
+<p class="lead">La leçon est une page du carnet de Pi. Le dessin est annoté à la main, comme au tableau, et la page garde la trace des étapes : ce qui a été dit reste écrit, ce qui vient est annoncé.</p>
+<div class="row">
+  <div class="col"><b>Multiplication, étape 2</b>
+    <div class="phone B"><div class="spine"></div><div class="page"></div><div class="x">✕</div>
+      <div class="head"><small>Le carnet de Pi</small><b>La multiplication</b></div><div class="fold">page 2 sur 4</div>
+      <div class="draw">
+        <div class="grid"><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div><div class="ball"></div></div>
+        <svg class="ann" style="left:34px;top:36px" width="230" height="22"><path d="M2,20 Q2,10 14,10 H103 Q115,10 115,0 Q115,10 127,10 H216 Q228,10 228,20" fill="none" stroke="#b8382a" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="hand" style="left:104px;top:2px">4 boulets</div>
+        <svg class="ann" style="left:270px;top:62px" width="22" height="170"><path d="M2,2 Q12,2 12,14 V73 Q12,85 22,85 Q12,85 12,97 V156 Q12,168 2,168" fill="none" stroke="#b8382a" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="hand" style="left:206px;top:236px;font-size:17px">3 rangées</div>
+        <svg class="ann" style="left:22px;top:54px" width="254" height="66"><rect x="3" y="3" width="248" height="60" rx="30" fill="none" stroke="#b8382a" stroke-width="2.5" stroke-dasharray="7 6"/></svg>
+      </div>
+      <div class="trace">
+        <div class="done"><i>1</i>Combien de boulets en tout ?</div>
+        <div class="cur"><i>2</i>3 rangées de 4 boulets</div>
+        <div class="todo"><i>3</i></div>
+        <div class="todo"><i>4</i></div>
+      </div>
+      <img class="pi" src="res/guide-perroquet-lit.webp" alt="">
+      <div class="say">Une rangée, c’est 4 boulets. Et il y a 3 rangées pareilles.</div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Dizaines et centaines, étape 2</b>
+    <div class="phone B"><div class="spine"></div><div class="page"></div><div class="x">✕</div>
+      <div class="head"><small>Le carnet de Pi</small><b>Dizaines et centaines</b></div><div class="fold">page 2 sur 4</div>
+      <div class="draw">
+        <table class="tab"><tr><th>centaines</th><th>dizaines</th><th>unités</th></tr><tr><td>2</td><td>3</td><td>5</td></tr></table>
+        <svg class="ann" style="left:18px;top:196px" width="260" height="40"><g fill="none" stroke="#b8382a" stroke-width="2.5" stroke-linecap="round"><path d="M42,2 V30 M34,22 L42,32 L50,22"/><path d="M126,2 V30 M118,22 L126,32 L134,22"/><path d="M210,2 V30 M202,22 L210,32 L218,22"/></g></svg>
+        <div class="hand" style="left:36px;top:240px;font-size:24px">200</div><div class="hand" style="left:104px;top:240px;font-size:24px">+ 30</div><div class="hand" style="left:194px;top:240px;font-size:24px">+ 5</div>
+      </div>
+      <div class="trace">
+        <div class="done"><i>1</i>Un nombre se lit par paquets</div>
+        <div class="cur"><i>2</i>235 = 200 + 30 + 5</div>
+        <div class="todo"><i>3</i></div>
+        <div class="todo"><i>4</i></div>
+      </div>
+      <img class="pi" src="res/guide-perroquet-lit.webp" alt="">
+      <div class="say">Dans 235 : 2 centaines, 3 dizaines et 5 unités.</div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Présent des verbes en -er, étape 2</b>
+    <div class="phone B"><div class="spine"></div><div class="page"></div><div class="x">✕</div>
+      <div class="head"><small>Le carnet de Pi</small><b>Le présent des verbes en -er</b></div><div class="fold" style="top:154px">page 2 sur 4</div>
+      <div class="draw" style="top:190px">
+        <table class="conj"><tr><th></th><th>le radical</th><th>la fin</th></tr>
+          <tr><td>je</td><td>chant</td><td>e</td></tr><tr><td>tu</td><td>chant</td><td>es</td></tr><tr><td>il, elle</td><td>chant</td><td>e</td></tr></table>
+      </div>
+      <div class="trace">
+        <div class="done"><i>1</i>La terminaison change</div>
+        <div class="cur"><i>2</i>je -e · tu -es · il -e</div>
+        <div class="todo"><i>3</i></div>
+        <div class="todo"><i>4</i></div>
+      </div>
+      <img class="pi" src="res/guide-perroquet-lit.webp" alt="">
+      <div class="say">Je chante, tu chantes, il chante : e, e-s, e.</div>
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+</div>
+<div class="notes">
+  <div><h3>Ce que ça change</h3><ul><li>Le dessin est annoté : accolades, flèches et mots écrits à la main relient l’image à la phrase.</li><li>La page garde les étapes passées et annonce les suivantes : la leçon devient une trace écrite, comme dans un cahier.</li><li>Fonctionne aussi bien pour le français (tableaux radical et terminaison) que pour les maths.</li></ul></div>
+  <div><h3>Ce que ça demande</h3><ul><li>Écrire une ligne de résumé par étape, soit 40 lignes courtes en plus des phrases de Pi.</li><li>Ajouter une police manuscrite libre au jeu (la maquette utilise une police de Windows).</li><li>Écran le plus chargé des trois : à vérifier avec des enfants de CP, lecteurs débutants.</li></ul></div>
+</div>
+
+<!-- ================================================================= C -->
+<h2><small>Piste C</small>La lanterne</h2>
+<p class="lead">Fond de nuit marine, le « verre sombre » du jeu. Un seul grand visuel, et un code couleur : chaque mot important de la phrase a la couleur de ce qu’il désigne sur le dessin.</p>
+<div class="row">
+  <div class="col"><b>Multiplication, étape 2</b>
+    <div class="phone C"><div class="x">✕</div>
+      <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="ttl">Pi t’explique <b>La multiplication</b></div>
+      <div class="viz"><div class="grid">
+        <div class="ring"></div><div class="brk"></div>
+        <div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div>
+        <div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div>
+        <div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div><div class="ball" style="width:60px;height:60px"></div>
+        <div class="chip t" style="left:117px;top:-60px">4</div>
+        <div class="chip g" style="left:-61px;top:95px">3</div>
+      </div></div>
+      <div class="text">Une rangée, c’est <span class="t">4 boulets</span>. Et il y a <span class="g">3 rangées</span> pareilles.</div>
+      <div class="listen">🔊 Réécouter</div>
+      <img class="pi" src="res/guide-perroquet-montre.webp" alt="">
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Dizaines et centaines, étape 2</b>
+    <div class="phone C"><div class="x">✕</div>
+      <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="ttl">Pi t’explique <b>Dizaines et centaines</b></div>
+      <div class="viz"><div class="digits">
+        <div class="dg" style="color:var(--teal)"><b>2</b><div class="bl"><img src="res/block-100.webp" width="80" alt="" style="margin-right:-38px;margin-bottom:20px"><img src="res/block-100.webp" width="80" alt=""></div><small>CENTAINES</small></div>
+        <div class="dg" style="color:var(--kelp)"><b>3</b><div class="bl"><img src="res/block-10.webp" width="58" alt="" style="margin-right:-36px;margin-bottom:32px"><img src="res/block-10.webp" width="58" alt="" style="margin-right:-36px;margin-bottom:16px"><img src="res/block-10.webp" width="58" alt=""></div><small>DIZAINES</small></div>
+        <div class="dg" style="color:#d9d2c4"><b>5</b><div class="bl" style="width:76px;margin:auto;flex-wrap:wrap-reverse;align-content:flex-start"><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""><img src="res/block-1.webp" width="24" alt=""></div><small>UNITÉS</small></div>
+      </div></div>
+      <div class="text">Dans 235 : <span class="t">2 centaines</span>, <span class="k">3 dizaines</span> et <span class="s">5 unités</span>.</div>
+      <div class="listen">🔊 Réécouter</div>
+      <img class="pi" src="res/guide-perroquet-montre.webp" alt="">
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+  <div class="col"><b>Présent des verbes en -er, étape 2</b>
+    <div class="phone C"><div class="x">✕</div>
+      <div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+      <div class="ttl">Pi t’explique <b>Le présent des verbes en -er</b></div>
+      <div class="viz"><div class="rows">
+        <div class="rw"><span>je</span>chant<em>e</em></div>
+        <div class="rw"><span>tu</span>chant<em>es</em></div>
+        <div class="rw"><span>il, elle</span>chant<em>e</em></div>
+      </div></div>
+      <div class="text">Je chante, tu chantes, il chante : <span class="g">e</span>, <span class="g">e-s</span>, <span class="g">e</span>.</div>
+      <div class="listen">🔊 Réécouter</div>
+      <img class="pi" src="res/guide-perroquet-montre.webp" alt="">
+      <div class="btns"><div class="back">Retour</div><div class="next">Suite</div></div>
+    </div></div>
+</div>
+<div class="notes">
+  <div><h3>Ce que ça change</h3><ul><li>Le code couleur fait le lien entre la phrase et le dessin sans ajouter de texte : le plus lisible pour un lecteur débutant.</li><li>Visuel et phrase sont grands (phrase à 21 px contre 16 px aujourd’hui).</li><li>Un bouton « Réécouter » rejoue la voix de Pi, déjà enregistrée pour chaque étape.</li></ul></div>
+  <div><h3>Ce que ça demande</h3><ul><li>Baliser les mots à colorer dans les 40 phrases et choisir 3 ou 4 couleurs fixes.</li><li>La couleur ne peut pas être le seul repère (enfants daltoniens) : garder les pastilles chiffrées sur le dessin.</li><li>S’éloigne du parchemin, la matière « pour lire » du jeu : c’est la piste la plus en rupture.</li></ul></div>
+</div>
+
+<h2><small>Synthèse</small>Les trois pistes côte à côte</h2>
+<table class="cmp">
+<tr><th></th><th>A · Le pont du navire</th><th>B · Le carnet de bord</th><th>C · La lanterne</th></tr>
+<tr><td><b>Idée</b></td><td>Une scène du jeu, objets peints</td><td>Une page annotée qui se remplit</td><td>Un grand visuel, un code couleur</td></tr>
+<tr><td><b>Lien dessin et phrase</b></td><td>Étiquettes de laiton, bulle de Pi</td><td>Accolades, flèches, mots manuscrits</td><td>Couleurs partagées</td></tr>
+<tr><td><b>Français (sans image)</b></td><td>Pancartes : le moins convaincant</td><td>Tableaux : le plus naturel</td><td>Lignes colorées : correct</td></tr>
+<tr><td><b>Travail de contenu</b></td><td>Aucun texte nouveau</td><td>40 lignes de résumé à écrire</td><td>Mots à baliser dans 40 phrases</td></tr>
+<tr><td><b>Nouvelles ressources</b></td><td>Aucune</td><td>Une police manuscrite</td><td>Aucune</td></tr>
+</table>
+</main>
+</html>

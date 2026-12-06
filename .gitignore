@@ -13,3 +13,15 @@ design/com/images-depart/
 design/com/posts-noel/png/
 design/com/posts-noel/src/
 design/com/posts-noel/_*.jpg
+design/com/facebook/png/
+design/com/posts-noel/png-tiktok/
+design/com/posts-noel/png-styles/
+design/com/posts-noel/publier/
+
+# Défi du jour : images rendues
+design/com/defi-du-jour/png/
+design/com/defi-du-jour/png-tiktok/
+design/com/defi-du-jour/publier/
+
+# Leçons « Pi t'explique » : captures de contrôle, refaites par tools/lecons-captures.mjs
+design/pi-texplique/jeu/

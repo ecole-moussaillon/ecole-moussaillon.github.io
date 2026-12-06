@@ -1,0 +1,552 @@
+[
+ {
+  "ile": "canons",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "canons-1.jpg",
+  "titre": "La multiplication",
+  "texte": "Trois rangées de quatre boulets… Combien de boulets en tout ?",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "canons",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "canons-2.jpg",
+  "titre": "La multiplication",
+  "texte": "Une rangée, c’est 4 boulets. Et il y a 3 rangées pareilles.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "canons",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "canons-3.jpg",
+  "titre": "La multiplication",
+  "texte": "On peut additionner : 4 plus 4 plus 4, ça fait 12.",
+  "visuel": "lbig",
+  "grand": "4 + 4 + 4 = 12",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "canons",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "canons-4.jpg",
+  "titre": "La multiplication",
+  "texte": "Multiplier, c’est plus rapide : 3 fois 4 égale 12 !",
+  "visuel": "lbig",
+  "grand": "3 × 4 = 12",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "stade",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "stade-1.jpg",
+  "titre": "Passer par le 10",
+  "texte": "Pour calculer vite, cherche toujours ce qui manque pour faire 10.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "stade",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "stade-2.jpg",
+  "titre": "Passer par le 10",
+  "texte": "7 billes… il en manque 3 pour en avoir 10 : 7 plus 3 égale 10.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "stade",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "stade-3.jpg",
+  "titre": "Passer par le 10",
+  "texte": "Pour 8 plus 5 : je prends 2 pour aller à 10, et il reste 3.",
+  "visuel": "lbig",
+  "grand": "8 + 5 = 8 + 2 + 3",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "stade",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "stade-4.jpg",
+  "titre": "Passer par le 10",
+  "texte": "Dix plus 3, c’est facile : 13 ! Passe toujours par le 10.",
+  "visuel": "lbig",
+  "grand": "10 + 3 = 13",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "mine",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "mine-1.jpg",
+  "titre": "Dizaines et centaines",
+  "texte": "Un nombre se lit par paquets : centaines, dizaines, unités.",
+  "visuel": "lbig",
+  "grand": "235",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "mine",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "mine-2.jpg",
+  "titre": "Dizaines et centaines",
+  "texte": "Dans 235 : 2 centaines, 3 dizaines et 5 unités.",
+  "visuel": "lbig",
+  "grand": "235 = 200 + 30 + 5",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "mine",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "mine-3.jpg",
+  "titre": "Dizaines et centaines",
+  "texte": "Dix unités font une dizaine. Et dix dizaines font une centaine !",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "mine",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "mine-4.jpg",
+  "titre": "Dizaines et centaines",
+  "texte": "La place d’un chiffre fait sa valeur : un 3 suivi de deux chiffres vaut 300.",
+  "visuel": "lbig",
+  "grand": "3__ → 300",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "cuisine",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "cuisine-1.jpg",
+  "titre": "Les fractions",
+  "texte": "Une fraction, c’est un partage en parts égales.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "cuisine",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "cuisine-2.jpg",
+  "titre": "Les fractions",
+  "texte": "La tarte est coupée en 4 parts égales : chaque part est un quart.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "cuisine",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "cuisine-3.jpg",
+  "titre": "Les fractions",
+  "texte": "Trois parts sur quatre : ça s’écrit 3 sur 4, trois quarts.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "cuisine",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "cuisine-4.jpg",
+  "titre": "Les fractions",
+  "texte": "Quatre parts sur quatre, c’est la tarte entière !",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "horloge",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "horloge-1.jpg",
+  "titre": "Lire l’heure",
+  "texte": "La petite aiguille montre les heures : ici, elle est sur le 3.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "horloge",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "horloge-2.jpg",
+  "titre": "Lire l’heure",
+  "texte": "La grande aiguille, sur le 12, dit que c’est l’heure pile : 3 heures.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "horloge",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "horloge-3.jpg",
+  "titre": "Lire l’heure",
+  "texte": "Quand la grande aiguille est sur le 6, c’est la demie : 3 heures et demie.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "horloge",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "horloge-4.jpg",
+  "titre": "Lire l’heure",
+  "texte": "Pour la grande aiguille, chaque chiffre vaut 5 minutes : sur le 3, c’est 15.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "jungle",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "jungle-1.jpg",
+  "titre": "La droite graduée",
+  "texte": "Une droite graduée, c’est une règle : les nombres sont rangés dans l’ordre.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "jungle",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "jungle-2.jpg",
+  "titre": "La droite graduée",
+  "texte": "On part toujours de zéro, tout à gauche.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "jungle",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "jungle-3.jpg",
+  "titre": "La droite graduée",
+  "texte": "Pour lire la flèche, compte les sauts depuis zéro : un, deux, trois… sept !",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "jungle",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "jungle-4.jpg",
+  "titre": "La droite graduée",
+  "texte": "Chaque petit trait vaut 1. La flèche est sur le 7.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "marche",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "marche-1.jpg",
+  "titre": "Payer et rendre la monnaie",
+  "texte": "Pour payer, on assemble des billets et des pièces.",
+  "visuel": "lcoins",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "marche",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "marche-2.jpg",
+  "titre": "Payer et rendre la monnaie",
+  "texte": "Commence par les grosses pièces, puis complète avec les petites.",
+  "visuel": "lbig",
+  "grand": "2 € + 1 € = 3 €",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "marche",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "marche-3.jpg",
+  "titre": "Payer et rendre la monnaie",
+  "texte": "Je paie 5 euros, ça coûte 3 : on me rend 2 euros de monnaie.",
+  "visuel": "lbig",
+  "grand": "5 € − 3 € = 2 €",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "marche",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "marche-4.jpg",
+  "titre": "Payer et rendre la monnaie",
+  "texte": "Un euro, c’est 100 centimes. Un euro cinquante, c’est 150 centimes !",
+  "visuel": "lbig",
+  "grand": "1 € = 100 c",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "formes",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "formes-1.jpg",
+  "titre": "L’angle droit",
+  "texte": "Un angle droit, c’est le coin d’un carré, comme le coin d’une feuille.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "formes",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "formes-2.jpg",
+  "titre": "L’angle droit",
+  "texte": "Plus fermé qu’un angle droit ? C’est un angle aigu.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "formes",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "formes-3.jpg",
+  "titre": "L’angle droit",
+  "texte": "Plus ouvert qu’un angle droit ? C’est un angle obtus.",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "formes",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "formes-4.jpg",
+  "titre": "L’angle droit",
+  "texte": "Pour vérifier, pose le coin d’une équerre ou d’une feuille dessus !",
+  "visuel": "svg",
+  "grand": "",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "accords",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "accords-1.jpg",
+  "titre": "L’accord du pluriel",
+  "texte": "Au pluriel, le nom prend presque toujours un s.",
+  "visuel": "lbig",
+  "grand": "le chat → les chats",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "accords",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "accords-2.jpg",
+  "titre": "L’accord du pluriel",
+  "texte": "L’adjectif s’accorde aussi : il prend la marque du pluriel.",
+  "visuel": "lbig",
+  "grand": "les chats noirs",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "accords",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "accords-3.jpg",
+  "titre": "L’accord du pluriel",
+  "texte": "Avec ils ou elles, le verbe prend -ent. On ne l’entend pas, mais il s’écrit !",
+  "visuel": "lbig",
+  "grand": "ils jouent",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "accords",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "accords-4.jpg",
+  "titre": "L’accord du pluriel",
+  "texte": "Repère les petits mots : les, des, mes… ils annoncent le pluriel.",
+  "visuel": "lbig",
+  "grand": "les · des · mes",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ },
+ {
+  "ile": "conjug",
+  "etape": 1,
+  "sur": 4,
+  "fichier": "conjug-1.jpg",
+  "titre": "Le présent des verbes en -er",
+  "texte": "Au présent, la terminaison change avec la personne.",
+  "visuel": "lbig",
+  "grand": "je chante · tu chantes",
+  "boutons": [
+   "Suite"
+  ]
+ },
+ {
+  "ile": "conjug",
+  "etape": 2,
+  "sur": 4,
+  "fichier": "conjug-2.jpg",
+  "titre": "Le présent des verbes en -er",
+  "texte": "Je chante, tu chantes, il chante : e, e-s, e.",
+  "visuel": "lbig",
+  "grand": "-e · -es · -e",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "conjug",
+  "etape": 3,
+  "sur": 4,
+  "fichier": "conjug-3.jpg",
+  "titre": "Le présent des verbes en -er",
+  "texte": "Nous chantons, vous chantez : faciles à reconnaître !",
+  "visuel": "lbig",
+  "grand": "nous -ons · vous -ez",
+  "boutons": [
+   "Retour",
+   "Suite"
+  ]
+ },
+ {
+  "ile": "conjug",
+  "etape": 4,
+  "sur": 4,
+  "fichier": "conjug-4.jpg",
+  "titre": "Le présent des verbes en -er",
+  "texte": "Ils chantent : -ent ne s’entend pas, mais ne l’oublie jamais à l’écrit.",
+  "visuel": "lbig",
+  "grand": "ils chantent",
+  "boutons": [
+   "Retour",
+   "J’ai compris !"
+  ]
+ }
+]
