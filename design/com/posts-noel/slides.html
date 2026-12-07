@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>Carrousels de Noël · Moussaillon</title>
 <!-- Gabarit des carrousels Instagram et Facebook (1080 × 1350). Rendu en PNG par tools/posts-noel.mjs.
-     Ouvrir ?c=2 pour ne voir qu'un carrousel. -->
+     Ouvrir ?c=2 pour ne voir qu'un carrousel. ?f=tiktok : format vertical 1080 × 1920 pour TikTok,
+     avec les marges des zones couvertes par l'interface (onglets en haut, icônes à droite, légende en bas). -->
 <style>
 @font-face{font-family:'Fraunces';font-weight:600 900;src:url(../../../assets/fonts/fraunces.woff2) format('woff2')}
 @font-face{font-family:'Lexend';font-weight:400 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
@@ -46,6 +47,17 @@ h1 em{font-style:normal;color:var(--brass-hi)}
 .quote::before{content:"«\00a0"}.quote::after{content:"\00a0»"}
 .sig{font:600 30px Lexend;color:var(--brass-hi)}
 .icon-big{width:220px;height:220px;border-radius:52px;box-shadow:0 20px 50px rgba(0,0,0,.5);margin-bottom:40px}
+/* TikTok : 1080 × 1920. Zones sûres : 170 px en haut, 180 px à droite (icônes), 420 px en bas (légende). */
+.tiktok .slide{height:1920px}
+.tiktok .brand{top:170px}
+.tiktok .count{top:188px}
+.tiktok .txt{right:180px}
+.tiktok .txt.topz{top:300px}
+.tiktok .txt.bottom{bottom:440px}
+.tiktok .phone.right{right:200px;top:820px;width:440px}
+.tiktok .shot{top:860px;right:180px}
+.tiktok .char{transform:translateY(-340px)}
+.guides .slide::after{content:"";position:absolute;inset:170px 180px 420px 0;outline:4px dashed #ff3b3b;z-index:9;pointer-events:none}
 </style>
 </head>
 <body>
@@ -101,7 +113,9 @@ const CAR = [
      <div class="txt bottom"><h1>En voiture, en train, <em>hors ligne.</em></h1><p class="sub">Du CP au CM2, plusieurs enfants sur la même tablette.</p><div class="cta" style="margin-top:34px">Sur l’App Store · lien en bio</div></div>`,
   ]},
 ];
-const only = +new URLSearchParams(location.search).get('c') || 0;
+const Q = new URLSearchParams(location.search), only = +Q.get('c') || 0;
+if (Q.get('f') === 'tiktok') document.body.classList.add('tiktok');
+if (Q.has('guides')) document.body.classList.add('guides');
 CAR.forEach((c, ci) => { if (only && only !== ci + 1) return;
   c.slides.forEach((html, si) => { const d = document.createElement('div'); d.className = 'slide';
     d.dataset.name = `${ci + 1}-${c.id}-${si + 1}`;

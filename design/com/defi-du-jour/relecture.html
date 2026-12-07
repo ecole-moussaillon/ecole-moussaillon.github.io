@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Défi du jour · relecture</title>
+<!-- Page de relecture : les images de chaque défi et sa légende prête à coller.
+     Les images viennent de png/ (rendu : node tools/defi-du-jour.mjs, puis tiktok). Ouvrir via le serveur local (port 8765). -->
+<style>
+body{margin:0;padding:32px;background:#F4ECDA;font:16px/1.45 system-ui,sans-serif;color:#2A1A0C}
+h1{margin:0 0 6px;font-size:28px}
+.intro{max-width:900px;margin:0 0 28px;color:#5A3A1A}
+.d{display:grid;grid-template-columns:auto 1fr;gap:20px;background:#fff;border-radius:14px;padding:18px;margin:0 0 22px;box-shadow:0 4px 14px rgba(60,30,0,.12)}
+.imgs{display:flex;gap:10px}
+.imgs img{width:216px;height:270px;border-radius:8px;object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.meta{font-weight:700;margin:0 0 8px}
+.meta span{font-weight:400;color:#7A5A3A}
+textarea{width:100%;height:190px;font:15px/1.4 system-ui,sans-serif;border:1px solid #D9C9A8;border-radius:8px;padding:10px;resize:vertical;box-sizing:border-box}
+button{margin-top:8px;padding:8px 14px;border:0;border-radius:8px;background:#9E2A1B;color:#fff;font-weight:700;cursor:pointer}
+button.ok{background:#1F6B3A}
+@media (max-width:900px){.d{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Défi du jour : 30 défis prêts à publier</h1>
+<p class="intro">Chaque publication = image 1 (question), image 2 (réponse de Pi), puis l'image de fin, commune à tous les défis (png/defi-fin.png).
+Versions TikTok, 1080 × 1920, dans png-tiktok/. La légende est la même sur les trois réseaux.</p>
+<div id="list"></div>
+<script src="defis.js"></script>
+<script>
+const pad = n => String(n).padStart(2, '0');
+const list = document.getElementById('list');
+for (const d of DEFIS) {
+  const el = document.createElement('div'); el.className = 'd';
+  el.innerHTML = `<div class="imgs"><img src="png/defi-${pad(d.n)}-1-question.png" alt=""><img src="png/defi-${pad(d.n)}-2-reponse.png" alt=""></div>
+    <div><p class="meta">N° ${d.n} · ${d.classe} <span>· ${MATIERE[d.isl]} · réponse : ${d.rep == null ? d.rep_txt : d.choix[d.rep]}</span></p>
+    <textarea readonly>${legende(d)}</textarea><button>Copier la légende</button></div>`;
+  el.querySelector('button').onclick = e => { navigator.clipboard.writeText(el.querySelector('textarea').value); e.target.textContent = 'Copiée'; e.target.className = 'ok'; };
+  list.append(el);
+}
+</script>
+</body>
+</html>

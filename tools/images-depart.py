@@ -1,5 +1,6 @@
 # Images de départ (première image 9:16) des plans Seedance de Moussaillon.
 #   python tools/images-depart.py   →   design/com/images-depart/plan-<n>.png (1080 × 1920)
+#   python tools/images-depart.py kling   →   image-10.png (packshot final, d'après l'écran titre)
 # Les personnages et décors sont les vrais visuels du jeu (design/com/personnage-capitaine, design/seedance-refs,
 # assets/*.webp), composés sur un décor flouté : Seedance part de cette image, donc les personnages restent
 # identiques à ceux de l'appli. Pour retoucher un plan : modifier sa fonction ci-dessous et relancer.
@@ -152,10 +153,27 @@ def plan6():
     return finish(img, vignette=0.2)
 
 
+def couverture():
+    """Clip 10 (packshot final) : l'illustration de l'écran titre, sans texte, cadrée comme la couverture
+    (design/com/reseaux-story.png). Le titre, le prix et les badges se posent au montage, dans le ciel libre."""
+    img, *_ = cover(load(P('assets', 'bg-title.webp')), fx=0.5, fy=0.5)
+    return img.convert('RGB')
+
+
 PLANS = {1: plan1, 2: plan2, 3: plan3, 4: plan4, 6: plan6}
+# Images de départ Kling tirées du jeu (les autres image-<id>.png viennent de ChatGPT)
+KLING = {'10': couverture}
 
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1:2] == ['kling']:            # python tools/images-depart.py kling  ->  image-10.png
+        for k, f in KLING.items():
+            old, new = os.path.join(OUT, f'image-{k}.png'), os.path.join(OUT, f'image-{k}-v1.png')
+            if os.path.exists(old) and not os.path.exists(new):
+                os.replace(old, new)          # la première version reste à côté, comme pour 1, 2, 8 et D
+            f().save(old, optimize=True)
+            print(f'image {k} -> design/com/images-depart/image-{k}.png')
+        sys.exit()
     keep = [int(a) for a in sys.argv[1:]] or list(PLANS)
     for n in keep:
         PLANS[n]().save(os.path.join(OUT, f'plan-{n}.png'), optimize=True)

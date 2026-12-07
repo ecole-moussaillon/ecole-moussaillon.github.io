@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Défi du jour · Moussaillon</title>
+<!-- Série « Défi du jour » : 3 images par défi (question, réponse de Pi, invitation), piste E des carrousels de Noël.
+     1080 × 1350 (Instagram, Facebook) ; ?f=tiktok → 1080 × 1920 ; ?d=7 un seul défi ; ?guides montre les zones sûres TikTok.
+     Données : defis.js. Rendu : node tools/defi-du-jour.mjs   et   node tools/defi-du-jour.mjs tiktok -->
+<style>
+@font-face{font-family:'Lexend';font-weight:400 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';src:url(../../../assets/fonts/im-fell-english-sc.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;flex:0 0 auto;font-family:Lexend,sans-serif;background:#0B2230;color:#2A1A0C;--oy:0px;--k:1}
+.tiktok .slide{height:1920px;--oy:210px;--k:.86}
+.fg{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;z-index:6}
+.tiktok .fg{transform:translateY(var(--oy)) scale(var(--k))}
+.guides .slide::after{content:"";position:absolute;inset:170px 180px 420px 0;outline:4px dashed #ff3b3b;z-index:99}
+.cut{position:absolute;z-index:7}
+.scene{position:absolute;left:0;right:0;bottom:0}
+.scene img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,48,.05) 0%,rgba(11,34,48,.15) 50%,rgba(11,34,48,.75) 100%)}
+.band{position:absolute;left:0;right:0;top:0;z-index:5;filter:drop-shadow(0 5px 7px rgba(20,10,0,.32))}
+.band>div{position:absolute;inset:0}
+.band .paper{background:url(../../../assets/tex-parchment.webp) center/cover,#F1E2BF;box-shadow:inset 0 -60px 50px -40px rgba(120,80,30,.35)}
+.band .rimwrap{filter:url(#fibres)}.band .rim{position:absolute;inset:0;background:#FBF5E6}
+.band .compass{position:absolute;right:-70px;top:-60px;width:420px;opacity:.16;mix-blend-mode:multiply}
+.tiktok .band .compass{top:60px}
+.brand{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;font:400 30px 'IM Fell English SC',serif;color:#5A3A1A}
+.brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 14px rgba(60,30,0,.3)}
+.head{position:absolute;left:64px;right:250px;top:132px}
+h1{font:400 92px/1 'IM Fell English SC',serif;margin:0;color:#2A1A0C}
+h1 em{font-style:normal;color:#9E2A1B}
+.lede{font:500 30px/1.3 Lexend;color:#6A4A2A;margin:14px 0 0}
+/* Sceau de cire : la classe */
+.badge{position:absolute;right:60px;top:110px;width:200px;height:200px;background:url(../../../assets/wax-seal.webp) center/contain no-repeat;
+  color:#F6E3C2;text-align:center;font:400 58px/200px 'IM Fell English SC',serif;text-shadow:0 3px 0 rgba(80,0,0,.6);filter:drop-shadow(0 8px 8px rgba(60,0,0,.4));transform:rotate(-8deg)}
+/* Feuille de parchemin peinte du jeu */
+.sheet{position:absolute;left:58px;width:964px;border-style:solid;border-width:110px 96px;border-image:url(../../../assets/poster-blank.webp) 22% 20% fill / 110px 96px stretch;
+  padding:0 8px;color:#2E1D0E;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}
+.q{font:600 46px/1.25 Lexend;margin:0;color:#2A1A0C}
+.phrase{margin:22px 0 0;padding:16px 24px;border-left:8px solid #9E2A1B;background:rgba(255,248,230,.55);border-radius:6px;font:500 46px/1.25 Lexend;color:#2A1A0C}
+.phrase mark{background:#F4C95D;color:inherit;padding:0 6px;border-radius:4px}
+.phrase .gap{display:inline-block;min-width:150px;border-bottom:5px solid #9E2A1B;transform:translateY(-6px)}
+.ink{display:block;width:100%;height:14px;margin:14px 0}
+.ch{display:flex;align-items:center;gap:24px;margin-top:12px}
+.ch .seal{flex:0 0 72px;height:72px;background:url(../../../assets/wax-seal.webp) center/contain no-repeat;color:#F6E3C2;font:400 40px/72px 'IM Fell English SC',serif;text-align:center;text-shadow:0 2px 0 rgba(80,0,0,.6);filter:drop-shadow(0 4px 4px rgba(60,0,0,.35))}
+.ch span:last-child{font:500 44px/1.15 Lexend;color:#2A1A0C}
+.ch.dim{opacity:.38}
+.ch.ok span:last-child{color:#1F6B3A;font-weight:700}
+.ch.ok .seal{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 4px 4px rgba(60,0,0,.35)) hue-rotate(95deg) saturate(.9)}
+.open{margin-top:26px;font:600 40px/1.25 Lexend;color:#9E2A1B}
+.ans{font:400 76px/1.05 'IM Fell English SC',serif;color:#1F6B3A;margin:6px 0 0}
+.kick{font:400 34px/1 'IM Fell English SC',serif;color:#6A4A2A;margin:0}
+.pi{display:flex;gap:18px;align-items:flex-start;margin-top:4px}
+.pi p{margin:0;font:400 38px/1.32 Lexend;color:#2A1A0C}
+/* Pied : appel à l'action sur fond sombre */
+.foot{position:absolute;left:58px;right:58px;bottom:50px;z-index:8;display:flex;align-items:center;gap:20px;padding:22px 30px;border-radius:26px;
+  background:rgba(8,24,34,.82);color:#FBF5E6;font:600 34px/1.25 Lexend;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.foot b{color:#F4C95D;font-weight:700}
+/* TikTok : le pied remonte au-dessus de la légende (420 px) et s'écarte des icônes de droite (180 px) */
+.tiktok .foot{bottom:450px;right:200px;font-size:30px}
+.foot .arrow{margin-left:auto;font:700 56px/1 Lexend;color:#F4C95D}
+.icon{position:absolute;border-radius:22%;box-shadow:0 30px 50px rgba(0,0,0,.5);z-index:6}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="fibres" x="0" y="0" width="100%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35 .12" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script src="defis.js"></script>
+<script>
+const A = '../../../assets/', ICON = '../../../icon-192.png';
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const tearEdge = h => { const ph = [rnd() * 6, rnd() * 6, rnd() * 6], pts = []; let x = 0;
+  while (x <= 1080) { const w = 9 * Math.sin(x / 170 + ph[0]) + 6 * Math.sin(x / 61 + ph[1]) + 3 * Math.sin(x / 23 + ph[2]);
+    pts.push([x, h - 40 + w + (rnd() - .5) * 5, 10 + 6 * Math.sin(x / 97 + ph[2]) + (rnd() - .5) * 6]); x += 3 + rnd() * 7; }
+  return pts; };
+const maskOf = (h, pts, k) => { const d = 'M0 0H1080' + pts.slice().reverse().map(([x, y, r]) => `L${x.toFixed(1)} ${(y + k * r).toFixed(1)}`).join('') + 'Z';
+  return `url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='${h}'><path d='${d}'/></svg>`)}&quot;) top/100% 100% no-repeat`; };
+const band = h => { const pts = tearEdge(h);
+  return `<div class="band" style="height:calc(var(--oy) + ${h}px * var(--k))"><div class="rimwrap"><div class="rim" style="-webkit-mask:${maskOf(h, pts, 1)}"></div></div><div class="paper" style="-webkit-mask:${maskOf(h, pts, 0)}"><img class="compass" src="${A}deco-compass.webp"></div></div>`; };
+const scene = (src, top, pos = '50% 50%') => `<div class="scene" style="top:calc(var(--oy) + ${top}px * var(--k))"><img src="${src}" style="object-position:${pos}"></div>`;
+const ink = (k = 0) => { const y = i => (8 + Math.sin(i * 1.7 + k) * 2.2 + Math.sin(i * .6 + k * 2) * 1.6).toFixed(1);
+  let d = 'M4 ' + y(0); for (let i = 1; i <= 12; i++) d += ` L${(i * 33).toFixed(0)} ${y(i)}`;
+  return `<svg class="ink" viewBox="0 0 400 16" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#5A3A1A" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="${d}" transform="translate(6 1.2)" fill="none" stroke="#5A3A1A" stroke-width="1.2" stroke-linecap="round" opacity=".35"/></svg>`; };
+const cut = (img, style, sh = 'rgba(0,0,0,.45)') => `<img class="cut" src="${A}${img}" style="${style};filter:drop-shadow(0 16px 20px ${sh})">`;
+const BRAND = `<div class="brand"><img src="${ICON}">Moussaillon, l’école pirate !</div>`;
+const BAND_H = 380;
+// Une image : décor de l'île sous le parchemin, premier plan 4:5 (réduit et descendu en TikTok), pied collé en bas de l'image
+const slide = (sc, fg, foot = '') => `${scene(sc, BAND_H - 50)}${band(BAND_H)}<div class="fg">${BRAND}${fg}</div>${foot}`;
+const L = 'ABC';
+const ty = s => String(s).replace(/(\d) (h|min|s|€|pommes|doublons)(?![\wà-ÿ])/g, '$1 $2').replace(/\b(h|min) (\d)/g, '$1 $2').replace(/ ([:;?!»])/g, ' $1').replace(/« /g, '« ').replace(/ = /g, ' = ').replace(/([A-Za-zÀ-ÿ]+-(?:t-)?(?:il|elle|on|ils|elles))(?![\wà-ÿ])/g, '<span style="white-space:nowrap">$1</span>');
+for (const d of DEFIS) { d.q = ty(d.q); d.expl = ty(d.expl); if (d.phrase) d.phrase = ty(d.phrase); d.choix = d.choix.map(ty); if (d.rep_txt) d.rep_txt = ty(d.rep_txt); }
+const phraseHtml = p => p.replace(/\[(.+?)\]/g, '<mark>$1</mark>').replace(/_{3}|…/g, '<span class="gap"></span>');
+const head = (d, titre) => `<div class="head"><h1>${titre}</h1><p class="lede">${MATIERE[d.isl]} · ${ILES[d.isl]}</p></div><div class="badge">${d.classe}</div>`;
+const FOOT_Q = `<div class="foot"><span>Testez-vous, puis testez <b>votre enfant</b> !<br>Réponse en commentaire, solution en glissant</span><span class="arrow">→</span></div>`;
+const FOOT_R = `<div class="foot"><span>Vous aviez trouvé ? <b>Et votre enfant ?</b><br>Un nouveau défi chaque jour : abonnez-vous</span></div>`;
+
+function question(d) {
+  const ch = d.choix.length ? d.choix.map((c, i) => `<div class="ch"><span class="seal">${L[i]}</span><span>${c}</span></div>`).join('')
+    : `<p class="open">Votre réponse en commentaire !</p>`;
+  return slide(A + `hero-${d.isl}.webp`, `${head(d, `Défi du jour <em>n° ${d.n}</em>`)}
+    <div class="sheet fit" style="top:${BAND_H + 20}px"><p class="q">${d.q}</p>${d.phrase ? `<p class="phrase">${phraseHtml(d.phrase)}</p>` : ''}${ink(d.n)}${ch}</div>
+    ${cut('guide-perroquet-hmm.webp', 'width:230px;right:40px;top:1010px')}`, FOOT_Q);
+}
+function reponse(d) {
+  const good = d.rep == null ? d.rep_txt : d.choix[d.rep];
+  const ch = d.choix.length ? d.choix.map((c, i) => `<div class="ch ${i === d.rep ? 'ok' : 'dim'}"><span class="seal">${L[i]}</span><span>${c}</span></div>`).join('') + ink(d.n + 1) : '';
+  return slide(A + `hero-${d.isl}.webp`, `${head(d, `La <em>réponse</em>`)}
+    <div class="sheet fit" style="top:${BAND_H + 20}px">${ch || `<p class="kick">Réponse</p><p class="ans">${good}</p>${ink(d.n + 1)}`}
+      <p class="kick">Pi t’explique</p><div class="pi"><p>${d.expl}</p></div></div>
+    ${cut('guide-perroquet-montre.webp', 'width:240px;right:34px;top:1000px')}`, FOOT_R);
+}
+const fin = () => slide(A + 'bg-title.webp', `<div class="head" style="right:64px"><h1>Un défi <em>chaque jour</em>,<br>16 îles à explorer.</h1></div>
+    <img class="icon" src="../../../icon-512.png" style="width:280px;right:110px;top:540px;transform:rotate(5deg)">
+    ${cut('guide-perroquet-bravo.webp', 'width:220px;right:60px;top:440px')}
+    <div class="sheet" style="left:40px;top:560px;width:600px;transform:rotate(-3deg)">
+      <p class="q" style="font:400 44px/1.1 'IM Fell English SC',serif">Du CP au CM2</p>${ink(1)}<p class="q" style="font-weight:500;font-size:34px">Maths, français, anglais et culture.</p>${ink(2)}<p class="q" style="font-weight:500;font-size:34px">Sans pub, sans achat, sans compte.</p>${ink(3)}<p class="q" style="font-weight:500;font-size:34px">Sur l’App Store, pour iPhone et iPad.</p>${ink(4)}<p class="q" style="font:400 40px/1.1 'IM Fell English SC',serif;color:#9E2A1B">Lien en bio !</p></div>`,
+  cut('guide-capitaine.webp', 'width:420px;right:-20px;bottom:-10px;z-index:7;transform:scaleX(-1)', 'rgba(0,0,0,.5)'));
+
+const Q = new URLSearchParams(location.search), only = +Q.get('d') || 0;
+if (Q.get('f') === 'tiktok') document.body.classList.add('tiktok');
+if (Q.has('guides')) document.body.classList.add('guides');
+const add = (name, html) => { const s = document.createElement('div'); s.className = 'slide'; s.dataset.name = name; s.innerHTML = html; document.body.append(s); return s; };
+const pad = n => String(n).padStart(2, '0');
+for (const d of DEFIS) { if (only && only !== d.n) continue; add(`defi-${pad(d.n)}-1-question`, question(d)); add(`defi-${pad(d.n)}-2-reponse`, reponse(d)); }
+if (!only || Q.has('fin')) add('defi-fin', fin());
+// Ajuste la taille du texte pour que la feuille s'arrête au-dessus du perroquet et du pied
+document.fonts.ready.then(() => { for (const sh of document.querySelectorAll('.sheet.fit')) {
+  const max = 1350 - 170 - (BAND_H + 20); let k = 1;
+  while (sh.offsetHeight > max && k > .6) { k -= .04; sh.style.fontSize = ''; for (const el of sh.querySelectorAll('.q,.phrase,.ch span:last-child,.open,.pi p,.ans')) {
+    el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * (k / (k + .04))) + 'px'; } }
+  sh.dataset.k = k.toFixed(2); } document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

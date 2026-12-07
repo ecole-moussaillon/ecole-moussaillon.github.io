@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Pistes graphiques des carrousels · Moussaillon</title>
+<!-- Trois directions graphiques (A affiche, B cinéma, C pop), trois images types chacune, 1080 × 1350.
+     Rendu : node tools/posts-noel.mjs styles  → design/com/posts-noel/png-styles/ -->
+<style>
+@font-face{font-family:'Fraunces';font-weight:600 900;src:url(../../../assets/fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:400 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';src:url(../../../assets/fonts/im-fell-english-sc.woff2) format('woff2')}
+*{box-sizing:border-box}
+body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;flex:0 0 auto;font-family:Lexend,sans-serif}
+.grain::before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cut{position:absolute;z-index:5}
+.sticker{filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(14px 18px 0 rgba(26,16,8,.9))}
+.crop{position:relative;overflow:hidden}
+.crop img{position:absolute;display:block;height:auto!important;object-fit:fill!important}
+
+/* ── A · Affiche : crème, typographie éditoriale, cadre en arche, ombres franches ── */
+.A{background:#F3E6C8;color:#1C1209}
+.A .bar{position:absolute;left:72px;right:72px;top:64px;display:flex;justify-content:space-between;align-items:center;font:600 22px Lexend;letter-spacing:.22em;text-transform:uppercase;padding-bottom:22px;border-bottom:3px solid #1C1209;z-index:6}
+.A .bar b{color:#C8392B;font-weight:700}
+.A h1{font:900 168px/.86 Fraunces,serif;letter-spacing:-.035em;margin:0}
+.A h1 em{font-style:normal;color:#C8392B}
+.A h2{font:900 104px/.92 Fraunces,serif;letter-spacing:-.03em;margin:0}
+.A h2 em{font-style:normal;color:#C8392B}
+.A .lede{font:500 34px/1.35 Lexend;color:#4a3626;margin:26px 0 0;max-width:820px}
+.A .arch{position:absolute;right:72px;bottom:150px;width:560px;height:720px;border-radius:280px 280px 24px 24px;overflow:hidden;border:5px solid #1C1209;box-shadow:16px 16px 0 #C8392B}
+.A .arch img{width:100%;height:100%;object-fit:cover}
+.A .foot{position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;font:600 24px Lexend;padding-top:20px;border-top:3px solid #1C1209;z-index:6}
+.A .card{border:5px solid #1C1209;border-radius:28px;box-shadow:16px 16px 0 #1C1209;background:#fff}
+.A .zero{font:900 560px/.8 Fraunces,serif;color:#C8392B;letter-spacing:-.06em;position:absolute;left:44px;top:420px}
+.A .list{position:absolute;left:460px;right:72px;top:420px;margin:0;padding:0;list-style:none}
+.A .list li{font:800 50px/1 Fraunces,serif;gap:20px;padding:26px 0;border-bottom:3px solid #1C1209;display:flex;justify-content:space-between;align-items:center}
+.A .list li span{font:600 24px Lexend;letter-spacing:.14em;text-transform:uppercase;color:#C8392B}
+
+/* ── B · Cinéma : image plein cadre tirée des plans vidéo, tuiles « bento » en verre ── */
+.B{background:#06141C;color:#F4F1E8}
+.B .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.B .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,28,.75) 0%,rgba(6,20,28,0) 28%,rgba(6,20,28,0) 48%,rgba(6,20,28,.92) 78%,#06141C 100%)}
+.B .brand{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:16px;font:600 22px Lexend;letter-spacing:.22em;text-transform:uppercase;color:#F6D98E;z-index:6}
+.B .brand img{width:60px;height:60px;border-radius:15px}
+.B .title{position:absolute;left:64px;right:64px;top:150px;font:400 150px/1 'IM Fell English SC',serif;color:#FFF4DC;text-shadow:0 8px 40px rgba(0,0,0,.6);z-index:6}
+.B .grid{position:absolute;left:56px;right:56px;bottom:56px;display:grid;gap:18px;z-index:6}
+.B .tile{border-radius:36px;background:rgba(255,255,255,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.16),0 20px 50px rgba(0,0,0,.35);padding:30px 34px;overflow:hidden;position:relative}
+.B .tile.gold{background:linear-gradient(160deg,#F8DE98,#C9973F);color:#23170A;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.B .big{font:900 96px/.95 Fraunces,serif;letter-spacing:-.03em}
+.B .lab{font:500 26px/1.3 Lexend;opacity:.85;margin-top:8px}
+.B h2{font:900 88px/.98 Fraunces,serif;letter-spacing:-.025em;margin:0}
+.B h2 em{font-style:normal;color:#F6D98E}
+.B .tile.img{padding:0}
+.B .tile.img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ── C · Pop : aplats de couleur franche, typographie géante, autocollants ── */
+.C{color:#1A1008}
+.C.coral{background:#FF6B4A}.C.teal{background:#16B5AE}.C.sun{background:#FFC53D}
+.C .brand{position:absolute;left:64px;top:60px;display:flex;align-items:center;gap:14px;font:800 24px Lexend;letter-spacing:.06em;z-index:6}
+.C .brand img{width:58px;height:58px;border-radius:14px;border:4px solid #1A1008}
+.C .mega{font:800 150px/.88 Lexend;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+.C .mega.cream{color:#FFF3DE}
+.C .pill{display:inline-block;background:#1A1008;color:#FFF3DE;font:700 40px Lexend;padding:18px 34px;border-radius:999px}
+.C .tag{position:absolute;z-index:7;background:#FFF3DE;border:4px solid #1A1008;border-radius:999px;font:800 30px Lexend;padding:14px 28px;box-shadow:8px 8px 0 #1A1008}
+.C .frame{position:absolute;border:7px solid #1A1008;border-radius:44px;overflow:hidden;box-shadow:18px 18px 0 #1A1008;background:#000}
+.C .frame img{width:100%;height:100%;object-fit:cover;display:block}
+.C .chips{display:flex;flex-wrap:wrap;gap:24px;margin-top:40px}
+.C .chips span{background:#FFF3DE;border:4px solid #1A1008;border-radius:999px;font:700 54px Lexend;padding:20px 36px;box-shadow:7px 7px 0 #1A1008}
+.C .chips span::before{content:"✕";color:#E2412A;margin-right:16px;font-weight:800}
+
+/* ── D · Cahier : papier Seyès, surligneur, stylo rouge ; parle aux parents (devoirs, méthode, suivi) ── */
+.D{background:#FBF8F1;color:#1B2A41}
+.D .seyes{position:absolute;inset:0;background:
+  linear-gradient(90deg,transparent 118px,rgba(226,98,90,.75) 118px,rgba(226,98,90,.75) 121px,transparent 121px),
+  repeating-linear-gradient(180deg,transparent 0 38px,rgba(98,130,190,.30) 38px 40px),
+  repeating-linear-gradient(180deg,transparent 0 9px,rgba(140,165,210,.14) 9px 10px),
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(140,165,210,.14) 39px 40px)}
+.D .kick{font:700 24px Lexend;letter-spacing:.2em;text-transform:uppercase;color:#D9402B}
+.D h1,.D h2{font:900 112px/.95 Fraunces,serif;letter-spacing:-.03em;margin:18px 0 0}
+.D h2{font-size:96px}
+.D mark{background:linear-gradient(180deg,transparent 52%,#FFE066 52%,#FFE066 90%,transparent 90%);color:inherit;padding:0 .06em}
+.D .lede{font:500 33px/1.4 Lexend;color:#3C4A60;margin:28px 0 0}
+.D .phone{position:absolute;border-radius:64px;border:14px solid #141A22;overflow:hidden;background:#141A22;box-shadow:0 40px 80px rgba(27,42,65,.28)}
+.D .phone{border:0!important;padding:66px 12px;border-radius:58px!important}.D .phone img{display:block;width:100%;border-radius:12px}.D .phone::before{content:'';position:absolute;left:50%;top:28px;width:90px;height:10px;margin-left:-45px;border-radius:6px;background:#2A343C}.D .phone::after{content:'';position:absolute;left:50%;bottom:16px;width:36px;height:36px;margin-left:-18px;border-radius:50%;box-shadow:inset 0 0 0 3px #2A343C}
+.D .card{position:absolute;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(27,42,65,.22),0 0 0 2px rgba(27,42,65,.06)}
+.D .ticks{list-style:none;margin:0;padding:0}
+.D .ticks li{font:600 34px/1.2 Lexend;display:flex;gap:20px;align-items:center;padding:13px 0}
+.D .ticks li::before{content:"";flex:0 0 46px;height:46px;border-radius:50%;background:#2E9E6A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/30px no-repeat}
+.D .step{display:flex;gap:26px;align-items:flex-start;padding:22px 0}
+.D .step b{flex:0 0 74px;height:74px;border-radius:50%;border:4px solid #D9402B;color:#D9402B;font:900 44px/66px Fraunces,serif;text-align:center}
+.D .step div{font:700 36px/1.2 Lexend}.D .step small{display:block;font:400 27px/1.35 Lexend;color:#4A586E;margin-top:6px}
+.D .foot{position:absolute;left:150px;right:72px;bottom:58px;display:flex;justify-content:space-between;align-items:center;font:600 24px Lexend;color:#3C4A60;z-index:6}
+.D .foot span:first-child{display:flex;gap:14px;align-items:center;font-weight:700;color:#1B2A41}
+.D .foot img{width:52px;height:52px;border-radius:13px}
+.D .pen{position:absolute;pointer-events:none;z-index:7;overflow:visible}
+
+/* ── E · Clair, version pirate : bandeau parchemin déchiré, décor natif du jeu, téléphones en 3D ── */
+.E{background:#0B2230;color:#2A1A0C}
+.E .scene{position:absolute;left:0;right:0;bottom:0}
+.E .scene img{width:100%;height:100%;object-fit:cover;display:block}
+.E .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,48,.0) 0%,rgba(11,34,48,0) 55%,rgba(11,34,48,.55) 100%)}
+.E .band{position:absolute;left:0;right:0;top:0;z-index:5;filter:drop-shadow(0 5px 7px rgba(20,10,0,.32))}
+.E .band>div{position:absolute;inset:0}
+.E .band .paper{background:url(../../../assets/tex-parchment.webp) center/cover,#F1E2BF;box-shadow:inset 0 -60px 50px -40px rgba(120,80,30,.35)}
+.E .band .rimwrap{filter:url(#fibres)}.E .band .rim{position:absolute;inset:0;background:#FBF5E6}
+.E .band .compass{position:absolute;right:-70px;top:-60px;width:420px;opacity:.16;mix-blend-mode:multiply}
+.E .brand{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;font:400 30px 'IM Fell English SC',serif;color:#5A3A1A;z-index:6}
+.E .brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 14px rgba(60,30,0,.3)}
+.E .head{position:absolute;left:64px;right:64px;top:136px;z-index:6}
+.E h1,.E h2{font:400 90px/1 'IM Fell English SC',serif;margin:0;color:#2A1A0C}
+.E h2{font-size:82px}
+.E h1 em,.E h2 em{font-style:normal;color:#9E2A1B}
+.E .lede{font:500 29px/1.35 Lexend;color:#6A4A2A;margin:18px 0 0}
+/* Feuille de parchemin peinte du jeu (poster-blank), posée de travers, ombre au sol */
+.E .sheet{position:absolute;z-index:6;border-style:solid;border-width:110px 96px;border-image:url(../../../assets/poster-blank.webp) 22% 20% fill / 110px 96px stretch;padding:0 6px;margin:0;color:#2E1D0E;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}
+.E .sheet p{margin:0;font:500 26px/1.3 Lexend}
+.E .sheet .t{font:400 36px/1.05 'IM Fell English SC',serif;color:#2A1A0C}
+.E .sheet .s{font:400 23px/1.3 Lexend;color:#5E4630;margin-top:4px}
+.E .sheet .red{color:#9E2A1B}
+.E .ink{display:block;width:100%;height:14px;margin:10px 0}
+.E .item{display:flex;gap:20px;align-items:center}
+.E .item img{flex:0 0 66px;width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(60,30,0,.35))}
+.E .seal{flex:0 0 62px;height:62px;background:url(../../../assets/wax-seal.webp) center/contain no-repeat;color:#F6E3C2;font:400 32px/62px 'IM Fell English SC',serif;text-align:center;text-shadow:0 2px 0 rgba(80,0,0,.6);filter:drop-shadow(0 4px 4px rgba(60,0,0,.35))}
+.E .tilt{position:absolute;border-radius:18px;overflow:hidden;transform:perspective(1800px) rotateY(14deg) rotateX(4deg);box-shadow:0 50px 80px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
+/* Téléphone 3D : châssis métal, tranche visible, verre brillant ; l'écran 9:19,5 est prolongé par la capture floutée */
+.dev{position:absolute;z-index:6;padding:11px;border-radius:66px;transform-style:preserve-3d;
+  background:linear-gradient(140deg,#a3adb8 0%,#39424b 14%,#12171c 48%,#2c343c 82%,#a7b0ba 100%);
+  box-shadow:0 70px 90px -20px rgba(0,0,0,.6),0 30px 40px rgba(0,0,0,.35)}
+.dev::before{content:"";position:absolute;inset:0;border-radius:66px;background:linear-gradient(140deg,#5c6670,#1a2026);transform:translateZ(-18px)}
+.dev .scr{position:relative;border-radius:56px;overflow:hidden;aspect-ratio:9/19.5;background:#000}
+.dev .fill{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(16px) saturate(1.15) brightness(.8)}
+.dev .shot{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.dev .scr::after{content:"";position:absolute;z-index:3;top:16px;left:50%;width:32%;height:30px;margin-left:-16%;border-radius:20px;background:#000}
+.dev .scr::before{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(118deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.08) 100%)}
+.dev b{position:absolute;left:-5px;width:6px;border-radius:3px;background:#59626b}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="fibres" x="0" y="0" width="100%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35 .12" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script>
+const A = '../../../assets/', P = '../../../presse/', V = 'src/plans/', ICON = '../../../icon-192.png';
+// Recadrage de la carte « Raté de peu » de l'écran 5 (zone 50..1035 × 484..1440 de l'image 1080 × 1920)
+const expl = w => { const k = w / 985; return `<div class="crop" style="width:${w}px;height:${Math.round(956 * k)}px"><img src="${P}ecran-5-explication.jpg" style="width:${Math.round(1080 * k)}px;left:${-Math.round(50 * k)}px;top:${-Math.round(484 * k)}px"></div>`; };
+
+
+// Recadrage générique d'une capture 1080 × 1920 : zone (x0,y0)-(x1,y1), affichée sur w px de large
+const crop = (src, x0, y0, x1, y1, w) => { const k = w / (x1 - x0); return `<div class="crop" style="width:${w}px;height:${Math.round((y1 - y0) * k)}px"><img src="${src}" style="width:${Math.round(1080 * k)}px;left:${-Math.round(x0 * k)}px;top:${-Math.round(y0 * k)}px"></div>`; };
+const SRC = 'src/';
+// Cercle au stylo rouge (tracé à main levée)
+const pen = (l, t, w, h, rot = -4) => `<svg class="pen" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;transform:rotate(${rot}deg)" viewBox="0 0 200 100" preserveAspectRatio="none"><path d="M24 62 C 8 26, 80 6, 142 12 S 198 42, 184 68 S 108 98, 52 90 S 6 60, 36 28" fill="none" stroke="#D9402B" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:6px"/></svg>`;
+const FOOT = `<div class="foot"><span><img src="${ICON}">Moussaillon</span><span>Du CP au CM2 · sans pub · aucune donnée</span></div>`;
+
+
+// Bord déchiré du bandeau parchemin (tracé pseudo-aléatoire stable)
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+// Déchirure : une ondulation lente (le geste de la main) + de petites dents fibreuses. Deux couches :
+// le parchemin au-dessus, et en dessous la tranche claire du papier arraché (« âme » fibreuse), qui dépasse de 4 à 16 px.
+const tearEdge = h => { const ph = [rnd() * 6, rnd() * 6, rnd() * 6], pts = []; let x = 0;
+  while (x <= 1080) { const w = 9 * Math.sin(x / 170 + ph[0]) + 6 * Math.sin(x / 61 + ph[1]) + 3 * Math.sin(x / 23 + ph[2]);
+    pts.push([x, h - 40 + w + (rnd() - .5) * 5, 10 + 6 * Math.sin(x / 97 + ph[2]) + (rnd() - .5) * 6]); x += 3 + rnd() * 7; }
+  return pts; };
+const maskOf = (h, pts, k) => { const d = 'M0 0H1080' + pts.slice().reverse().map(([x, y, r]) => `L${x.toFixed(1)} ${(y + k * r).toFixed(1)}`).join('') + 'Z';
+  return `url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='${h}'><path d='${d}'/></svg>`)}&quot;) top/100% 100% no-repeat`; };
+const band = h => { const pts = tearEdge(h);
+  return `<div class="band" style="height:${h}px"><div class="rimwrap"><div class="rim" style="-webkit-mask:${maskOf(h, pts, 1)}"></div></div><div class="paper" style="-webkit-mask:${maskOf(h, pts, 0)}"><img class="compass" src="${A}deco-compass.webp"></div></div>
+  <div class="brand"><img src="${ICON}">Moussaillon, l’école pirate !</div>`; };
+const scene = (src, top, pos = '50% 50%') => `<div class="scene" style="top:${top}px"><img src="${src}" style="object-position:${pos}"></div>`;
+// Téléphone 3D : w = largeur, rot = orientation (y, x, z en degrés)
+const phone = (src, w, pos, ry = -16, rx = 5, rz = 2) => `<div class="dev" style="width:${w}px;${pos};transform:perspective(2000px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg)">
+  <b style="top:22%;height:7%"></b><b style="top:31%;height:7%"></b>
+  <div class="scr"><img class="fill" src="${src}"><img class="shot" src="${src}"></div></div>`;
+
+
+// Trait d'encre à main levée : deux passes décalées, extrémités effilées
+const ink = (k = 0) => { const y = i => (8 + Math.sin(i * 1.7 + k) * 2.2 + Math.sin(i * .6 + k * 2) * 1.6).toFixed(1);
+  let d = 'M4 ' + y(0); for (let i = 1; i <= 12; i++) d += ` L${(i * 33).toFixed(0)} ${y(i)}`;
+  return `<svg class="ink" viewBox="0 0 400 16" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#5A3A1A" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="${d}" transform="translate(6 1.2)" fill="none" stroke="#5A3A1A" stroke-width="1.2" stroke-linecap="round" opacity=".35"/></svg>`; };
+
+const S = [
+  // A · Affiche
+  ['A-1', 'A grain', `<div class="bar"><span>Moussaillon</span><span><b>N°01</b> · l’école pirate</span></div>
+    <div style="position:absolute;left:72px;top:200px;z-index:6"><h1>Réviser,<br><em>en pirate.</em></h1></div>
+    <div class="arch"><img src="${V}plan-10.jpg" style="object-position:50% 60%"></div>
+    <img class="cut" src="${A}guide-perroquet-bravo.webp" style="width:340px;left:150px;bottom:170px;filter:drop-shadow(10px 14px 0 rgba(28,18,9,.85))">
+    <div class="foot"><span>Du CP au CM2</span><span>Maths · Français · Anglais · Culture</span></div>`],
+  ['A-2', 'A grain', `<div class="bar"><span>Moussaillon</span><span><b>N°02</b> · apprendre de ses erreurs</span></div>
+    <div style="position:absolute;left:72px;top:200px;z-index:6"><h2>Une erreur ?<br><em>Pi t’explique.</em></h2></div>
+    <div class="card" style="position:absolute;left:140px;top:520px;padding:0;overflow:hidden">${expl(640)}</div>
+    <img class="cut" src="${A}guide-perroquet-montre.webp" style="width:380px;right:40px;bottom:120px;filter:drop-shadow(10px 14px 0 rgba(28,18,9,.85))">
+    <div class="foot"><span>Puis la question revient plus tard</span><span>→ la revanche</span></div>`],
+  ['A-3', 'A grain', `<div class="bar"><span>Moussaillon</span><span><b>N°03</b> · nos engagements</span></div>
+    <div style="position:absolute;left:72px;top:200px;z-index:6"><h2 style="font-size:84px">Ce que vous ne<br><em>trouverez pas.</em></h2></div>
+    <div class="zero">0</div>
+    <ul class="list"><li>publicité <span>zéro</span></li><li>achat intégré <span>zéro</span></li><li>abonnement <span>zéro</span></li><li>compte à créer <span>zéro</span></li><li>donnée collectée <span>zéro</span></li></ul>
+    <div class="foot"><span>Sans connexion, sur iPhone et iPad</span><span>Lien en bio</span></div>`],
+
+  // B · Cinéma
+  ['B-1', 'B', `<img class="bg" src="${V}plan-12.jpg" style="object-position:50% 40%"><div class="veil"></div>
+    <div class="brand"><img src="${ICON}">L’école pirate</div>
+    <div class="title">Moussaillon</div>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="tile gold"><div class="big" style="font-size:80px;white-space:nowrap">16 îles</div><div class="lab">Une notion par île</div></div>
+      <div class="tile"><div class="big" style="font-size:54px;white-space:nowrap">CP→CM2</div><div class="lab">Le programme de sa classe</div></div>
+      <div class="tile"><div class="big" style="font-size:80px;white-space:nowrap">0 pub</div><div class="lab">Ni achat, ni donnée</div></div>
+    </div>`],
+  ['B-2', 'B', `<div class="brand"><img src="${ICON}">Moussaillon</div>
+    <div class="grid" style="top:150px;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);bottom:56px">
+      <div class="tile" style="grid-column:1/3;padding:38px 40px"><h2>Une erreur ?<br><em>Pi t’explique</em> pourquoi.</h2></div>
+      <div class="tile img"><img src="${P}ecran-5-explication.jpg" style="object-position:50% 55%"></div>
+      <div style="display:grid;gap:18px;grid-template-rows:minmax(0,1.3fr) minmax(0,1fr);min-height:0">
+        <div class="tile img"><img src="${V}plan-09.jpg" style="object-position:50% 45%"></div>
+        <div class="tile gold"><div class="big" style="font-size:58px">Revanche</div><div class="lab">La question ratée revient plus tard.</div></div>
+      </div>
+    </div>`],
+  ['B-3', 'B', `<img class="bg" src="${V}plan-05.jpg" style="object-position:50% 20%;height:62%"><div class="veil" style="background:linear-gradient(180deg,rgba(6,20,28,.55),rgba(6,20,28,0) 25%,rgba(6,20,28,.2) 45%,#06141C 62%)"></div>
+    <div class="brand"><img src="${ICON}">Moussaillon</div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="tile" style="grid-column:1/4;padding:34px 40px"><h2 style="font-size:76px">Ce que vous <em>ne trouverez pas.</em></h2></div>
+      <div class="tile gold"><div class="big">0</div><div class="lab">publicité</div></div>
+      <div class="tile gold"><div class="big">0</div><div class="lab">achat intégré</div></div>
+      <div class="tile gold"><div class="big">0</div><div class="lab">abonnement</div></div>
+      <div class="tile" style="grid-column:1/2"><div class="big">0</div><div class="lab">compte à créer</div></div>
+      <div class="tile" style="grid-column:2/4"><div class="big">0</div><div class="lab">donnée collectée, même hors ligne</div></div>
+    </div>`],
+
+  // C · Pop
+  ['C-1', 'C coral', `<div class="brand"><img src="${ICON}">MOUSSAILLON</div>
+    <div style="position:absolute;left:64px;top:170px;z-index:6"><p class="mega cream">Réviser<br>comme</p><p class="mega">un pirate.</p></div>
+    <div class="frame" style="left:330px;top:600px;width:620px;height:640px;transform:rotate(4deg)"><img src="${V}plan-16.jpg" style="object-position:50% 45%"></div>
+    <img class="cut sticker" src="${A}guide-perroquet-bravo.webp" style="width:330px;left:40px;bottom:120px;transform:rotate(-8deg)">
+    <div class="tag" style="right:70px;top:560px;transform:rotate(-6deg)">du CP au CM2</div>`],
+  ['C-2', 'C teal', `<div class="brand"><img src="${ICON}">MOUSSAILLON</div>
+    <div style="position:absolute;left:64px;top:170px;z-index:6"><p class="mega" style="font-size:124px">Une erreur ?</p><p class="mega cream" style="font-size:124px">Pi t’explique.</p></div>
+    <div class="frame" style="left:400px;top:520px;width:470px;height:836px;transform:rotate(-5deg)"><img src="${P}ecran-5-explication.jpg"></div>
+    <img class="cut sticker" src="${A}guide-perroquet-montre.webp" style="width:360px;left:40px;bottom:200px;transform:rotate(6deg)">
+    <div class="tag" style="left:70px;bottom:110px;transform:rotate(-3deg)">puis la revanche !</div>`],
+  ['C-3', 'C sun', `<div class="brand"><img src="${ICON}">MOUSSAILLON</div>
+    <div style="position:absolute;left:64px;right:64px;top:170px;z-index:6"><p class="mega" style="font-size:260px;letter-spacing:-.06em">Zéro</p>
+    <div class="chips"><span>pub</span><span>achat intégré</span><span>abonnement</span><span>compte à créer</span><span>donnée collectée</span></div></div>
+    <img class="cut sticker" src="${A}chest-open.webp" style="width:520px;right:30px;bottom:30px;transform:rotate(5deg)">
+    <div class="tag" style="left:70px;bottom:110px;transform:rotate(-4deg)">Juste le jeu. Et le programme.</div>`],
+
+  // D · Cahier
+  ['D-1', 'D', `<div class="seyes"></div>
+    <div style="position:absolute;left:150px;right:72px;top:96px;z-index:6"><div class="kick">Pour les parents</div>
+      <h1>Les devoirs,<br>sans le <mark>bras de fer.</mark></h1>
+      <p class="lede" style="max-width:860px">Votre enfant révise les notions de sa classe en jouant au pirate. 5, 10 ou 15 minutes par jour : c’est vous qui réglez.</p></div>
+    <ul class="ticks" style="position:absolute;left:150px;top:600px;z-index:6"><li>Tables et calcul mental</li><li>Lecture et conjugaison</li><li>Grammaire et accords</li><li>Anglais, dès le CE2</li><li>Heures, monnaie, fractions</li></ul>
+    <div class="phone" style="right:56px;top:640px;width:320px;transform:rotate(4deg)"><img src="${P}ecran-4-canons.jpg"></div>
+    ${FOOT}`],
+  ['D-2', 'D', `<div class="seyes"></div>
+    <div style="position:absolute;left:150px;right:72px;top:96px;z-index:6"><div class="kick">La méthode</div>
+      <h2>Une erreur ?<br>Pi explique <span style="position:relative;display:inline-block">pourquoi.${pen(-14, -14, 450, 140, -3)}</span></h2></div>
+    <div style="position:absolute;left:150px;top:470px;width:440px;z-index:6">
+      <div class="step"><b>1</b><div>On se trompe.<small>Ça arrive à tous les moussaillons.</small></div></div>
+      <div class="step"><b>2</b><div>Pi explique.<small>L’erreur précise, pas seulement la bonne réponse.</small></div></div>
+      <div class="step"><b>3</b><div>La revanche.<small>La question revient plus tard, pour vérifier que c’est compris.</small></div></div></div>
+    <div class="card" style="right:64px;top:500px;transform:rotate(2deg)">${expl(420)}</div>
+    <img class="cut" src="${A}guide-perroquet-montre.webp" style="width:220px;right:330px;bottom:110px;filter:drop-shadow(0 16px 20px rgba(27,42,65,.25))">
+    ${FOOT}`],
+  ['D-3', 'D', `<div class="seyes"></div>
+    <div style="position:absolute;left:150px;right:72px;top:96px;z-index:6"><div class="kick">L’espace parents</div>
+      <h2>Vous suivez<br><mark>ses progrès.</mark></h2></div>
+    <div class="card" style="left:150px;top:460px;transform:rotate(-2deg)">${crop(SRC + 'parents-tableau.jpg', 40, 250, 1040, 900, 500)}</div>
+    <div class="card" style="right:64px;top:540px;transform:rotate(3deg)">${crop(SRC + 'parents-duree.jpg', 40, 385, 1040, 1080, 360)}</div>
+    <ul class="ticks" style="position:absolute;left:150px;top:880px;z-index:6"><li>Progression par notion</li><li>Dernières erreurs</li><li>Minutes de jeu, durée réglable</li><li>Protégé par une question parentale</li></ul>
+    ${FOOT}`],
+
+  // E · Clair, version pirate
+  ['E-1', 'E', `${scene(A + 'hero-canons.webp', 470, '42% 50%')}${band(520)}
+    <div class="head"><h1>L’aide aux devoirs<br>qui ressemble<br>à une <em>aventure.</em></h1></div>
+    <img class="cut" src="${A}guide-perroquet-bravo.webp" style="width:250px;right:56px;top:300px;z-index:7;filter:drop-shadow(0 14px 16px rgba(0,0,0,.4))">
+    <div class="sheet" style="left:40px;top:555px;width:440px;transform:rotate(-4deg)">
+      <p class="t">Du CP au CM2</p>${ink(1)}<p>Maths, français et anglais.</p>${ink(2)}<p>Sans pub, sans achat.</p></div>
+    <img class="cut" src="${A}guide-capitaine.webp" style="width:400px;left:-10px;bottom:-10px;z-index:7;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))">
+    <img class="cut" src="${A}capt-victory.webp" style="width:215px;left:420px;bottom:70px;z-index:7;transform:rotate(-4deg);filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))">
+    ${phone(P + 'ecran-3-ile.jpg', 300, 'right:130px;top:510px', -18, 6, 3)}`],
+  ['E-2', 'E', `${scene(A + 'hero-enigmes.webp', 380, '35% 50%')}${band(430)}
+    <div class="head"><h2>Une erreur ?<br>Elle devient <em>une leçon.</em></h2></div>
+    ${phone(P + 'ecran-5-explication.jpg', 340, 'right:70px;top:480px', -16, 5, 2)}
+    <div class="sheet" style="left:34px;top:470px;width:640px;transform:rotate(-2deg)">
+      <div class="item"><span class="seal">1</span><div><p class="t">On se trompe.</p><p class="s">Ça arrive à tous les moussaillons.</p></div></div>${ink(1)}
+      <div class="item"><span class="seal">2</span><div><p class="t">Pi explique.</p><p class="s">L’erreur précise, pas seulement la réponse.</p></div></div>${ink(2)}
+      <div class="item"><span class="seal">3</span><div><p class="t">La revanche.</p><p class="s">La question revient plus tard.</p></div></div>${ink(3)}
+      <p class="s" style="font-size:24px">Et dix mini-leçons animées, « Pi t’explique ». Le tout construit sur les programmes officiels.</p></div>`],
+  ['E-3', 'E', `${scene(A + 'bg-port-dusk.webp', 420, '50% 62%')}${band(470)}
+    <div class="head"><h2>Gardez un œil<br>sur <em>ses progrès.</em></h2><p class="lede">Tout est dans l’espace parents, protégé par une question.</p></div>
+    <div class="tilt" style="left:50px;top:600px;width:520px;z-index:6;background:#0B2230">${crop(SRC + 'parents-tableau.jpg', 40, 250, 1040, 900, 520)}</div>
+    <div class="sheet" style="right:24px;top:520px;width:480px;transform:rotate(3deg)">
+      <p class="t">5, 10 ou 15 minutes</p><p class="s">par jour : c’est vous qui réglez.</p>${ink(1)}
+      <p class="t">Jusqu’à 6 enfants</p><p class="s">sur le même appareil, chacun son profil.</p>${ink(2)}
+      <p class="t">Rien ne sort</p><p class="s">de l’appareil : aucune donnée collectée.</p></div>`],
+  ['E-4', 'E', `${scene(A + 'hero-mine.webp', 420, '62% 50%')}${band(470)}
+    <div class="head"><h2>Des récompenses<br>qui donnent <em>envie<br>d’y revenir.</em></h2></div>
+    ${phone(SRC + 'coffre.jpg', 320, 'right:84px;top:520px', -16, 5, 3)}
+    <img class="cut" src="${A}coin-pile.webp" style="width:200px;right:40px;bottom:120px;z-index:7;filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))">
+    <div class="sheet" style="left:34px;top:500px;width:650px;transform:rotate(-2deg)">
+      <div class="item"><img src="${A}chest-open.webp"><div><p class="t">Doublons et coffres</p><p class="s">Des trésors à chaque victoire.</p></div></div>${ink(1)}
+      <div class="item"><img src="${A}boss-kraken.webp"><div><p class="t">Un boss par île</p><p class="s">Il parle, et il se mérite.</p></div></div>${ink(2)}
+      <div class="item"><img src="${A}crew-pieuvre.webp"><div><p class="t">Un équipage</p><p class="s">À collectionner, île après île.</p></div></div>${ink(3)}
+      <div class="item"><img src="${A}ship-skin-or.webp"><div><p class="t">Un navire, un port</p><p class="s">À améliorer et à construire.</p></div></div>${ink(4)}
+      <p class="s red" style="font-size:25px">Tout se gagne en jouant. Rien ne s’achète.</p></div>`],
+];
+for (const [name, cls, html] of S) { const d = document.createElement('div'); d.className = 'slide ' + cls; d.dataset.name = name; d.innerHTML = html; document.body.append(d); }
+</script>
+</body>
+</html>
