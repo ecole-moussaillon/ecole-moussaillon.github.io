@@ -4,6 +4,7 @@
 //          node tools/vo-pi.mjs --sample          (6 répliques représentatives, pour écouter d'abord)
 //          node tools/vo-pi.mjs                   (tout le reste ; saute les fichiers déjà présents)
 //          [--only vo-jour-1] [--force]
+//          node tools/vo-pi.mjs --liste           (ce qui reste à enregistrer, sans clé ni appel)
 // La clé API est lue dans ELEVENLABS_API_KEY (jamais écrite ici ni dans le dépôt).
 'use strict';
 import { writeFileSync, readFileSync, existsSync, mkdirSync } from 'fs';
@@ -63,6 +64,35 @@ const LECONS = {
   conjug: ['Au présent, la terminaison change avec la personne.', 'Je chante, tu chantes, il chante : e, e-s, e.', 'Nous chantons, vous chantez : faciles à reconnaître !', 'Ils chantent : E-N-T ne s’entend pas, mais ne l’oublie jamais à l’écrit.'],
 };
 for (const [id, steps] of Object.entries(LECONS)) steps.forEach((t, k) => LINES.push([`vo-l-${id}-${k + 1}`, `[Warm, clear, unhurried, teaching tone] ${t}`]));
+
+// Leçons du CP (07/12/2026) : toute leçon marquée vo: 1 dans src/app.html est lue au CP (lessonVo). Ses 4 phrases sont
+// prises dans la source, telles que la bulle les affiche ; rien à recopier ici. DIRE corrige la diction quand l'écrit se
+// lit mal à voix haute (sons, syllabes) : le texte affiché, lui, ne change pas. Clé de DIRE : le nom du fichier.
+const DIRE = {
+  'vo-l-cpsons-2': 'C et H ensemble font le son « che », comme dans chat.',
+  'vo-l-cpsons-4': 'O et I font « oua », comme dans poisson. Cherche les deux lettres collées.',
+  'vo-l-cpsyll-1': 'Tape dans tes mains en disant le mot : ba… teau.',
+  'vo-l-cpsyll-3': 'Perroquet : pè… ro… quet. Ça fait 3 syllabes.',
+  'vo-l-cpmanque-2': 'Dis le mot en tapant dans tes mains : cha… peau.',
+  'vo-l-cpmanque-3': 'La syllabe qui manque peut être au milieu : cho… co… la.',
+  'vo-l-cpmanque-4': 'Ou bien à la fin : dau… fin. Écoute toujours le mot en entier.',
+};
+{
+  const src = readFileSync('src/app.html', 'utf8'), bloc = src.slice(src.indexOf('const LESSONS = (() => {'), src.indexOf('// Pose le préfixe lz-'));
+  for (const m of bloc.matchAll(/\n    (\w+): \{ t: '[^']*', deco: '[AB]', vo: 1, steps: \[\n([\s\S]*?)\]\] \},/g)) {
+    if (LECONS[m[1]]) continue; // les 10 leçons d'origine : phrases ci-dessus, déjà enregistrées
+    const ph = [...m[2].matchAll(/, '([^']*)', \[(?:'[^']*'(?:, )?)*\](?=\],\n|$)/g)].map(x => x[1]);
+    if (ph.length !== 4) { console.error(`Leçon ${m[1]} : ${ph.length} phrases lues dans src/app.html au lieu de 4.`); process.exit(1); }
+    ph.forEach((t, k) => { const f = `vo-l-${m[1]}-${k + 1}`; LINES.push([f, `[Warm, clear, unhurried, teaching tone] ${DIRE[f] || t}`]); });
+  }
+}
+// --liste : ce qui reste à enregistrer (aucun appel, pas besoin de clé)
+if (process.argv.includes('--liste')) {
+  const reste = LINES.filter(([f]) => !existsSync(`assets/audio/${f}.mp3`));
+  reste.forEach(([f, t]) => console.log(`${f}\t${t}`));
+  console.log(`\n${reste.length} à enregistrer sur ${LINES.length} (${reste.reduce((n, [, t]) => n + t.length, 0)} caractères).`);
+  process.exit(0);
+}
 
 const KEY = process.env.ELEVENLABS_API_KEY;
 if (!KEY) { console.error('ELEVENLABS_API_KEY absente de l’environnement. Dans ce terminal : $env:ELEVENLABS_API_KEY = \'…\' puis relancer.'); process.exit(1); }

@@ -88,9 +88,47 @@ Chaque étape est contrôlée : boutons atteignables et d'au moins 40 px, dessin
 
 Reste ouvert :
 
-- **Police manuscrite du carnet** : le jeu utilise celle du système (Segoe Print sur Windows, Bradley Hand ou Noteworthy sur iPhone, iPad et Mac). Android n'en a pas : les annotations y sont en Lexend, la police du jeu. Pour un rendu identique partout, il faut embarquer une police libre.
+- **Police manuscrite du carnet** : réglé le 06/12/2026. Le jeu embarque Patrick Hand (Patrick Wagesreiter, licence SIL OFL 1.1, 24 Ko, `assets/fonts/patrick-hand.woff2`), mise en cache hors ligne : l'écriture est la même sur iPhone, iPad, Android et ordinateur. Comme elle est plus étroite que les polices du système, les annotations ont gagné 3 px. Contrôle refait sur les 40 écrans en 320×568, 390×844 et 768×1024 : 0 défaut.
 - **Petits téléphones** : à 320 × 568, le texte de la bulle fait 12 px. Lisible, mais petit.
 - **iOS** : l'appli de l'App Store n'aura les nouvelles leçons qu'avec une nouvelle compilation et une soumission.
+
+## Une leçon partout : le CE2 (6 décembre 2026)
+
+- 48 leçons de plus (19 de maths, 29 de français, d'anglais et de culture) : le CE2 a une leçon sur chaque île et à chaque niveau, 80 cases sur 80 (`node tools/lecons-couverture.mjs ce2`).
+- Les nouvelles leçons sont muettes (décision de Pierre : pas de voix, sauf au CP). Les 10 leçons d'origine gardent leur voix : elles portent `vo: 1`.
+- Relecture écran par écran en 390 × 844, puis contrôle automatique en 320 × 568 : coupures de ligne (« 5 030 », « -ait »), pictogrammes qui ne montraient pas ce qu'ils nommaient (un drapeau pour « une personne », un ruban pour « le maire »), étiquettes qui touchaient un tracé.
+- Retour de Pierre sur le carnet : titre trop près de la reliure, grand vide sous le dessin, éléments trop nus. Réponse : le dessin est posé sur une fiche au style du jeu (parchemin clair, liseré de laiton, rivets, sceau de cire dans le coin), centrée entre le titre et la bulle et agrandie d'un bloc par `fitViz()` (une fiche courte s'étire jusqu'à 62 % de la hauteur libre, le sceau reste fixé à son coin) ; mots-clés en jetons de cire et de laiton, cartes à tranche de laiton, tableaux à lignes de registre. Avant et après : `fiche-avant-apres.jpg`.
+
+## Une leçon partout : le CE1 (6 décembre 2026)
+
+- 30 leçons de plus, toutes muettes (16 de maths, 14 de français et de culture), et 9 leçons existantes proposées aussi au CE1 (`double`, `lire`, `deduire`, `pronoms`, `imparfait`, `nomdet`, `alphabet`, `familles`, `synonymes`) : le CE1 a une leçon sur chaque île et à chaque niveau, 75 cases sur 75. Total : 176 cases sur 385, 88 leçons.
+- Chaque leçon part des questions tirées pour la case (île, classe, niveau) et reprend ce que l'enfant voit : la droite graduée du jeu avec ses trois nombres écrits, la règle dont le trait ne part pas toujours de zéro, le navire en flèche rouge et son programme (« Avance de 2 cases », « Pivote d'un quart de tour à droite »).
+- Nouvelles briques (bloc `/* >>> briques CE1 maths */`) : `gl2` (sauts à venir en pointillés), `bonds` (ligne de bonds), `barre` (schéma en barre), `SOL` (six solides), `regle`, `quad` / `nav` / `trace` / `pto` / `ordre` (quadrillage du navire), `plante`, `hist` (un énoncé dont la question ne se coupe pas au trait d'union).
+- Relecture écran par écran en 390 × 844 : huit retouches (flèche de rotation qui se lisait comme une diagonale, étiquette collée au bord de la fiche, « reste-t-il » coupé en deux lignes, titre coupé, plaque trop large, jeton qui mordait sur une lettre, étiquette cachée par une goutte, étiquette posée sur la ligne du dessous). Contrôle final : 352 écrans, 0 défaut en 390 × 844 ; les 120 écrans du CE1, 0 défaut en 320 × 568.
+
+## Une leçon partout : le CM1 et le CM2 (6 et 7 décembre 2026)
+
+- CM1 : 56 leçons de plus (32 de maths, 24 de français, d'anglais et de culture), 80 cases sur 80. CM2 : 71 leçons de plus (40 de maths, identifiants en `m2…`, et 31 de lettres), 80 cases sur 80. Total : 321 cases sur 385, 215 leçons (le CP a suivi le 7 décembre, voir plus bas).
+- Les maths du CM2 ont été écrites par un agent en parallèle, avec la même méthode (questions tirées pour chaque case, lot contrôlé par `check.py`, relecture des planches). J'ai relu un échantillon de ses planches et recalculé les exemples.
+- Nouvelles briques : CM1 maths (`tabn`, `grille`, `fig`, `polyg`, `ticks`, `compare`…), CM1 lettres (`barre2`, `kj` le jeton de cire posé au bout d'un mot, `chateau`, `gothique`, `tourmonde`, `ombre`…), CM2 maths (`prisme`, `pile`, `jet`, `ent`), CM2 lettres (`horlo` et `heure` les horloges à l'encre, `panneau` les panneaux de direction, `drapeaux`, `systeme` le système solaire, `eclipse`, `bateau` proue, poupe, bâbord et tribord, `pagedico`).
+- Leçons du CM2 en lettres, relues écran par écran en 390 × 844 (124 écrans), puis 20 retouches : horloges et panneaux trop petits, système solaire rétréci parce que le Soleil sortait du cadre, fiches trop larges qui paraissaient petites à côté des autres (contenu raccourci ou empilé), deux-points renvoyé à la ligne.
+- Accords au CM2, niveau 2 (accorder le verbe avec un sujet inversé) : la leçon proposée est maintenant « Le sujet inversé », plus proche de la question que « L'accord du pluriel ».
+- Contrôle final des 71 leçons du CM2 dans le jeu : 284 écrans, 0 défaut en 390 × 844 et en 320 × 568 ; 8 leçons en 820 × 1180, 0 défaut.
+
+## Une leçon partout : le CP (7 décembre 2026)
+
+- 62 leçons de plus, toutes avec voix (`vo: 1`) : 34 de maths (identifiants en `p1…`) et 28 de français et de culture (identifiants en `cp…`). CP : 70 cases sur 70. Total : 385 cases sur 385, 277 leçons. Le chantier « une leçon partout » est complet.
+- Au CP, la phrase de la bulle est le texte lu par Pi : elle est écrite pour l'oreille (« 2 plus 3 égale 5 », « euros », aucun signe), courte (83 caractères au plus en maths), et le dessin porte l'écriture en chiffres.
+- Les maths ont été écrites par un agent en parallèle, avec la même méthode. J'ai recalculé tous ses exemples et relu 16 de ses 34 leçons dans le jeu. Il a retouché 19 leçons après sa relecture : titres sur une ligne, blocs de la mine agrandis (`pBars`, `pCubes`), droites graduées recadrées, ronde des mois redessinée.
+- Lettres, relues écran par écran en 390 × 844 (112 écrans), puis 24 retouches : fiches trop larges (trois cartes sur une ligne → carte étroite `cardL`, phrases en tuiles numérotées), point final renvoyé à la ligne, une note qui dépassait à droite. Nouvelles briques : `tuilesL` (mots ou syllabes en tuiles, numérotées), `lettresL`, `motsL`, `initL` (la première lettre en jeton), `storyL`, `drapL` le drapeau, `eiffelL`, `roseL` la rose des vents, `corpsL` le corps et ses articulations.
+- Contrôle final dans le jeu, les 62 leçons du CP : 248 écrans, 0 défaut en 390 × 844 et en 320 × 568 ; 10 leçons en 820 × 1180, 0 défaut. Planches : `cp/cp-lettres.jpg`, `cp/cp-maths.jpg`.
+- **Les voix ne sont pas enregistrées** : la clé ElevenLabs n'est pas sur cette machine. En attendant, les leçons du CP s'affichent sans voix (un fichier manquant est ignoré). `node tools/vo-pi.mjs --liste` liste les 248 phrases à enregistrer (environ 24 000 caractères), `node tools/vo-pi.mjs` les enregistre. La diction des syllabes et des sons (« ba… teau », « che », « oua », table `DIRE`) est à écouter avant de publier.
+
+## Voix, difficulté et habillage du carnet (décisions de Pierre du 6 décembre 2026)
+
+- Voix : les 10 leçons d'origine ne sont plus lues qu'au CP (`lessonVo`). Partout ailleurs, les leçons sont muettes.
+- Difficulté (retours de parents : trop dur dès le premier passage) : la route bronze d'une île reste sur les niveaux 1 à 3, l'argent va de 3 à 5, l'or reste en haut (`routeLv`). Un réglage de l'espace parents, « moment de l'année scolaire », laisse monter le bronze jusqu'au niveau 4 ou 5 (`S.per`). `aide.html` l'explique.
+- Habillage à la main, comme « La négation » : j'ai relu les 176 écrans des 44 leçons du carnet écrites avant la refonte (celles d'origine et celles du CE2), et retouché 34 écrans dans 18 leçons. Lettres et petits mots clés en jetons de cire (le s du pluriel, -ent, a / à, est / et, son / sont, la, les, le point final), alphabet et pronoms sujets en tuiles de laiton, radical et terminaison en tuile et jeton (je + jouer + ai), synonymes et contraires en tuiles, listes en cartes (Où ? Quand ? Combien ? Qui ?, les deux indices, sens propre et sens figuré), étapes numérotées en jetons de laiton. Les écrans déjà dessinés (frises, schémas, cartes, tableaux de conjugaison, calculs) n'ont pas été touchés. Contrôle : 72 écrans, 0 défaut en 390 × 844 et en 320 × 568. Planches : `cm2/carnet-habille.jpg`, `cm2/cm2-lettres.jpg`, `cm2/cm2-maths.jpg`.
 
 ## Limites
 
