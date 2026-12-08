@@ -20,7 +20,14 @@ for (const name of pick) { const [w, h, mobile] = VIEWS[name]; const t0 = Date.n
     document.querySelectorAll('.modal').forEach(x => x.remove()); window.__T.vp = '${name}'; window.__T.fake(true);
     const ar = document.getElementById('app').getBoundingClientRect(); return { iw: innerWidth, ih: innerHeight, app: [Math.round(ar.left), Math.round(ar.top), Math.round(ar.width), Math.round(ar.height)], tr: document.getElementById('app').style.transform || '' }; })()`);
   console.log(`\n=== ${name} : écran ${w}×${h}, fenêtre de mise en page ${geo.iw}×${geo.ih}, appli ${geo.app.join(',')} ${geo.tr}`);
-  for (const g of GR) { await b.js(`window.__T.seen.clear(), JSON.stringify(window.__T.tour('${g}', { ranks: ${JSON.stringify(RK)}, nodes: ${JSON.stringify(ND)}, lesson: true }))`); process.stdout.write(g + ' '); }
+  // Une île à la fois, et non la tournée d'un seul bloc : la page rend la main entre deux îles, ce qui laisse Chrome ramasser ses déchets.
+  // D'un seul bloc (20 à 40 s de script sans pause), les écrans jetés et les sauvegardes s'entassent : 1,3 Go après le CP, 4,6 Go en CM2,
+  // puis le processus de la page tombe faute de mémoire et le robot attend sans fin (les « gels » en CM2 de l'audit, expliqués le 07/12/2026).
+  // Après un ramasse-miettes la page revient à son état de départ (12 Mo de tas JS, 613 nœuds, 35 écouteurs) : le jeu ne fuit pas.
+  const ISL = JSON.parse(await b.js(`JSON.stringify(window.__arch.ISLES.filter(i => !i.soon).map(i => i.id))`));
+  for (const g of GR) { await b.js('window.__T.seen.clear(), 1');
+    for (const r of RK) for (const i of ISL) await b.js(`window.__T.tour('${g}', { ranks: [${r}], isles: ['${i}'], nodes: ${JSON.stringify(ND)}, lesson: true }), 1`);
+    await b.js(`window.__T.tour('${g}', { ranks: [], nodes: ${JSON.stringify(ND)}, lesson: true }), 1`); /* escales mélangées et test du capitaine */ process.stdout.write(g + ' '); }
   const rep = await b.js('JSON.stringify(window.__T.report())').then(JSON.parse);
   rep.console = b.logs.filter(l => !/idx\.json|404|vibrate/.test(l.text + (l.url || ''))); rep.geo = geo;
   writeFileSync(join(OUT, `ui-${name}.json`), JSON.stringify(rep, null, 1));
