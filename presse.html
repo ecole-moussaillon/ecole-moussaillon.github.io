@@ -13,103 +13,143 @@
 <meta property="og:url" content="https://ecole-moussaillon.github.io/presse.html">
 <meta property="og:image" content="https://ecole-moussaillon.github.io/presse/partage-1200.jpg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<style>@font-face{font-family:'Fraunces';font-weight:600 900;font-display:swap;src:url(assets/fonts/fraunces.woff2) format('woff2')}@font-face{font-family:'Lexend';font-weight:400 800;font-display:swap;src:url(assets/fonts/lexend.woff2) format('woff2')}</style>
+<link rel="preload" href="assets/fonts/im-fell-english-sc.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Lexend';font-weight:400 800;font-display:swap;src:url(assets/fonts/lexend.woff2) format('woff2')}@font-face{font-family:'IM Fell English SC';font-display:swap;src:url(assets/fonts/im-fell-english-sc.woff2) format('woff2');unicode-range:U+0-2F,U+3A-10FFFF}</style>
 <style>
-:root{--abyss:#0B2230;--foam:#E9F3EE;--mist:#9fb9bb;--parch:#F4E8CC;--ink:#2A1C12;--ink2:#5b4636;--brass:#C9973F;--brass-hi:#f3d58c;--line:rgba(233,243,238,.14)}
+:root{--abyss:#0B2230;--foam:#E9F3EE;--mist:#a9c3c4;--parch:#F4E8CC;--ink:#2A1C12;--ink2:#5b4636;--brass:#C9973F;--brass-hi:#f3d58c;--line:rgba(233,243,238,.16);--f-p:'IM Fell English SC',Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(ellipse at 50% -10%,#174052,#0b2230 55%) fixed,#0b2230;color:var(--foam);font:400 16px/1.6 Lexend,system-ui,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 28px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
-main{max-width:860px;margin:0 auto}
+body{margin:0;background:var(--abyss);color:var(--foam);font:400 17px/1.65 Lexend,system-ui,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 40px)}
 a{color:var(--brass-hi)}
-.top{display:flex;gap:16px;align-items:center}
-.top img{width:64px;height:64px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
-.kick{font:600 12px Lexend;letter-spacing:.16em;text-transform:uppercase;color:var(--brass-hi)}
-h1{font:900 34px/1.05 Fraunces,serif;margin:4px 0 0}
-.lead{color:#cfe0df;margin:18px 0 6px;max-width:680px}
-section{background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px var(--line);border-radius:22px;padding:20px;margin-top:16px}
-section.paper{background:var(--parch);color:var(--ink2);box-shadow:0 10px 30px rgba(0,0,0,.35)}
-section.paper h2,section.paper b{color:var(--ink)}
-section.paper a{color:#7a3f20;font-weight:700}
-h2{font:800 22px/1.2 Fraunces,serif;margin:0 0 12px}
-p{margin:0 0 10px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.btn{display:inline-flex;padding:11px 18px;border-radius:999px;background:linear-gradient(180deg,#f6dc98,#c9973f);color:#2a1a07!important;font:700 15px Lexend;text-decoration:none}
-.btn.alt{background:none;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink2)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-th{color:var(--brass-hi);font-weight:600;width:34%}
-.vis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.vis a{display:block;text-decoration:none;color:var(--foam);font-size:13.5px;line-height:1.35}
-.vis img{width:100%;height:auto;border-radius:14px;display:block;margin-bottom:6px;box-shadow:0 8px 20px rgba(0,0,0,.4);background:#123}
-.vis .wide{grid-column:1/-1}
-.vis span{color:var(--mist)}
-.note{font-size:14px;color:var(--mist)}
-.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.soc a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;text-decoration:none;font:700 15px Lexend;box-shadow:inset 0 0 0 1.5px var(--ink2)}
-.soc svg{width:18px;height:18px}
-.foot{text-align:center;font-size:13px;color:#5f7f86;margin-top:22px}
-.foot a{color:#9fb9bb}
+a:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1088px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:var(--f-p);font-weight:400;margin:0}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--foam);font:400 24px/1 var(--f-p)}
+.brand img{width:40px;height:40px;border-radius:10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:40px;align-items:end;margin:64px 0 56px}
+.top>img{width:100%;height:auto;display:block}
+h1{font-size:clamp(46px,9vw,96px);line-height:1;margin:0 0 22px}
+.lead{font-size:clamp(17px,2vw,20px);line-height:1.55;color:#cfe0df;max-width:640px;margin:0}
+.paper{background:var(--parch);color:var(--ink2);border-radius:4px;padding:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.paper h2{color:var(--ink);font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin-bottom:12px}
+.paper p{margin:0;max-width:62ch}
+.paper b{color:var(--ink)}
+.paper a:focus-visible{outline-color:var(--ink)}
+.btns{display:flex;flex-direction:column;gap:10px}
+.btn{display:inline-flex;justify-content:center;padding:13px 24px;border-radius:999px;background:var(--ink);color:var(--parch);font:700 15px Lexend,sans-serif;text-decoration:none;white-space:nowrap}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink2)}
+.row{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;padding:56px 0;border-top:1px solid var(--line)}
+.row.first{border-top:0;padding-top:80px}
+.row h2{font-size:30px;line-height:1.1}
+.row p{margin:0 0 14px;color:#d6e4e2;max-width:66ch}
+.row p:last-child{margin-bottom:0}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+dl div:first-child{padding-top:0}
+dt{color:var(--mist);font-size:15px}
+dd{margin:0}
+.row p.note{font-size:15px;color:var(--mist);margin-bottom:20px}
+.vis a{display:block;text-decoration:none;color:var(--foam);font-size:13px;line-height:1.35}
+.vis img{width:100%;height:auto;display:block;border-radius:10px;margin-bottom:8px;background:#123}
+.vis span{display:block;color:var(--mist)}
+.phones{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:22px}
+.vis a.icone{display:inline-flex;align-items:center;gap:14px;margin-top:24px;font-size:15px}
+.icone img{width:56px;height:56px;border-radius:13px;margin:0}
+.mail{font-size:clamp(19px,2.6vw,24px);font-weight:600}
+.soc{display:flex;flex-wrap:wrap;gap:10px 24px}
+.soc a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:600;color:var(--foam)}
+.soc svg{width:17px;height:17px;color:var(--brass-hi)}
+.foot{border-top:1px solid var(--line);padding-top:26px;margin:0;font-size:14px;color:#8aa5aa}
+.foot a{color:#cfe0df}
+@media (max-width:860px){
+body{font-size:16px}
+.wrap{padding:0 20px}
+.top{grid-template-columns:1fr;margin:44px 0 40px}
+.top>img{display:none}
+.paper{grid-template-columns:1fr;padding:26px 22px}
+.btns{flex-direction:row;flex-wrap:wrap}
+.row{grid-template-columns:1fr;gap:16px;padding:40px 0}
+.row.first{padding-top:56px}
+.phones{grid-template-columns:repeat(3,1fr)}
+dl div{grid-template-columns:1fr;gap:2px}
+}
 </style>
 </head>
 <body>
-<main>
-  <div class="top"><img src="icon-192.png" alt=""><div><div class="kick">Espace presse</div><h1>Moussaillon</h1></div></div>
-  <p class="lead">Un papa vidéaste invente un jeu pirate pour que ses enfants aient envie de faire des maths, et tous les copains s’y mettent. Tout ce qu’il faut pour en parler est ici.</p>
+<header class="wrap">
+  <a class="brand" href="decouvrir.html"><img src="icon-192.png" width="40" height="40" alt="">Moussaillon</a>
+  <div class="top">
+    <div>
+      <h1>Espace presse</h1>
+      <p class="lead">Un papa vidéaste invente un jeu pirate pour que ses enfants aient envie de faire des maths, et tous les copains s’y mettent. Tout ce qu’il faut pour en parler est ici.</p>
+    </div>
+    <img src="site/navire.webp" width="620" height="413" alt="">
+  </div>
+</header>
 
-  <section class="paper">
-    <h2>Communiqué de presse</h2>
-    <p><b>Moussaillon : un papa invente un jeu pirate pour donner envie de faire des maths.</b> Pierre, vidéaste et père de trois garçons, lance une application pour progresser en maths, en français, en anglais et en culture, du CP au CM2. Sans publicité, sans achat dans l’appli et sans aucune collecte de données.</p>
+<main class="wrap">
+  <section class="paper" aria-labelledby="t-cp">
+    <div>
+      <h2 id="t-cp">Communiqué de presse</h2>
+      <p><b>Moussaillon : un papa invente un jeu pirate pour donner envie de faire des maths.</b> Pierre, vidéaste et père de trois garçons, lance une application pour progresser en maths, en français, en anglais et en culture, du CP au CM2. Sans publicité, sans achat dans l’appli et sans aucune collecte de données.</p>
+    </div>
     <div class="btns">
       <a class="btn" href="presse/communique-moussaillon.pdf" download>Télécharger le PDF</a>
       <a class="btn alt" href="presse/communique.html">Lire en ligne</a>
     </div>
   </section>
 
-  <section>
-    <h2>L’histoire</h2>
-    <p>Je m’appelle Pierre, j’ai 40 ans, je suis vidéaste et papa de trois garçons de 8 ans, 6 ans et 1 mois. Tout a commencé par un rendez-vous avec la maîtresse de mon aîné, en CE2 : elle avait repéré des lacunes en maths.</p>
+  <section class="row first" aria-labelledby="t-h">
+    <h2 id="t-h">L’histoire</h2>
+    <div>
+      <p>Je m’appelle Pierre, j’ai 40 ans, je suis vidéaste et papa de trois garçons de 8 ans, 6 ans et 1 mois. Tout a commencé par un rendez-vous avec la maîtresse de mon aîné, en CE2 : elle avait repéré des lacunes en maths.</p>
     <p>À la maison, les devoirs tournaient vite au bras de fer. Je cherchais comment retrouver une ambiance positive et une vraie envie de progresser. Je me suis lancé un défi : créer de petits jeux d’entraînement, dans un univers qui plaît aux enfants, avec des récompenses à gagner.</p>
     <p>Quelques jours plus tard, pendant les vacances de la Toussaint, nous sommes partis avec des amis. Très vite, tous les enfants se sont retrouvés autour du jeu, et ils ne le lâchaient plus. Devant tant d’enthousiasme, j’ai voulu aller plus loin : j’ai construit les exercices à partir des programmes officiels, du CP au CM2. Moussaillon était né.</p>
-  </section>
-
-  <section>
-    <h2>En bref</h2>
-    <table>
-      <tr><th>Nom</th><td>Moussaillon : l’école pirate</td></tr>
-      <tr><th>Créateur</th><td>Pierre, vidéaste, papa de trois garçons</td></tr>
-      <tr><th>Pour qui</th><td>Enfants du CP au CM2 (6 à 11 ans), leurs parents et leurs enseignants</td></tr>
-      <tr><th>Matières</th><td>Maths, français, anglais, culture générale, résolution de problèmes</td></tr>
-      <tr><th>Contenu</th><td>16 îles de 10 niveaux, un boss qui parle par île, 277 mini-leçons animées « Pi t’explique »</td></tr>
-      <tr><th>Engagements</th><td>Sans publicité, sans achat dans l’appli, sans compte, aucune donnée collectée, fonctionne hors ligne</td></tr>
-      <tr><th>Disponible</th><td><a href="https://apps.apple.com/fr/app/id6825742947">App Store</a> (iPhone et iPad) ; Android bientôt sur Google Play</td></tr>
-      <tr><th>Réseaux sociaux</th><td><a href="https://www.instagram.com/moussaillon.ecole.pirate/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61596979300534">Facebook</a> · <a href="https://www.tiktok.com/@moussaillon.lcole">TikTok</a></td></tr>
-    </table>
-  </section>
-
-  <section>
-    <h2>Visuels en haute définition</h2>
-    <p class="note">Libres d’utilisation pour parler de Moussaillon. Cliquez pour télécharger.</p>
-    <div class="vis">
-      <a class="wide" href="presse/banniere-1024x500.jpg" download><img src="presse/mini/banniere.webp" width="1024" height="500" loading="lazy" alt="Bannière : un navire pirate file vers des îles">Bannière <span>1024 × 500</span></a>
-      <a href="presse/ecran-1-titre.jpg" download><img src="presse/mini/ecran-1-titre.webp" width="480" height="853" loading="lazy" alt="Écran titre du jeu">Écran titre <span>1080 × 1920</span></a>
-      <a href="presse/ecran-2-carte.jpg" download><img src="presse/mini/ecran-2-carte.webp" width="480" height="853" loading="lazy" alt="Carte des îles">La carte des îles <span>1080 × 1920</span></a>
-      <a href="presse/ecran-3-ile.jpg" download><img src="presse/mini/ecran-3-ile.webp" width="480" height="853" loading="lazy" alt="Une île et ses niveaux">Une île <span>1080 × 1920</span></a>
-      <a href="presse/ecran-4-canons.jpg" download><img src="presse/mini/ecran-4-canons.webp" width="480" height="853" loading="lazy" alt="Combat de canons et calcul mental">Combat de canons <span>1080 × 1920</span></a>
-      <a href="presse/ecran-5-explication.jpg" download><img src="presse/mini/ecran-5-explication.webp" width="480" height="853" loading="lazy" alt="Pi explique une erreur">Pi explique l’erreur <span>1080 × 1920</span></a>
-      <a href="presse/ecran-6-anglais.jpg" download><img src="presse/mini/ecran-6-anglais.webp" width="480" height="853" loading="lazy" alt="Question d’anglais">Anglais <span>1080 × 1920</span></a>
-      <a href="presse/icone-1024.png" download><img src="icon-192.png" width="192" height="192" loading="lazy" alt="Icône de l’application">Icône <span>1024 × 1024</span></a>
     </div>
   </section>
 
-  <section class="paper">
-    <h2>Contact presse</h2>
-    <p>Pierre répond aux demandes d’interview, de test et de visuels supplémentaires.</p>
-    <p><a href="mailto:ecolemoussaillon@gmail.com?subject=Presse%20Moussaillon">ecolemoussaillon@gmail.com</a></p>
-    <p style="margin-top:16px">Suivre Moussaillon sur les réseaux :</p>
-    <div class="soc"><a href="https://www.instagram.com/moussaillon.ecole.pirate/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a><a href="https://www.facebook.com/profile.php?id=61596979300534"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</a><a href="https://www.tiktok.com/@moussaillon.lcole"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a></div>
+  <section class="row" aria-labelledby="t-b">
+    <h2 id="t-b">En bref</h2>
+    <dl>
+      <div><dt>Nom</dt><dd>Moussaillon : l’école pirate</dd></div>
+      <div><dt>Créateur</dt><dd>Pierre, vidéaste, papa de trois garçons</dd></div>
+      <div><dt>Pour qui</dt><dd>Enfants du CP au CM2 (6 à 11 ans), leurs parents et leurs enseignants</dd></div>
+      <div><dt>Matières</dt><dd>Maths, français, anglais, culture générale, résolution de problèmes</dd></div>
+      <div><dt>Contenu</dt><dd>16 îles de 10 niveaux, un boss qui parle par île, 277 mini-leçons animées « Pi t’explique »</dd></div>
+      <div><dt>Engagements</dt><dd>Sans publicité, sans achat dans l’appli, sans compte, aucune donnée collectée, fonctionne hors ligne</dd></div>
+      <div><dt>Disponible</dt><dd><a href="https://apps.apple.com/fr/app/id6825742947">App Store</a> (iPhone et iPad) ; Android bientôt sur Google Play</dd></div>
+      <div><dt>Réseaux sociaux</dt><dd><a href="https://www.instagram.com/moussaillon.ecole.pirate/">Instagram</a>, <a href="https://www.facebook.com/profile.php?id=61596979300534">Facebook</a>, <a href="https://www.tiktok.com/@moussaillon.lcole">TikTok</a></dd></div>
+    </dl>
   </section>
 
-  <p class="foot"><a href="decouvrir.html">Découvrir Moussaillon</a> · <a href="confidentialite.html">Confidentialité</a> · ce site n’utilise ni cookie ni mesure d’audience.</p>
+  <section class="row" aria-labelledby="t-v">
+    <h2 id="t-v">Visuels en haute définition</h2>
+    <div class="vis">
+      <p class="note">Libres d’utilisation pour parler de Moussaillon. Cliquez sur un visuel pour le télécharger.</p>
+      <a href="presse/banniere-1024x500.jpg" download><img src="presse/mini/banniere.webp" width="1024" height="500" loading="lazy" alt="Bannière : un navire pirate file vers des îles">Bannière<span>1024 × 500</span></a>
+      <div class="phones">
+        <a href="presse/ecran-1-titre.jpg" download><img src="presse/mini/ecran-1-titre.webp" width="480" height="853" loading="lazy" alt="Écran titre du jeu">Écran titre<span>1080 × 1920</span></a>
+        <a href="presse/ecran-2-carte.jpg" download><img src="presse/mini/ecran-2-carte.webp" width="480" height="853" loading="lazy" alt="Carte des îles">La carte des îles<span>1080 × 1920</span></a>
+        <a href="presse/ecran-3-ile.jpg" download><img src="presse/mini/ecran-3-ile.webp" width="480" height="853" loading="lazy" alt="Une île et ses niveaux">Une île<span>1080 × 1920</span></a>
+        <a href="presse/ecran-4-canons.jpg" download><img src="presse/mini/ecran-4-canons.webp" width="480" height="853" loading="lazy" alt="Combat de canons et calcul mental">Combat de canons<span>1080 × 1920</span></a>
+        <a href="presse/ecran-5-explication.jpg" download><img src="presse/mini/ecran-5-explication.webp" width="480" height="853" loading="lazy" alt="Pi explique une erreur">Pi explique l’erreur<span>1080 × 1920</span></a>
+        <a href="presse/ecran-6-anglais.jpg" download><img src="presse/mini/ecran-6-anglais.webp" width="480" height="853" loading="lazy" alt="Question d’anglais">Anglais<span>1080 × 1920</span></a>
+      </div>
+      <a class="icone" href="presse/icone-1024.png" download><img src="icon-192.png" width="192" height="192" loading="lazy" alt="Icône de l’application"><div>Icône de l’application<span>1024 × 1024</span></div></a>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="t-c">
+    <h2 id="t-c">Contact presse</h2>
+    <div>
+      <p>Pierre répond aux demandes d’interview, de test et de visuels supplémentaires.</p>
+      <p><a class="mail" href="mailto:ecolemoussaillon@gmail.com?subject=Presse%20Moussaillon">ecolemoussaillon@gmail.com</a></p>
+      <p style="margin-top:28px">Suivre Moussaillon sur les réseaux :</p>
+      <nav class="soc" aria-label="Réseaux sociaux"><a href="https://www.instagram.com/moussaillon.ecole.pirate/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg> Instagram</a><a href="https://www.facebook.com/profile.php?id=61596979300534"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg> Facebook</a><a href="https://www.tiktok.com/@moussaillon.lcole"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg> TikTok</a></nav>
+    </div>
+  </section>
+
+  <p class="foot"><a href="decouvrir.html">Découvrir Moussaillon</a> · <a href="confidentialite.html">Confidentialité</a> · Ce site n’utilise ni cookie ni mesure d’audience.</p>
 </main>
 </body>
 </html>
