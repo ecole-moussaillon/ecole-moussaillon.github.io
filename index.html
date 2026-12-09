@@ -37,7 +37,6 @@ fit();addEventListener('orientationchange',fit);addEventListener('resize',fit);i
 <link rel="preload" href="assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Polices hébergées avec le jeu (licence SIL OFL, voir assets/fonts) : elles marchent hors connexion et aucune requête ne part vers un service tiers */
-@font-face{font-family:'Fraunces';font-style:normal;font-weight:600 900;font-display:swap;src:url(assets/fonts/fraunces.woff2) format('woff2')}
 @font-face{font-family:'IM Fell English SC';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/im-fell-english-sc.woff2) format('woff2')}
 @font-face{font-family:'Lexend';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/lexend.woff2) format('woff2')}
 @font-face{font-family:'Patrick Hand';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/patrick-hand.woff2) format('woff2')}
@@ -47,7 +46,7 @@ fit();addEventListener('orientationchange',fit);addEventListener('resize',fit);i
   --parch:#f4e8cc; --parch-2:#e9d6ad; --ink:#2a1c12; --ink-2:#6b5440;
   --brass:#c9973f; --brass-hi:#f3d58c; --brass-lo:#6e4c18; --wax:#b8382a; --wax-hi:#e0644f; --kelp:#5cbf86;
   --glass:rgba(8,26,36,.62); --glass-line:rgba(243,213,140,.26);
-  --f-d:'Fraunces',Georgia,'Times New Roman',serif; --f-p:'IM Fell English SC',Georgia,'Times New Roman',serif; --f-u:'Lexend',system-ui,-apple-system,sans-serif;
+  --f-d:'Lexend',system-ui,-apple-system,sans-serif; --f-p:'IM Fell English SC',Georgia,'Times New Roman',serif; --f-u:'Lexend',system-ui,-apple-system,sans-serif;
   --st:env(safe-area-inset-top,0px); --sbm:env(safe-area-inset-bottom,0px);
   color-scheme:dark;
 }
@@ -65,7 +64,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 :focus-visible{outline:3px solid var(--brass-hi);outline-offset:2px;border-radius:8px}
 #app{position:fixed;inset:0;max-width:560px;margin:0 auto;overflow:hidden;background:var(--abyss)}
 .screen{position:absolute;inset:0;overflow:hidden}
-.disp{font-family:var(--f-d);font-variation-settings:'SOFT' 100;font-weight:800;letter-spacing:-.01em}
+.disp{font-family:var(--f-d);font-weight:800;letter-spacing:-.01em}
 .smallcaps{font:600 11.5px var(--f-u);letter-spacing:.22em;text-transform:uppercase}
 .num{font-variant-numeric:tabular-nums lining-nums}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border:1px solid var(--glass-line);box-shadow:0 10px 30px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.08)}
@@ -213,7 +212,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .cog i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--brass-hi)}
 .cog.hold i{width:100%;transition:width 2s linear}
 .tide{position:absolute;left:12px;right:12px;bottom:calc(var(--sbm) + 92px);border-radius:24px;padding:14px 14px 14px;z-index:20}
-.tide h2{margin:4px 0 10px;font-family:var(--f-d);font-variation-settings:'SOFT' 100;font-weight:800;font-size:22px;line-height:1.05}
+.tide h2{margin:4px 0 10px;font-family:var(--f-d);font-weight:800;font-size:22px;line-height:1.05}
 .stops{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .stop{border-radius:14px;padding:6px 6px 7px;text-align:center;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(138,98,36,.28);position:relative}
 .stop img{width:54px;height:46px;object-fit:contain;display:block;margin:0 auto 2px}
@@ -309,7 +308,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .g-bottom{position:relative;flex:none;padding:0 12px calc(var(--sbm) + calc(12 * var(--vh)));background:linear-gradient(180deg,rgba(11,34,48,0),var(--abyss) 26px);margin-top:-26px;z-index:9}
 .qcard{border-radius:22px;padding:12px 14px 14px;margin-bottom:10px;position:relative}
 .qcard .ask{font-size:16.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.3;text-wrap:balance;padding:0 30px}
-.qcard .prompt{font-family:var(--f-d);font-weight:800;font-size:clamp(34px,calc(10.5 * var(--vw)),52px);line-height:1.08;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);text-wrap:balance}
+.qcard .prompt{font-family:var(--f-d);font-weight:800;font-size:clamp(30px,calc(9.2 * var(--vw)),46px);word-spacing:-.1em;line-height:1.08;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);text-wrap:balance}
 .qcard .prompt.mid{font-size:clamp(22px,calc(6.4 * var(--vw)),30px)}
 .words{font-family:var(--f-u);font-weight:700;font-size:clamp(17px,calc(5 * var(--vw)),21px);color:#7a3f20;display:inline-block;line-height:1.25}
 .slot{display:inline-grid;place-items:center;min-width:1.7em;padding:0 .15em;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:inset 0 2px 4px rgba(42,28,18,.18),inset 0 0 0 1.5px rgba(138,98,36,.45);color:var(--wax);font-style:italic}
@@ -322,7 +321,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .key.dk svg{width:26px;height:26px}
 .key.fire{display:flex;align-items:center;justify-content:center;gap:6px}
 .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.choice{min-height:72px;border-radius:18px;font-family:var(--f-d);font-weight:800;font-size:clamp(24px,calc(7.5 * var(--vw)),32px);color:var(--ink);background:linear-gradient(#fbf3df,#ecdcb6);box-shadow:0 5px 0 #a98a52,0 10px 16px rgba(0,0,0,.25),inset 0 1px 0 #fff;padding:4px 2px;font-variant-numeric:tabular-nums}
+.choice{min-height:72px;border-radius:18px;font-family:var(--f-d);font-weight:800;font-size:clamp(22px,calc(6.8 * var(--vw)),29px);word-spacing:-.08em;color:var(--ink);background:linear-gradient(#fbf3df,#ecdcb6);box-shadow:0 5px 0 #a98a52,0 10px 16px rgba(0,0,0,.25),inset 0 1px 0 #fff;padding:4px 2px;font-variant-numeric:tabular-nums}
 .choice:active{transform:translateY(3px);box-shadow:0 2px 0 #a98a52}
 .choice.right{background:linear-gradient(#a6e3bf,#5cbf86);box-shadow:0 5px 0 #2b7a4d,0 0 22px rgba(92,191,134,.6)}
 .choice.wrong{background:linear-gradient(#f2b0a3,#e0644f);box-shadow:0 5px 0 #8e2a20;animation:shake .4s}
@@ -364,7 +363,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .sw{display:inline-block;width:44px;height:44px;border-radius:50%;border:3px solid #2a1c12;vertical-align:middle;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
 .ennum{font:800 30px var(--f-u)}
 .gfig .gship{fill:var(--wax);stroke:#5e170f;stroke-width:1.5;stroke-linejoin:round}
-.prompt.geo .gans{font:800 clamp(24px,calc(7 * var(--vw)),30px)/1.2 var(--f-d);margin-top:4px;font-variant-numeric:tabular-nums}
+.prompt.geo .gans{font:800 clamp(22px,calc(6.3 * var(--vw)),27px)/1.2 var(--f-d);word-spacing:-.08em;margin-top:4px;font-variant-numeric:tabular-nums}
 .prompt.geo .gprog{font:700 15px/1.35 var(--f-u);color:#7a3f20;margin-top:4px;text-wrap:balance}
 /* Notation d'un angle : un chapeau au-dessus des trois lettres (l'angle ABC) */
 .ang{position:relative;display:inline-block}
@@ -1046,7 +1045,8 @@ button.medal{display:block;padding:0;cursor:pointer}
 /* Contraste forcé (Windows) : les fonds peints disparaissent, on redonne un contour aux commandes */
 @media (forced-colors:active){button,.brass-btn,.ghost-btn,.mini-btn,.key,.choice,.round,.chip{border:1px solid ButtonText}.segs i{border:1px solid CanvasText}}
 .gradeb{flex:none;padding:1px 6px;border-radius:6px;background:var(--brass-hi);color:#2a1a07;font:800 10.5px/1.4 var(--f-u);letter-spacing:.06em}
-/* Police pirate (vieux livre de bord) pour les titres et les noms ; les chiffres des calculs, les touches et les réponses gardent Fraunces et Lexend, plus lisibles */
+/* Police pirate (vieux livre de bord) pour les titres et les noms ; les chiffres des calculs, les touches et les réponses sont en Lexend (--f-d), plus lisible.
+   Fraunces est bannie de Moussaillon (décision de Pierre du 09/12/2026) : ne pas la réintroduire. */
 .disp,.tlogo .disp,.coastport .lbl b,.lair .lbl,.tide h2,.rlab b,.burst .w,.sheet-err h3,.tabpage h1,.crew-card b,.poster .t1,.poster .nm,.trophy .tt b,.yh,.yard h2,.hud .nm,.shipcap .disp{font-family:var(--f-p);font-weight:400;font-variation-settings:normal;font-synthesis:none;letter-spacing:.01em}
 .tlogo .disp{font-size:clamp(46px,calc(13 * var(--vw)),74px);line-height:.98}
 .result .head .disp{font-size:33px}.tide h2{font-size:24px}.isle .lbl b{font-size:18px}.hud .nm{font-size:19px}
@@ -2104,7 +2104,7 @@ function clockSVG(h, m) {
   const pt = (deg, r) => [50 + r * Math.sin(deg * Math.PI / 180), 50 - r * Math.cos(deg * Math.PI / 180)].map(v => v.toFixed(1));
   let s = '';
   for (let k = 0; k < 60; k++) { const [x1, y1] = pt(k * 6, 46), [x2, y2] = pt(k * 6, k % 5 ? 43 : 40); s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2a1c12" stroke-width="${k % 5 ? .8 : 2}"/>`; }
-  for (let k = 1; k <= 12; k++) { const [x, y] = pt(k * 30, 33); s += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Fraunces,serif" font-weight="800" font-size="10" fill="#2a1c12">${k}</text>`; }
+  for (let k = 1; k <= 12; k++) { const [x, y] = pt(k * 30, 33); s += `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-family="Lexend,sans-serif" font-weight="800" font-size="10" fill="#2a1c12">${k}</text>`; }
   const [hx, hy] = pt(((h % 12) + m / 60) * 30, 21), [mx, my] = pt(m * 6, 37);
   // Alternative pour les lecteurs d'écran : la position des aiguilles, pas l'heure (la lecture reste à faire par l'enfant)
   const g5 = Math.floor(m / 5), rest = m % 5;
@@ -5985,7 +5985,7 @@ const LESSONS = (() => {
     return `<svg class="clock" viewBox="-150 -150 300 300"><defs><linearGradient id="lzrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dc93"/><stop offset="1" stop-color="#a87726"/></linearGradient></defs>
     <circle r="118" fill="url(#lzrim)" stroke="#6e4c18" stroke-width="2"/><circle r="104" fill="#f8f0da" stroke="#6e4c18" stroke-width="1.5"/>
     ${N(60).map(i => { const [a, b] = P(101, i * 6), [c, d] = P(i % 5 ? 97 : 94, i * 6); return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#2a1c12" stroke-width="${i % 5 ? 1 : 2.4}"/>`; }).join('')}
-    ${mark}${N(12).map(i => { const n = i + 1, [x, y] = P(77, n * 30); return `<text x="${x}" y="${y + 7.5}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="21" fill="#2a1c12">${n}</text>`; }).join('')}
+    ${mark}${N(12).map(i => { const n = i + 1, [x, y] = P(77, n * 30); return `<text x="${x}" y="${y + 7.5}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="21" fill="#2a1c12">${n}</text>`; }).join('')}
     ${(o.mins || []).map(n => { const [x, y] = P(137, n * 30); return `<text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700" font-size="19" fill="#8fd0f5">${n * 5}</text>`; }).join('')}
     <line x1="0" y1="0" x2="${mx}" y2="${my}" stroke="#1f6fb0" stroke-width="6" stroke-linecap="round" opacity="${o.dim === 'm' ? .28 : 1}"/>
     <line x1="0" y1="0" x2="${hx}" y2="${hy}" stroke="#b8382a" stroke-width="10" stroke-linecap="round" opacity="${o.dim === 'h' ? .4 : 1}"/>
@@ -6001,7 +6001,7 @@ const LESSONS = (() => {
     ${o.ring != null ? `<circle cx="${X(o.ring)}" cy="${LY + 28}" r="14" fill="none" stroke="#b8382a" stroke-width="2.5"/>` : ''}
     ${o.hops ? N(o.hops).map(i => `<path d="M${X(i)},${LY - 4} Q${X(i) + 14.5},${LY - 34} ${X(i + 1)},${LY - 4}" fill="none" stroke="#b8382a" stroke-width="2.2" stroke-linecap="round"/>
       <text x="${X(i) + 14.5}" y="${LY - 30}" text-anchor="middle" class="hw" font-size="17" fill="#b8382a">${i + 1}</text>`).join('') : ''}
-    ${o.unit ? `<path d="M${X(3)},${LY - 16} v-8 h29 v8" fill="none" stroke="#8a6a2c" stroke-width="2.2"/><text x="${X(3) + 14.5}" y="${LY - 32}" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="19" fill="#8a6a2c">1</text>` : ''}
+    ${o.unit ? `<path d="M${X(3)},${LY - 16} v-8 h29 v8" fill="none" stroke="#8a6a2c" stroke-width="2.2"/><text x="${X(3) + 14.5}" y="${LY - 32}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="19" fill="#8a6a2c">1</text>` : ''}
     ${o.at != null ? `<path d="M${X(o.at) - 9},${o.hops ? 16 : 40} h18 l-9,13 z" fill="#b8382a"/><line x1="${X(o.at)}" y1="${o.hops ? 29 : 53}" x2="${X(o.at)}" y2="${LY - (o.hops ? 4 : 14)}" stroke="#b8382a" stroke-width="2" stroke-dasharray="3 4"/>` : ''}
     ${o.start ? `<path d="M${X(0)},${LY + 76} V${LY + 50} m-6,8 l6,-8 l6,8" fill="none" stroke="#b8382a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="${X(0) + 14}" y="${LY + 74}" class="hw" font-size="20" fill="#b8382a">le départ : zéro</text>` : ''}
     ${o.order ? `<path d="M40,${LY + 52} H290 m-10,-6 l10,6 l-10,6" fill="none" stroke="#8a6a2c" stroke-width="2.2" stroke-linecap="round"/>` : ''}</svg>`;
@@ -6106,7 +6106,7 @@ const LESSONS = (() => {
   /* ----- briques des leçons du CM1 ----- */
   // Tableau de numération : cols = [[en-tête, chiffre, rouge ?]…] ; o.cls = [[nom de la classe, nombre de colonnes]…], o.virg = rang de la colonne suivie de la virgule, o.w = largeur d'une colonne
   const tabn = (cols, o = {}) => { const w = o.w || 50, x0 = (330 - cols.length * w) / 2, y0 = o.cls ? 32 : 2; let cx = x0;
-    return sk(330, y0 + 88, `${(o.cls || []).map(([t, n]) => { const s = `<rect x="${cx}" y="2" width="${n * w}" height="28" rx="5" fill="rgba(201,151,63,.3)" stroke="#2a1c12" stroke-width="2"/>${tx(cx + n * w / 2, 21, t, { fs: 13 })}`; cx += n * w; return s; }).join('')}${cols.map(([h, d, r], i) => `<rect x="${x0 + i * w}" y="${y0}" width="${w}" height="28" fill="#fffaf0" stroke="#2a1c12" stroke-width="2"/>${tx(x0 + i * w + w / 2, y0 + 19, h, { fs: o.hfs || 13, c: '#6b5440' })}<rect x="${x0 + i * w}" y="${y0 + 28}" width="${w}" height="56" fill="${r ? 'rgba(184,56,42,.12)' : '#fffaf0'}" stroke="#2a1c12" stroke-width="2"/><text x="${x0 + i * w + w / 2}" y="${y0 + 69}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="36" fill="${r ? '#b8382a' : '#2a1c12'}">${d}</text>`).join('')}${o.virg != null ? `<text x="${x0 + (o.virg + 1) * w}" y="${y0 + 71}" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="44" fill="#b8382a">,</text>` : ''}`); };
+    return sk(330, y0 + 88, `${(o.cls || []).map(([t, n]) => { const s = `<rect x="${cx}" y="2" width="${n * w}" height="28" rx="5" fill="rgba(201,151,63,.3)" stroke="#2a1c12" stroke-width="2"/>${tx(cx + n * w / 2, 21, t, { fs: 13 })}`; cx += n * w; return s; }).join('')}${cols.map(([h, d, r], i) => `<rect x="${x0 + i * w}" y="${y0}" width="${w}" height="28" fill="#fffaf0" stroke="#2a1c12" stroke-width="2"/>${tx(x0 + i * w + w / 2, y0 + 19, h, { fs: o.hfs || 13, c: '#6b5440' })}<rect x="${x0 + i * w}" y="${y0 + 28}" width="${w}" height="56" fill="${r ? 'rgba(184,56,42,.12)' : '#fffaf0'}" stroke="#2a1c12" stroke-width="2"/><text x="${x0 + i * w + w / 2}" y="${y0 + 69}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="36" fill="${r ? '#b8382a' : '#2a1c12'}">${d}</text>`).join('')}${o.virg != null ? `<text x="${x0 + (o.virg + 1) * w}" y="${y0 + 71}" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="44" fill="#b8382a">,</text>` : ''}`); };
   // Six chiffres dans les colonnes c d u de la classe des mille, puis de la classe des unités ; hi = rangs écrits en rouge
   const CDU = (ds, hi = []) => ds.map((d, i) => ['cdu'[i % 3], d, hi.includes(i)]), MU = [['classe des mille', 3], ['classe des unités', 3]];
   // Quadrillage de carreaux de 30 px, et une figure posée dessus (points donnés en carreaux)
@@ -8101,7 +8101,7 @@ function renderIsle(id) {
       <div class="tt">${(les => les ? `<button class="pibtn${S.seenTab['lz-' + les] ? '' : ' nw'}" data-a="lesson" data-l="${les}"><img src="${IMG('guide-perroquet-montre')}" alt=""><b>Pi t’explique</b><small>${esc(typo(LESSONS[les].t))}</small></button>` : '')(lessonFor(i.id, Math.min(5, nodeDiff(Math.min(s.node, NODES), s.fails, rk(s)))))}<div class="smallcaps" style="color:#ffd9a0"><span class="gradeb" style="margin-right:6px;vertical-align:1px">${GRADES[GR()].n}</span>${i.notion}</div><div class="disp">${i.n}</div></div></div>
     <div class="topbar"><button class="round glass" data-a="home" aria-label="Retour à la carte">${ico('iBack')}</button><span class="chip glass rchip">${penArt(rk(s))}<span class="c2"><b>Rang ${IRANK[rk(s)].n}</b><small>${s.node > CHEST ? 'Coffre ouvert' : 'Coffre au niveau 5'}</small></span></span></div>
     <div class="sheet paper">${trophyHTML(i, s)}<div class="stats" hidden>
-        <div class="stat"><svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(138,98,36,.2)" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="url(#gBrass)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(acc / 100 * 150.8).toFixed(1)} 150.8" transform="rotate(-90 29 29)"/><text x="29" y="34.5" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="15" fill="#2a1c12">${acc}%</text></svg><span>Réussite</span></div>
+        <div class="stat"><svg width="58" height="58" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(138,98,36,.2)" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="url(#gBrass)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(acc / 100 * 150.8).toFixed(1)} 150.8" transform="rotate(-90 29 29)"/><text x="29" y="34.5" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="15" fill="#2a1c12">${acc}%</text></svg><span>Réussite</span></div>
         <div class="stat"><b>${node}<span style="font-size:15px;color:#6b5440;font-weight:600"> /${NODES}</span></b><span>Niveau</span></div>
         <div class="stat"><b class="num">${s.best || 0}</b><span>Meilleur combo</span></div></div>
       <div class="route-list" id="routeList"><div style="position:relative;height:${H}px"><svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="none" stroke="#b89a63" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>${nodes}</div></div>
