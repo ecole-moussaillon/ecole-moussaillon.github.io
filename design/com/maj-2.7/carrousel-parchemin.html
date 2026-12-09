@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel « Mise à jour 2.7 » · Moussaillon</title>
+<!-- Carrousel « Mise à jour 2.7 », même piste E que les carrousels de Noël (design/com/posts-noel/carrousels.html).
+     1080 × 1350 (Instagram, Facebook) ; ?f=tiktok → 1080 × 1920.
+     Captures du jeu : node design/com/maj-2.7/captures.mjs ; rendu : node design/com/maj-2.7/rendu.mjs [tiktok] -->
+<style>
+@font-face{font-family:'Fraunces';font-weight:600 900;src:url(../../../assets/fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Lexend';font-weight:400 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';src:url(../../../assets/fonts/im-fell-english-sc.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-10FFFF}
+/* Les chiffres de IM Fell English SC se lisent mal (le 1 ressemble à un I) : ils passent en Fraunces, comme sur le site */
+*{box-sizing:border-box}
+body{margin:0;background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;flex:0 0 auto;font-family:Lexend,sans-serif}
+.grain::before{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cut{position:absolute;z-index:5}
+.sticker{filter:drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 7px 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(14px 18px 0 rgba(26,16,8,.9))}
+.crop{position:relative;overflow:hidden}
+.crop img{position:absolute;display:block;height:auto!important;object-fit:fill!important}
+
+/* ── E · Clair, version pirate : bandeau parchemin déchiré, décor natif du jeu, téléphones en 3D ── */
+.E{background:#0B2230;color:#2A1A0C}
+.E .scene{position:absolute;left:0;right:0;bottom:0}
+.E .scene img{width:100%;height:100%;object-fit:cover;display:block}
+.E .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,34,48,.0) 0%,rgba(11,34,48,0) 55%,rgba(11,34,48,.55) 100%)}
+.E .band{position:absolute;left:0;right:0;top:0;z-index:5;filter:drop-shadow(0 5px 7px rgba(20,10,0,.32))}
+.E .band>div{position:absolute;inset:0}
+.E .band .paper{background:url(../../../assets/tex-parchment.webp) center/cover,#F1E2BF;box-shadow:inset 0 -60px 50px -40px rgba(120,80,30,.35)}
+.E .band .rimwrap{filter:url(#fibres)}.E .band .rim{position:absolute;inset:0;background:#FBF5E6}
+.E .band .compass{position:absolute;right:-70px;top:-60px;width:420px;opacity:.16;mix-blend-mode:multiply}
+.E .brand{position:absolute;left:64px;top:54px;display:flex;align-items:center;gap:14px;font:400 30px 'IM Fell English SC',Fraunces,serif;color:#5A3A1A;z-index:6}
+.E .brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 6px 14px rgba(60,30,0,.3)}
+.E .head{position:absolute;left:64px;right:64px;top:136px;z-index:6}
+.E h1,.E h2{font:400 90px/1 'IM Fell English SC',Fraunces,serif;margin:0;color:#2A1A0C}
+.E h2{font-size:82px}
+.E h1 em,.E h2 em{font-style:normal;color:#9E2A1B}
+.E .lede{font:500 29px/1.35 Lexend;color:#6A4A2A;margin:18px 0 0}
+/* Feuille de parchemin peinte du jeu (poster-blank), posée de travers, ombre au sol */
+.E .sheet{position:absolute;z-index:6;border-style:solid;border-width:110px 96px;border-image:url(../../../assets/poster-blank.webp) 22% 20% fill / 110px 96px stretch;padding:0 6px;margin:0;color:#2E1D0E;filter:drop-shadow(0 22px 22px rgba(0,0,0,.5))}
+.E .sheet p{margin:0;font:500 26px/1.3 Lexend}
+.E .sheet .t{font:400 36px/1.05 'IM Fell English SC',Fraunces,serif;color:#2A1A0C}
+.E .sheet .s{font:400 23px/1.3 Lexend;color:#5E4630;margin-top:4px}
+.E .sheet .red{color:#9E2A1B}
+.E .ink{display:block;width:100%;height:14px;margin:10px 0}
+.E .item{display:flex;gap:20px;align-items:center}
+.E .item img{flex:0 0 66px;width:66px;height:66px;object-fit:contain;filter:drop-shadow(0 5px 5px rgba(60,30,0,.35))}
+.E .seal{flex:0 0 62px;height:62px;background:url(../../../assets/wax-seal.webp) center/contain no-repeat;color:#F6E3C2;font:400 32px/62px 'IM Fell English SC',Fraunces,serif;text-align:center;text-shadow:0 2px 0 rgba(80,0,0,.6);filter:drop-shadow(0 4px 4px rgba(60,0,0,.35))}
+.E .tilt{position:absolute;border-radius:18px;overflow:hidden;transform:perspective(1800px) rotateY(14deg) rotateX(4deg);box-shadow:0 50px 80px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.08)}
+/* Téléphone 3D : châssis métal, tranche visible, verre brillant ; l'écran 9:19,5 est prolongé par la capture floutée */
+.dev{position:absolute;z-index:6;padding:11px;border-radius:66px;transform-style:preserve-3d;
+  background:linear-gradient(140deg,#a3adb8 0%,#39424b 14%,#12171c 48%,#2c343c 82%,#a7b0ba 100%);
+  box-shadow:0 70px 90px -20px rgba(0,0,0,.6),0 30px 40px rgba(0,0,0,.35)}
+.dev::before{content:"";position:absolute;inset:0;border-radius:66px;background:linear-gradient(140deg,#5c6670,#1a2026);transform:translateZ(-18px)}
+.dev .scr{position:relative;border-radius:56px;overflow:hidden;aspect-ratio:9/19.5;background:#000}
+.dev .fill{position:absolute;left:-10%;top:-10%;width:120%;height:120%;object-fit:cover;filter:blur(16px) saturate(1.15) brightness(.8)}
+.dev .shot{position:absolute;left:0;top:50%;width:100%;transform:translateY(-50%);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.dev .scr::after{content:"";position:absolute;z-index:3;top:16px;left:50%;width:32%;height:30px;margin-left:-16%;border-radius:20px;background:#000}
+.dev .scr::before{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(118deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.08) 100%)}
+.dev b{position:absolute;left:-5px;width:6px;border-radius:3px;background:#59626b}
+/* Ici la capture descend sous l'encoche, pour que le titre de la leçon reste lisible */
+.dev .shot{width:94%;left:3%;top:5.6%;transform:none;border-radius:14px;-webkit-mask-image:none}
+
+/* Mise en page commune 4:5 et TikTok : le premier plan (.fg) est une scène 1080 × 1350 ;
+   en TikTok (1080 × 1920) il est réduit à 86 % et descendu sous la zone haute, le décor et le parchemin s'étirent autour.
+   Zones sûres TikTok : 170 px en haut, 180 px à droite, 420 px en bas. */
+.slide{--oy:0px;--k:1}
+.tiktok .slide{height:1920px;--oy:210px;--k:.86}
+.fg{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:0 0;z-index:6}
+.tiktok .fg{transform:translateY(var(--oy)) scale(var(--k))}
+.tiktok .E .band .compass{top:60px}
+.E .icon{position:absolute;border-radius:22%;box-shadow:0 30px 50px rgba(0,0,0,.5);z-index:6}
+.guides .slide::after{content:"";position:absolute;inset:170px 180px 420px 0;outline:4px dashed #ff3b3b;z-index:99}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="fibres" x="0" y="0" width="100%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".35 .12" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<script>
+const A = '../../../assets/', P = '../../../presse/', SRC = 'src/', ICON = '../../../icon-192.png';
+const expl = w => { const k = w / 985; return `<div class="crop" style="width:${w}px;height:${Math.round(956 * k)}px"><img src="${P}ecran-5-explication.jpg" style="width:${Math.round(1080 * k)}px;left:${-Math.round(50 * k)}px;top:${-Math.round(484 * k)}px"></div>`; };
+const crop = (src, x0, y0, x1, y1, w) => { const k = w / (x1 - x0); return `<div class="crop" style="width:${w}px;height:${Math.round((y1 - y0) * k)}px"><img src="${src}" style="width:${Math.round(1080 * k)}px;left:${-Math.round(x0 * k)}px;top:${-Math.round(y0 * k)}px"></div>`; };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const tearEdge = h => { const ph = [rnd() * 6, rnd() * 6, rnd() * 6], pts = []; let x = 0;
+  while (x <= 1080) { const w = 9 * Math.sin(x / 170 + ph[0]) + 6 * Math.sin(x / 61 + ph[1]) + 3 * Math.sin(x / 23 + ph[2]);
+    pts.push([x, h - 40 + w + (rnd() - .5) * 5, 10 + 6 * Math.sin(x / 97 + ph[2]) + (rnd() - .5) * 6]); x += 3 + rnd() * 7; }
+  return pts; };
+const maskOf = (h, pts, k) => { const d = 'M0 0H1080' + pts.slice().reverse().map(([x, y, r]) => `L${x.toFixed(1)} ${(y + k * r).toFixed(1)}`).join('') + 'Z';
+  return `url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1080' height='${h}'><path d='${d}'/></svg>`)}&quot;) top/100% 100% no-repeat`; };
+// Bandeau : hauteur h dans la scène 4:5 ; en TikTok il suit le premier plan (décalage + réduction)
+const band = h => { const pts = tearEdge(h);
+  return `<div class="band" style="height:calc(var(--oy) + ${h}px * var(--k))"><div class="rimwrap"><div class="rim" style="-webkit-mask:${maskOf(h, pts, 1)}"></div></div><div class="paper" style="-webkit-mask:${maskOf(h, pts, 0)}"><img class="compass" src="${A}deco-compass.webp"></div></div>`; };
+const scene = (src, top, pos = '50% 50%') => `<div class="scene" style="top:calc(var(--oy) + ${top}px * var(--k))"><img src="${src}" style="object-position:${pos}"></div>`;
+const phone = (src, w, pos, ry = -16, rx = 5, rz = 2) => `<div class="dev" style="width:${w}px;${pos};transform:perspective(2000px) rotateY(${ry}deg) rotateX(${rx}deg) rotateZ(${rz}deg)">
+  <b style="top:22%;height:7%"></b><b style="top:31%;height:7%"></b>
+  <div class="scr"><img class="fill" src="${src}"><img class="shot" src="${src}"></div></div>`;
+const ink = (k = 0) => { const y = i => (8 + Math.sin(i * 1.7 + k) * 2.2 + Math.sin(i * .6 + k * 2) * 1.6).toFixed(1);
+  let d = 'M4 ' + y(0); for (let i = 1; i <= 12; i++) d += ` L${(i * 33).toFixed(0)} ${y(i)}`;
+  return `<svg class="ink" viewBox="0 0 400 16" preserveAspectRatio="none"><path d="${d}" fill="none" stroke="#5A3A1A" stroke-width="2.6" stroke-linecap="round" opacity=".75"/><path d="${d}" transform="translate(6 1.2)" fill="none" stroke="#5A3A1A" stroke-width="1.2" stroke-linecap="round" opacity=".35"/></svg>`; };
+const cut = (img, style, sh = 'rgba(0,0,0,.45)') => `<img class="cut" src="${A}${img}" style="${style};filter:drop-shadow(0 16px 20px ${sh})">`;
+const BRAND = `<div class="brand"><img src="${ICON}">Moussaillon, l’école pirate !</div>`;
+// Une image : décor (scène), parchemin (hauteur h), premier plan, et ce qui reste collé au bas de l'écran (personnages coupés)
+const slide = (sc, pos, h, fg, bottom = '') => `${scene(sc, h - 50, pos)}${band(h)}<div class="fg">${BRAND}${fg}</div>${bottom}`;
+const H1 = (s, lede = '') => `<div class="head"><h1>${s}</h1>${lede ? `<p class="lede">${lede}</p>` : ''}</div>`;
+const H2 = (s, lede = '') => `<div class="head"><h2>${s}</h2>${lede ? `<p class="lede">${lede}</p>` : ''}</div>`;
+const CAPT = cut('guide-capitaine.webp', 'width:400px;left:-10px;bottom:-10px;z-index:7', 'rgba(0,0,0,.5)');
+
+const CAR = [
+ { id: 'maj27', slides: [
+  slide(A + 'hero-canons.webp', '42% 50%', 520, `${H1('Nouvelle version :<br><em>Pi t’explique</em><br>partout !')}
+    ${cut('guide-perroquet-bravo.webp', 'width:250px;right:56px;top:300px;z-index:7')}
+    <div class="sheet" style="left:40px;top:575px;width:470px;transform:rotate(-4deg)"><p class="t">Mise à jour 2.7</p>${ink(1)}<p>Disponible sur l’App Store.</p>${ink(2)}<p class="red">Glissez pour voir ce qui change.</p></div>
+    ${phone(SRC + 'lecon-compfrac-3.png', 320, 'right:120px;top:520px', -18, 6, 3)}`, CAPT),
+  slide(A + 'hero-enigmes.webp', '35% 50%', 470, `${H2('277 leçons,<br><em>au lieu de 10.</em>', 'Une sur chaque île, dans chaque classe, à chaque niveau.')}
+    ${phone(SRC + 'lecon-canons-4.png', 300, 'left:70px;top:560px', 14, 5, -3)}
+    ${phone(SRC + 'lecon-negation-2.png', 300, 'right:70px;top:600px', -14, 5, 3)}`),
+  slide(A + 'bg-sea-golden.webp', '50% 50%', 470, `${H2('Bloqué ?<br><em>Pi montre, pas à pas.</em>')}
+    <div class="sheet" style="left:40px;top:540px;width:600px;transform:rotate(-2deg)">
+      <div class="item"><span class="seal">1</span><div><p class="t">Sur le pont du navire</p><p class="s">On manipule : boulets, pizzas, pièces.</p></div></div>${ink(1)}
+      <div class="item"><span class="seal">2</span><div><p class="t">Dans le carnet de Pi</p><p class="s">On écrit : les mots, les règles, les tracés.</p></div></div>${ink(2)}
+      <div class="item"><span class="seal">3</span><div><p class="t">Quatre étapes</p><p class="s">Et l’enfant repart jouer.</p></div></div>${ink(3)}
+      <p class="s red" style="font-size:25px">Du CP au CM2, maths, français, anglais et culture.</p></div>
+    ${phone(SRC + 'lecon-planetes-2.png', 290, 'right:60px;top:620px', -16, 5, 3)}`),
+  slide(A + 'hero-mine.webp', '62% 50%', 470, `${H2('Une difficulté<br>qui monte <em>en douceur.</em>', 'La première route d’une île reste sur le début du programme.')}
+    <div class="tilt" style="left:50px;top:610px;width:560px;background:#0B2230">${crop(SRC + 'parents-moment.png', 30, 1050, 1050, 1515, 560)}</div>
+    <div class="sheet" style="right:24px;top:840px;width:440px;transform:rotate(3deg)"><p class="t">Début, milieu<br>ou fin d’année</p><p class="s">Vous ajustez le niveau dans l’espace parents.</p></div>`),
+  slide(A + 'hero-horloge.webp', '50% 50%', 470, `${H2('Vous choisissez<br><em>la durée de jeu.</em>', 'Dès le premier lancement, et modifiable à tout moment.')}
+    ${phone(SRC + 'duree-choix.png', 320, 'right:110px;top:540px', -16, 5, 3)}
+    <div class="sheet" style="left:40px;top:600px;width:480px;transform:rotate(-3deg)"><p class="t">5, 10, 15, 30 min</p><p class="s">ou sans limite.</p>${ink(1)}<p class="s">Le temps écoulé, le navire rentre au port jusqu’au lendemain.</p></div>
+    ${cut('guide-perroquet-montre.webp', 'width:250px;left:110px;top:1060px;z-index:7')}`),
+  slide(A + 'bg-title.webp', '30% 60%', 470, `${H2('Mettez à jour,<br><em>et larguez les amarres !</em>', 'Gratuit sur l’App Store, pour iPhone et iPad.')}
+    <img class="icon" src="../../../icon-512.png" style="width:280px;right:110px;top:560px;transform:rotate(5deg)">
+    <div class="sheet" style="left:40px;top:560px;width:560px;transform:rotate(-3deg)">
+      <p class="t">Et aussi</p><p class="s">La carte suit l’escale du jour, d’une mer à l’autre. Et quelques corrections.</p>${ink(1)}
+      <p>Toujours sans pub, sans achat, sans donnée collectée.</p>${ink(2)}<p class="t red">Bon vent, moussaillons&nbsp;!</p></div>`,
+    cut('guide-capitaine.webp', 'width:420px;right:-20px;bottom:-10px;z-index:7;transform:scaleX(-1)', 'rgba(0,0,0,.5)')),
+ ]},
+];
+const Q = new URLSearchParams(location.search), only = +Q.get('c') || 0;
+if (Q.get('f') === 'tiktok') document.body.classList.add('tiktok');
+if (Q.has('guides')) document.body.classList.add('guides');
+CAR.forEach((c, ci) => { if (only && only !== ci + 1) return;
+  c.slides.forEach((html, si) => { const d = document.createElement('div'); d.className = 'slide E';
+    d.dataset.name = `${ci + 1}-${c.id}-${si + 1}`; d.innerHTML = html; document.body.append(d); }); });
+</script>
+</body>
+</html>

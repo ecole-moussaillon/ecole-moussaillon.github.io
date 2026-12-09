@@ -22,6 +22,12 @@ design/com/posts-noel/publier/
 design/com/defi-du-jour/png/
 design/com/defi-du-jour/png-tiktok/
 design/com/defi-du-jour/publier/
+design/com/maj-2.7/png/
+design/com/maj-2.7/png-tiktok/
+design/com/maj-2.7/src/
+design/com/maj-2.7/src-v1/
+design/com/maj-2.7/publier/
+design/com/maj-2.7/_*.jpg
 
 # Leçons « Pi t'explique » : captures de contrôle, refaites par tools/lecons-captures.mjs
 design/pi-texplique/jeu/

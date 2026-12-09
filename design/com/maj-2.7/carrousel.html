@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Carrousel « Les nouveautés » · Moussaillon</title>
+<!-- Carrousel des nouveautés de la mise à jour de décembre 2026, piste « Grand jour » :
+     claire et lumineuse (ciel blanc, lagon turquoise), pour se distinguer des défis du jour (parchemin beige sur coucher de soleil).
+     Règles de Pierre (09/12/2026) : pas de numéro de version (la cible s'en moque) ; plus jamais la police Fraunces,
+     les titres sont en IM Fell English SC (police du titre « Moussaillon »), le reste et tous les chiffres en Lexend ;
+     la première image résume les nouveautés et donne envie de glisser.
+     Téléphones : capture 1179 × 2556 (iPhone 15, encoche simulée par captures.mjs) posée à plein écran,
+     îlot, barre d'état et barre d'accueil dessinés par-dessus.
+     1080 × 1350 (Instagram, Facebook). Rendu : node design/com/maj-2.7/rendu.mjs
+     Versions écartées : carrousel-parchemin.html (piste E des défis), carrousel-nuit.html (trop sombre). -->
+<style>
+@font-face{font-family:'Lexend';font-weight:300 800;src:url(../../../assets/fonts/lexend.woff2) format('woff2')}
+@font-face{font-family:'IM Fell English SC';src:url(../../../assets/fonts/im-fell-english-sc.woff2) format('woff2');unicode-range:U+0000-002F,U+003A-10FFFF}
+/* Les chiffres de IM Fell English SC se lisent mal (le 1 ressemble à un I) : ils passent en Lexend */
+*{box-sizing:border-box}
+:root{--ink:#10303F;--ink2:#3A5866;--coral:#C9442E;--teal:#0E7C86;--sun:#F2B33D}
+body{margin:0;background:#666;display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden;flex:0 0 auto;font-family:Lexend,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#FFFDF6 0%,#F4FBFB 34%,#D9F1F3 66%,#A9DEE3 100%)}
+/* Soleil haut à droite, lagon en bas */
+.slide .sun{position:absolute;right:-260px;top:-300px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,180,.95) 0%,rgba(255,236,180,.45) 30%,rgba(255,236,180,0) 66%)}
+.slide .sea{position:absolute;left:0;right:0;bottom:0;height:520px;background:url(../../../assets/tex-sea.webp) center/620px;opacity:.28;
+  -webkit-mask:linear-gradient(180deg,transparent 0%,#000 70%)}
+.gull{position:absolute;z-index:2;opacity:.85}
+.top{position:absolute;left:80px;right:80px;top:66px;z-index:10;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:14px;font:400 30px/1 'IM Fell English SC',Lexend,serif;color:var(--ink)}
+.brand img{width:52px;height:52px;border-radius:13px;box-shadow:0 6px 14px rgba(16,48,63,.22)}
+.count{font:600 22px/1 Lexend;color:var(--ink2);letter-spacing:.08em;padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.75)}
+.z{position:absolute;z-index:6}
+h1,h2{margin:0;font:400 88px/1.02 'IM Fell English SC',Lexend,serif;color:var(--ink)}
+h1{font-size:104px}
+h1 em,h2 em{font-style:normal;color:var(--coral)}
+.kicker{font:700 23px/1 Lexend;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:18px}
+.lede{margin:22px 0 0;font:400 30px/1.4 Lexend;color:var(--ink2)}
+.lede b{font-weight:700;color:var(--ink)}
+.card{background:rgba(255,255,255,.9);border-radius:30px;padding:30px 34px;box-shadow:0 24px 50px rgba(16,60,80,.14),0 2px 6px rgba(16,60,80,.06)}
+.card p{margin:0}
+.row{display:flex;gap:22px;align-items:center}
+.row+.row{margin-top:20px;padding-top:20px;border-top:1.5px solid rgba(16,48,63,.08)}
+.num{flex:0 0 58px;height:58px;border-radius:50%;display:grid;place-items:center;font:700 28px/1 Lexend;color:#fff;background:var(--coral);box-shadow:0 6px 12px rgba(201,68,46,.3)}
+.num.ok{background:var(--teal);box-shadow:0 6px 12px rgba(14,124,134,.3)}
+.t{font:400 37px/1.08 'IM Fell English SC',Lexend,serif;color:var(--ink)}
+.s{font:400 25px/1.35 Lexend;color:var(--ink2);margin-top:5px!important}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{font:700 32px/1 Lexend;color:var(--ink);padding:20px 26px;border-radius:999px;background:#fff;box-shadow:0 10px 22px rgba(16,60,80,.14)}
+.chip.on{background:var(--sun);color:#3A2406}
+.swipe{display:flex;align-items:center;gap:22px;padding:22px 30px 22px 34px;border-radius:999px;background:var(--coral);color:#fff;font:700 31px/1 Lexend;box-shadow:0 16px 30px rgba(201,68,46,.35)}
+.swipe svg{width:64px;height:30px}
+.cut{position:absolute;z-index:8;filter:drop-shadow(0 18px 20px rgba(16,50,70,.28))}
+
+/* ── Téléphone (iPhone 15) : châssis titane clair, bord noir, écran plein, îlot, barre d'état, barre d'accueil ── */
+.ph{position:absolute;z-index:6;background:linear-gradient(135deg,#F6F4F0 0%,#BDB9B1 22%,#ECE9E3 48%,#A9A59C 78%,#F1EEE8 100%);
+  box-shadow:0 50px 80px -24px rgba(16,50,70,.5),0 16px 30px rgba(16,50,70,.18)}
+.ph .bz{background:#09090A;height:100%}
+.ph .sc{position:relative;overflow:hidden;width:100%;aspect-ratio:1179/2556;background:#000}
+.ph .sc>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph .di{position:absolute;z-index:3;left:50%;transform:translateX(-50%);background:#000;border-radius:999px}
+.ph .sb{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;font-family:Lexend;font-weight:600}
+.ph .sb .ic{display:flex;align-items:center}
+.ph .hi{position:absolute;z-index:2;left:50%;transform:translateX(-50%);border-radius:999px}
+.ph .gl{position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 34%)}
+.ph .btn{position:absolute;background:linear-gradient(90deg,#9f9b93,#e6e3dd);border-radius:3px}
+</style>
+</head>
+<body>
+<script>
+const A = '../../../assets/', SRC = 'src/', ICON = '../../../icon-192.png', N = 7;
+// Téléphone : largeur w, capture src, barre d'état claire (light = texte blanc) ou foncée, position et rotation
+const phone = (src, w, pos, rot = 0, light = true) => {
+  const k = w / 433;                                 // 433 px ≈ largeur hors tout d'un iPhone 15 à l'échelle de la capture (393 pt + bords)
+  const rim = 5 * k, bez = 15 * k, rOut = 72 * k, rIn = rOut - rim - bez, sw = w - 2 * (rim + bez);
+  const c = light ? '#fff' : '#111', u = sw / 393;   // u = 1 pt d'écran
+  const bars = `<svg width="${17 * u}" height="${11 * u}" viewBox="0 0 17 11"><rect x="0" y="7" width="3" height="4" rx=".7" fill="${c}"/><rect x="4.6" y="5" width="3" height="6" rx=".7" fill="${c}"/><rect x="9.2" y="2.6" width="3" height="8.4" rx=".7" fill="${c}"/><rect x="13.8" y="0" width="3" height="11" rx=".7" fill="${c}"/></svg>`;
+  const wifi = `<svg width="${15 * u}" height="${11 * u}" viewBox="0 0 15 11"><path d="M7.5 2.2c2.3 0 4.4.9 6 2.4l1.1-1.2A10.2 10.2 0 0 0 7.5.5 10.2 10.2 0 0 0 .4 3.4l1.1 1.2a8.5 8.5 0 0 1 6-2.4Zm0 3.3c1.4 0 2.6.5 3.6 1.4l1.1-1.2a6.9 6.9 0 0 0-9.4 0l1.1 1.2c1-.9 2.2-1.4 3.6-1.4Zm0 3.2c.5 0 1 .2 1.3.5L7.5 11 6.2 9.2c.3-.3.8-.5 1.3-.5Z" fill="${c}"/></svg>`;
+  const batt = `<svg width="${26 * u}" height="${12 * u}" viewBox="0 0 26 12"><rect x=".6" y=".6" width="22" height="10.8" rx="3.2" fill="none" stroke="${c}" stroke-opacity=".45" stroke-width="1.1"/><rect x="2.3" y="2.3" width="18.6" height="7.4" rx="1.8" fill="${c}"/><path d="M24 4v4c.8-.3 1.3-1.1 1.3-2S24.8 4.3 24 4Z" fill="${c}" fill-opacity=".5"/></svg>`;
+  return `<div class="ph" style="width:${w}px;border-radius:${rOut}px;padding:${rim}px;${pos};transform:rotate(${rot}deg)">
+    <i class="btn" style="left:${-3 * k}px;top:${170 * k}px;width:${4 * k}px;height:${34 * k}px"></i>
+    <i class="btn" style="left:${-3 * k}px;top:${240 * k}px;width:${4 * k}px;height:${62 * k}px"></i>
+    <i class="btn" style="left:${-3 * k}px;top:${315 * k}px;width:${4 * k}px;height:${62 * k}px"></i>
+    <i class="btn" style="right:${-3 * k}px;top:${260 * k}px;width:${4 * k}px;height:${96 * k}px"></i>
+    <div class="bz" style="border-radius:${rOut - rim}px;padding:${bez}px">
+      <div class="sc" style="border-radius:${rIn}px"><img src="${src}">
+        <div class="sb" style="height:${54 * u}px;padding:0 ${30 * u}px 0 ${50 * u}px;color:${c};font-size:${16.5 * u}px"><span>9:41</span><span class="ic" style="gap:${6 * u}px">${bars}${wifi}${batt}</span></div>
+        <div class="di" style="top:${11 * u}px;width:${125 * u}px;height:${36 * u}px"></div>
+        <div class="hi" style="bottom:${8 * u}px;width:${138 * u}px;height:${5 * u}px;background:${c};opacity:.85"></div>
+        <div class="gl"></div></div></div></div>`;
+};
+const cut = (img, style) => `<img class="cut" src="${A}${img}" style="${style}">`;
+const gulls = (list) => list.map(([x, y, w, f]) => `<img class="gull" src="${A}deco-gull-${f}.webp" style="left:${x}px;top:${y}px;width:${w}px">`).join('');
+const arrow = `<svg viewBox="0 0 64 30"><path d="M2 15h54M44 3l14 12-14 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const shell = (i, body) => `<div class="sun"></div><div class="sea"></div>
+  <div class="top"><div class="brand"><img src="${ICON}">Moussaillon, l’école pirate</div><div class="count">${i} / ${N}</div></div>${body}`;
+// Pi traverse la limite entre deux images : moitié à droite de l'une, moitié à gauche de la suivante
+const PI_W = 300, PI_TOP = 1010;
+const piOut = cut('guide-perroquet-bravo.webp', `width:${PI_W}px;left:${1080 - PI_W / 2}px;top:${PI_TOP}px`);
+const piIn = cut('guide-perroquet-bravo.webp', `width:${PI_W}px;left:${-PI_W / 2}px;top:${PI_TOP}px`);
+
+const SLIDES = [
+ // 1 · Sommaire : ce qui change, et l'envie de glisser
+ `${gulls([[700, 170, 90, 'a1'], [820, 230, 60, 'b1']])}
+  <div class="z" style="left:80px;top:170px;width:620px"><div class="kicker">Nouveau dans l’appli</div><h1>Quoi de neuf<br><em>à bord ?</em></h1></div>
+  <div class="z card" style="left:80px;top:470px;width:610px;padding:28px 30px">
+    <div class="row"><span class="num">1</span><div><p class="t">Pi t’explique sur chaque île</p><p class="s">277 mini-leçons, du CP au CM2</p></div></div>
+    <div class="row"><span class="num">2</span><div><p class="t">Une difficulté plus douce</p><p class="s">Réglable selon le moment de l’année</p></div></div>
+    <div class="row"><span class="num">3</span><div><p class="t">La durée de jeu au choix</p><p class="s">De 5 à 30 minutes, ou sans limite</p></div></div>
+    <div class="row"><span class="num ok">4</span><div><p class="t">Des bugs corrigés</p><p class="s">Et une carte qui suit l’escale du jour</p></div></div></div>
+  ${phone(SRC + 'carte.png', 300, 'left:735px;top:330px', 5)}
+  <div class="z" style="left:80px;top:1050px"><div class="swipe">Glissez pour tout découvrir ${arrow}</div></div>
+  ${piOut}`,
+
+ // 2 · Pi t'explique sur chaque île
+ `${piIn}
+  <div class="z" style="left:80px;top:170px;width:920px"><div class="kicker">Nouveauté n° 1</div><h2>Pi t’explique<br><em>sur chaque île.</em></h2>
+    <p class="lede"><b>277 mini-leçons</b> au lieu de 10 : une sur chaque île,<br>dans chaque classe, à chaque niveau.</p></div>
+  ${phone(SRC + 'lecon-canons-4.png', 330, 'left:170px;top:600px', -5, true)}
+  ${phone(SRC + 'lecon-negation-2.png', 330, 'left:580px;top:640px', 5, false)}`,
+
+ // 3 · Pas à pas
+ `${gulls([[860, 180, 80, 'a1']])}
+  <div class="z" style="left:80px;top:170px;width:920px"><h2>Bloqué ?<br><em>Pi montre, pas à pas.</em></h2></div>
+  <div class="z card" style="left:80px;top:470px;width:560px">
+    <div class="row"><span class="num">1</span><div><p class="t">Sur le pont du navire</p><p class="s">On manipule : boulets, pizzas, pièces.</p></div></div>
+    <div class="row"><span class="num">2</span><div><p class="t">Dans le carnet de Pi</p><p class="s">On écrit : les mots, les règles, les tracés.</p></div></div>
+    <div class="row"><span class="num">3</span><div><p class="t">Quatre étapes</p><p class="s">Et l’enfant repart jouer.</p></div></div></div>
+  <div class="z" style="left:80px;top:1060px;width:560px"><p class="lede" style="margin:0">Du CP au CM2 : maths, français, anglais et culture.</p></div>
+  ${phone(SRC + 'lecon-compfrac-3.png', 330, 'left:680px;top:450px', 4, true)}`,
+
+ // 4 · Difficulté plus douce
+ `<div class="z" style="left:80px;top:170px;width:920px"><div class="kicker">Nouveauté n° 2</div><h2>Une difficulté<br>qui monte <em>en douceur.</em></h2>
+    <p class="lede">Vous l’avez demandé : la première route<br>d’une île reste sur le début du programme.</p></div>
+  <div class="z card" style="left:80px;top:690px;width:560px">
+    <p class="t">Début, milieu ou fin d’année</p><p class="s" style="margin-bottom:22px!important">Vous ajustez le niveau des questions dans l’espace parents.</p>
+    <div class="chips"><span class="chip on" style="font-size:26px;padding:16px 22px">Début d’année</span><span class="chip" style="font-size:26px;padding:16px 22px">Milieu d’année</span><span class="chip" style="font-size:26px;padding:16px 22px">Fin d’année</span></div></div>
+  ${phone(SRC + 'parents-moment.png', 330, 'left:680px;top:560px', 4, true)}`,
+
+ // 5 · Durée de jeu
+ `${gulls([[880, 300, 70, 'b1']])}
+  <div class="z" style="left:80px;top:170px;width:920px"><div class="kicker">Nouveauté n° 3</div><h2>Vous choisissez<br><em>la durée de jeu.</em></h2>
+    <p class="lede">Dès le premier lancement,<br>et modifiable à tout moment.</p></div>
+  <div class="z chips" style="left:80px;top:640px;width:540px">
+    <span class="chip">5 min</span><span class="chip on">10 min</span><span class="chip">15 min</span><span class="chip">30 min</span><span class="chip">Sans limite</span></div>
+  <div class="z card" style="left:80px;top:900px;width:540px;padding:26px 30px">
+    <div class="row"><span class="num" style="background:var(--teal);box-shadow:none"><img src="${A}anchor-gold.webp" style="width:36px;height:36px;object-fit:contain;filter:brightness(0) invert(1)"></span><p class="s" style="margin:0!important">Le temps écoulé, le navire rentre au port jusqu’au lendemain.</p></div>
+    <div class="row"><span class="num" style="background:var(--teal);box-shadow:none;font-size:22px">+5</span><p class="s" style="margin:0!important">Et cinq minutes de plus, si vous le décidez.</p></div></div>
+  ${phone(SRC + 'duree-choix.png', 330, 'left:680px;top:560px', 4, true)}`,
+
+ // 6 · Bugs corrigés
+ `<div class="z" style="left:80px;top:170px;width:920px"><div class="kicker">Nouveauté n° 4</div><h2>Et des bugs<br><em>en moins.</em></h2>
+    <p class="lede">Le jeu est plus fiable,<br>même sur les petits écrans.</p></div>
+  <div class="z card" style="left:80px;top:610px;width:580px">
+    <div class="row"><span class="num ok">✓</span><p class="s" style="margin:0!important;color:var(--ink)">La leçon de Pi se ferme toujours.</p></div>
+    <div class="row"><span class="num ok">✓</span><p class="s" style="margin:0!important;color:var(--ink)">Le pavé de réponse reste visible sur les petits écrans.</p></div>
+    <div class="row"><span class="num ok">✓</span><p class="s" style="margin:0!important;color:var(--ink)">L’explication donnée après une erreur correspond bien à la question.</p></div>
+    <div class="row"><span class="num">+</span><p class="s" style="margin:0!important;color:var(--ink)">La carte suit l’escale du jour et passe d’elle-même d’une mer à l’autre.</p></div></div>
+  ${phone(SRC + 'escale.png', 330, 'left:700px;top:540px', 4, true)}`,
+
+ // 7 · Appel à l'action
+ `${gulls([[150, 230, 90, 'a1'], [820, 200, 70, 'b1']])}
+  <img class="z" src="../../../icon-512.png" style="left:410px;top:180px;width:260px;border-radius:22%;box-shadow:0 30px 60px rgba(16,50,70,.35)">
+  <div class="z" style="left:80px;right:80px;top:490px;text-align:center"><h2>Mettez à jour,<br><em>et larguez les amarres !</em></h2>
+    <p class="lede">Pas encore à bord ? L’appli est gratuite<br>sur l’App Store, pour iPhone et iPad.</p></div>
+  <div class="z card" style="left:80px;top:900px;width:560px;padding:28px 32px">
+    <p class="t">Toujours sans pub,</p><p class="t">sans achat,</p><p class="t" style="color:var(--coral)">sans donnée collectée.</p></div>
+  ${cut('guide-capitaine.webp', 'width:430px;right:-20px;bottom:-10px;transform:scaleX(-1)')}`,
+];
+SLIDES.forEach((html, i) => { const d = document.createElement('div'); d.className = 'slide';
+  d.dataset.name = `1-maj27-${i + 1}`; d.innerHTML = shell(i + 1, html); document.body.append(d); });
+</script>
+</body>
+</html>
