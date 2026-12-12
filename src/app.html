@@ -322,6 +322,7 @@ img{max-width:100%;-webkit-user-drag:none;user-select:none;pointer-events:none}
 .glet{font:800 34px/1 var(--f-u)}
 .prompt.enq{margin:4px 0 0}.enplay{display:inline-flex;align-items:center;gap:10px;margin:6px auto 2px;padding:10px 22px 10px 16px;border-radius:30px;background:linear-gradient(#f7dc93,#c9973f);color:#2a1a07;font:700 18px var(--f-u);box-shadow:0 3px 0 var(--brass-lo)}
 .enplay svg{width:30px;height:30px}.prompt.enq .enplay{display:flex;width:max-content}
+.ennos{display:block;margin:6px auto 0;padding:6px 12px;font:600 14px var(--f-u);color:var(--ink);opacity:.75;text-decoration:underline;text-underline-offset:3px}
 .enline{font:700 clamp(19px,calc(5.4 * var(--vw)),24px)/1.3 var(--f-u);color:var(--ink);text-align:center;margin:6px 4px 0}
 .enbig .emo{font-size:72px}.enbig{text-align:center;line-height:1.1}
 .emo{font-size:40px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;filter:drop-shadow(0 1px 1.5px rgba(42,28,18,.45))} /* les emoji clairs (nuage, neige) restent visibles sur le crème */.emo.sm{font-size:28px;letter-spacing:4px}
@@ -1589,7 +1590,7 @@ const fileBuf = url => fetch(url).then(r => fileOk(r) ? r.arrayBuffer() : Promis
 const decode = n => fileBuf(AUDIO + n + '.mp3').then(b => new Promise((res, rej) => AC.decodeAudioData(b, res, rej)));
 function loadAudio() {
   if (audioAsked || !AC || location.protocol === 'file:') return; audioAsked = true;
-  loadFixe();
+  loadFixe(); loadEn();
   fetch(AUDIO + 'manifest.json').then(r => fileOk(r) ? r.json() : []).then(list => { list = Array.isArray(list) ? list : []; list.forEach(n => HAVE.add(n));
     if (musWant) music(musWant);
     list.filter(n => !MUS_LOOPS.some(x => n === 'mus-' + x)).forEach(n => decode(n).then(buf => { BUF[n] = buf; }).catch(() => {})); }).catch(() => {});
@@ -1695,7 +1696,7 @@ function loadFixe() {
   fetch(AUDIO + 'fixe/idx.json').then(r => fileOk(r) ? r.json() : null).then(a => { if (Array.isArray(a)) vfSet = new Set(a); }).catch(() => {});
 }
 const vfHas = t => !!(vfSet && vfSet.size && vfSet.has(vfHash(t)));
-const freeFixe = () => Object.keys(BUF).forEach(k => { if (k.startsWith('fixe/')) delete BUF[k]; });
+const freeFixe = () => Object.keys(BUF).forEach(k => { if (k.startsWith('fixe/') || k.startsWith('en/')) delete BUF[k]; });
 // Lit une suite de morceaux : clip enregistré quand il existe, sinon synthèse vocale (bouton « Écouter »).
 // clipOnly : jamais de synthèse (l'indice de Pi n'est lu que si son enregistrement existe).
 function sayParts(parts, clipOnly) {
@@ -8160,7 +8161,7 @@ function nextQ() {
   if (!q.retry) { const k = q.qk || qKey(q), id = QI().id, rec = (P().recent || (P().recent = {}))[id] || []; R.seen.add(q.log); R.seenK.add(k);
     P().recent[id] = [...rec.filter(x => x !== k), k].slice(-RECENT); }
   R.q = q; R.input = ''; R.locked = false; R.qt = performance.now(); R.counts = R.tray = R.sel = R.pick = R.dig = R.wsel = null;
-  if (q.listen && !q.enShown && (S.enTxt || !enOK())) { q.prompt += enTxt(q.en); q.enShown = 1; }
+  if (q.listen && !q.enShown && (S.enTxt || !(enHas(q.en) || enOK()))) { q.prompt += enTxt(q.en); q.enShown = 1; }
   renderGame();
   if (q.listen && q.en) setTimeout(() => { if (R && R.q === q && !R.locked) speakEn(q.en); }, 500);
 }
@@ -8261,12 +8262,40 @@ const enVoice = () => { if (!canSay()) return null; const v = speechSynthesis.ge
 let voicesT0 = 0;
 const enOK = () => { if (!canSay()) return false; if (enVoice()) return true; if (speechSynthesis.getVoices().length) return false;
   if (!voicesT0) voicesT0 = performance.now(); return performance.now() - voicesT0 < 4000; }; // toujours vide après 4 s : l'appareil n'a pas de voix, la phrase s'affiche par écrit
-// Plusieurs morceaux à la suite, chacun dans sa langue : la consigne en français, puis l'anglais
-function sayQ(parts) {
-  if (!canSay()) return; const s = speechSynthesis; s.cancel();
-  parts.filter(x => x && x[0]).forEach(([t, l]) => { const u = new SpeechSynthesisUtterance(t), en = l === 'en', v = en ? enVoice() : frVoice(); u.lang = en ? 'en-GB' : 'fr-FR'; u.rate = en ? .8 : .92; if (v) u.voice = v; s.speak(u); });
+// Plusieurs morceaux à la suite, chacun dans sa langue : la consigne en français, puis l'anglais.
+// Sur iPhone, un cancel() suivi aussitôt d'un speak() peut avaler la phrase (WebKit 191745 et 238189) : on n'annule que si une voix parle ou attend,
+// et on garde une référence aux énoncés. onFail : appelé si rien n'a été dit (erreur, ou aucune voix entendue en 2 s, après un second essai).
+let ttsKeep = [], ttsRun = 0;
+function sayQ(parts, onFail) {
+  if (!canSay()) { onFail && onFail(); return; } const s = speechSynthesis, run = ++ttsRun; let heard = 0, failed = 0, again = 0;
+  if (s.speaking || s.pending) s.cancel(); try { s.resume(); } catch (e) {}
+  const go = () => { ttsKeep = parts.filter(x => x && x[0]).map(([t, l]) => { const u = new SpeechSynthesisUtterance(t), en = l === 'en', v = en ? enVoice() : frVoice(); u.lang = en ? 'en-GB' : 'fr-FR'; u.rate = en ? .8 : .92; if (v) u.voice = v;
+    u.onstart = () => { heard = 1; }; u.onerror = e => { if (!/cancel|interrupt/.test(e && e.error || '')) failed = 1; }; s.speak(u); return u; }); };
+  go(); if (!onFail) return;
+  let n = 0; const iv = setInterval(() => { if (run !== ttsRun) return clearInterval(iv); if (s.speaking) heard = 1; n++;
+    if (heard) return clearInterval(iv);
+    if (n === 6 && !again) { again = 1; failed = 0; try { s.cancel(); } catch (e) {} setTimeout(() => run === ttsRun && go(), 80); }
+    if (n >= 14) { clearInterval(iv); onFail(); } }, 150);
 }
-const speakEn = t => sayQ([[t, 'en']]);
+// Écoute en anglais. Si la voix du téléphone reste muette, la phrase s'affiche : l'exercice reste faisable.
+const enReveal = q => { if (!R || R.q !== q || q.enShown) return; q.enShown = 1; q.prompt += enTxt(q.en); const b = $('.enplay'), x = $('.ennos'); x && x.remove(); b && b.insertAdjacentHTML('afterend', enTxt(q.en)); };
+// Voix anglaise enregistrée (assets/audio/en/en-<empreinte>.mp3, générée par tools/vo-anglais.mjs) : elle ne dépend ni de la voix du téléphone
+// ni de son mode silence dans le navigateur. Une date est dite en deux clips (« Monday, » puis « the third of May »). Sans clip : synthèse vocale.
+let enSet = null, enSeq = 0;
+function loadEn() { if (enSet || location.protocol === 'file:') return; enSet = new Set();
+  fetch(AUDIO + 'en/idx.json').then(r => fileOk(r) ? r.json() : null).then(a => { if (Array.isArray(a)) enSet = new Set(a); }).catch(() => {}); }
+const enParts = t => { const m = /^(\w+day), (the .+)$/.exec(t); return m ? [m[1] + ',', m[2]] : [t]; };
+const enHas = t => !!(S.sound && AC && enSet && enParts(t).every(x => enSet.has(vfHash(x))));
+function enClips(t, fail) {
+  const ps = enParts(t); if (!S.sound || !AC || !enSet || !ps.every(x => enSet.has(vfHash(x)))) return false;
+  const run = ++enSeq, ns = ps.map(x => 'en/en-' + vfHash(x)); if (canSay()) speechSynthesis.cancel();
+  Promise.all(ns.map(n => BUF[n] || decode(n).then(b => (BUF[n] = b)))).then(() => { let i = 0;
+    const next = () => { if (run !== enSeq || i >= ns.length) return; if (voSrc) { try { voSrc.stop(); } catch (e) {} }
+      const src = playBuf(ns[i++], 'vo'); if (!src) return fail(); voSrc = src; lastVo = performance.now(); src.onended = () => { if (run === enSeq) next(); }; };
+    next(); }).catch(() => { if (run === enSeq) fail(); });
+  return true;
+}
+const speakEn = (t, q) => { const syn = () => sayQ([[t, 'en']], q && q.listen ? () => enReveal(q) : null); if (!enClips(t, syn)) syn(); };
 function speak(text) {
   if (!canSay() || !text) return; const s = speechSynthesis; s.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'fr-FR'; u.rate = .92;
   const v = s.getVoices().find(x => /^fr(-|_)FR/i.test(x.lang)) || s.getVoices().find(x => /^fr/i.test(x.lang)); if (v) u.voice = v; s.speak(u);
@@ -9026,7 +9055,10 @@ app.addEventListener('click', e => {
     case 'wchip': { if (!R || R.locked) break; const k = +el.dataset.i; if (!R.q.multi) { const had = R.wsel.has(k); R.wsel.clear(); if (!had) R.wsel.add(k); } else R.wsel.has(k) ? R.wsel.delete(k) : R.wsel.add(k); SND.tap(); refreshBottom(); break; }
     case 'slice': { const k = +el.dataset.i; R.sel.has(k) ? R.sel.delete(k) : R.sel.add(k); SND.tap(); refreshBottom(); break; }
     case 'validate': { if (!R || R.locked) break; const [ok, g] = check(); answer(ok, g); break; }
-    case 'enplay': if (R && R.q && R.q.en) { SND.tap(); speakEn(R.q.en); } break;
+    case 'enplay': if (R && R.q && R.q.en) { const q = R.q; SND.tap(); speakEn(q.en, q); q.enTaps = (q.enTaps || 0) + 1;
+      // Deuxième appui : l'enfant n'entend peut-être rien (mode silence, voix absente). On lui propose de lire la phrase.
+      if (q.listen && q.enTaps > 1 && !q.enShown && !$('.ennos')) el.insertAdjacentHTML('afterend', '<button class="ennos" data-a="ennos">Je n’entends rien</button>'); } break;
+    case 'ennos': if (R && R.q) { SND.tap(); enReveal(R.q); } break;
     case 'say': { if (!R || !R.q) break; const q = R.q; SND.tap();
       // Île d'anglais : la consigne en français, puis l'anglais avec la voix anglaise (pas pour une lecture : c'est à l'enfant de lire)
       if (q.en) { sayQ(el.dataset.w === 'e' ? [[`${R.dg ? speakable(R.dg) + ' ' : ''}${speakable(q.explain)}`, 'fr'], [q.en, 'en']] : [[speakable(q.ask), 'fr'], q.readOnly ? null : [q.en, 'en']]); break; }
