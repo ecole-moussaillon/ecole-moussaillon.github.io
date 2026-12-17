@@ -8270,11 +8270,13 @@ const enOK = () => { if (!canSay()) return false; if (enVoice()) return true; if
 // Sur iPhone, un cancel() suivi aussitôt d'un speak() peut avaler la phrase (WebKit 191745 et 238189) : on n'annule que si une voix parle ou attend,
 // et on garde une référence aux énoncés. onFail : appelé si rien n'a été dit (erreur, ou aucune voix entendue en 2 s, après un second essai).
 let ttsKeep = [], ttsRun = 0;
-function sayQ(parts, onFail) {
-  if (!canSay()) { onFail && onFail(); return; } const s = speechSynthesis, run = ++ttsRun; let heard = 0, failed = 0, again = 0;
+function sayQ(parts, onFail, done) {
+  if (!canSay()) { onFail && onFail(); done && done(); return; } const s = speechSynthesis, run = ++ttsRun; let heard = 0, failed = 0, again = 0;
   if (s.speaking || s.pending) s.cancel(); try { s.resume(); } catch (e) {}
   const go = () => { ttsKeep = parts.filter(x => x && x[0]).map(([t, l]) => { const u = new SpeechSynthesisUtterance(t), en = l === 'en', v = en ? enVoice() : frVoice(); u.lang = en ? 'en-GB' : 'fr-FR'; u.rate = en ? .8 : .92; if (v) u.voice = v;
-    u.onstart = () => { heard = 1; }; u.onerror = e => { if (!/cancel|interrupt/.test(e && e.error || '')) failed = 1; }; s.speak(u); return u; }); };
+    u.onstart = () => { heard = 1; }; u.onerror = e => { if (!/cancel|interrupt/.test(e && e.error || '')) failed = 1; }; s.speak(u); return u; });
+    // done : appelé une fois, quand le dernier morceau est fini (pour enchaîner un clip enregistré)
+    if (done && ttsKeep.length) { const l = ttsKeep[ttsKeep.length - 1], e0 = l.onerror, d = done; done = null; let f = 0; const fin = () => { if (!f && run === ttsRun) { f = 1; d(); } }; l.onend = fin; l.onerror = e => { e0(e); fin(); }; } else if (done) { const d = done; done = null; d(); } };
   go(); if (!onFail) return;
   let n = 0; const iv = setInterval(() => { if (run !== ttsRun) return clearInterval(iv); if (s.speaking) heard = 1; n++;
     if (heard) return clearInterval(iv);
@@ -8295,7 +8297,8 @@ function enClips(t, fail) {
   const run = ++enSeq, ns = ps.map(x => 'en/en-' + vfHash(x)); if (canSay()) speechSynthesis.cancel();
   Promise.all(ns.map(n => BUF[n] || decode(n).then(b => (BUF[n] = b)))).then(() => { let i = 0;
     const next = () => { if (run !== enSeq || i >= ns.length) return; if (voSrc) { try { voSrc.stop(); } catch (e) {} }
-      const src = playBuf(ns[i++], 'vo'); if (!src) return fail(); voSrc = src; lastVo = performance.now(); src.onended = () => { if (run === enSeq) next(); }; };
+      const src = playBuf(ns[i++], 'vo'); if (!src) return fail(); voSrc = src; lastVo = performance.now(); src.onended = () => { if (run === enSeq) next(); };
+      if (BUS) { const g = BUS.mus.gain, t = AC.currentTime; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(.09, t + .2); g.linearRampToValueAtTime(.3, t + src.buffer.duration + .6); } };
     next(); }).catch(() => { if (run === enSeq) fail(); });
   return true;
 }
@@ -9065,7 +9068,8 @@ app.addEventListener('click', e => {
     case 'ennos': if (R && R.q) { SND.tap(); enReveal(R.q); } break;
     case 'say': { if (!R || !R.q) break; const q = R.q; SND.tap();
       // Île d'anglais : la consigne en français, puis l'anglais avec la voix anglaise (pas pour une lecture : c'est à l'enfant de lire)
-      if (q.en) { sayQ(el.dataset.w === 'e' ? [[`${R.dg ? speakable(R.dg) + ' ' : ''}${speakable(q.explain)}`, 'fr'], [q.en, 'en']] : [[speakable(q.ask), 'fr'], q.readOnly ? null : [q.en, 'en']]); break; }
+      if (q.en) { const fr = el.dataset.w === 'e' ? `${R.dg ? speakable(R.dg) + ' ' : ''}${speakable(q.explain)}` : speakable(q.ask), en = el.dataset.w === 'e' || !q.readOnly ? q.en : '';
+        if (en && enHas(en)) { enSeq++; sayQ([[fr, 'fr']], null, () => { if (R && R.q === q) enClips(en, () => sayQ([[en, 'en']])); }); } else sayQ([[fr, 'fr'], en ? [en, 'en'] : null]); break; }
       // Lecture par morceaux : chaque morceau joue son enregistrement s'il existe, sinon la synthèse (textes à nombres calculés)
       if (el.dataset.w === 'e') sayParts([R && R.dg ? speakable(R.dg) : '', `La bonne réponse : ${speakable(q.answerText)}.`, speakable(q.explain)]);
       else sayParts([speakable(q.ask), q.kind === 'read' || q.readAlone ? '' : speakable(`${q.prompt || ''} ${q.price || ''}`), ...(q.sayChoices && q.choices ? q.choices.map(c => speakable(c.html)) : [])]);

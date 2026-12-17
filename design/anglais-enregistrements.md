@@ -1,6 +1,6 @@
 # Île d'anglais : phrases à enregistrer
 
-Relevé du 12/12/2026 par tirage des générateurs (`genAnglais`, 60 000 tirages par classe et par niveau).
+Relevé du 12/12/2026 par tirage des générateurs (`genAnglais`, 60 000 tirages par classe et par niveau). L'île n'existe qu'à partir du CE2 ; le CP et le CE1 tiraient les mêmes phrases que le CE2, donc aucun clip n'est en trop.
 
 - 3398 phrases différentes, 104784 caractères.
 - Sans les dates : 1046 phrases, 29044 caractères.
@@ -8,7 +8,7 @@ Relevé du 12/12/2026 par tirage des générateurs (`genAnglais`, 60 000 tirages
 
 ## Écoute et touche la bonne image.
 
-Classes et niveaux : cp1, cp2, ce11, ce12, ce21, ce22, cm12. 107 phrases.
+Classes et niveaux : ce21, ce22, cm12. 107 phrases.
 
 - T-shirt
 - angry
@@ -120,7 +120,7 @@ Classes et niveaux : cp1, cp2, ce11, ce12, ce21, ce22, cm12. 107 phrases.
 
 ## Écoute le nombre et touche-le.
 
-Classes et niveaux : cp1, cp2, ce11, ce12, ce21, ce22, cm11, cm21. 101 phrases.
+Classes et niveaux : ce21, ce22, cm11, cm21. 101 phrases.
 
 - eight
 - eighteen
@@ -226,7 +226,7 @@ Classes et niveaux : cp1, cp2, ce11, ce12, ce21, ce22, cm11, cm21. 101 phrases.
 
 ## Écoute la consigne et touche le bon geste.
 
-Classes et niveaux : cp2, ce12, ce22, cm12. 12 phrases.
+Classes et niveaux : ce22, cm12. 12 phrases.
 
 - Be quiet!
 - Clap your hands!
@@ -243,7 +243,7 @@ Classes et niveaux : cp2, ce12, ce22, cm12. 12 phrases.
 
 ## Écoute. Comment se sent l’enfant ?
 
-Classes et niveaux : cp3, ce13, ce23. 6 phrases.
+Classes et niveaux : ce23. 6 phrases.
 
 - I'm angry.
 - I'm happy.
@@ -254,7 +254,7 @@ Classes et niveaux : cp3, ce13, ce23. 6 phrases.
 
 ## Écoute. Qui est-ce ?
 
-Classes et niveaux : cp3, ce13, ce23. 6 phrases.
+Classes et niveaux : ce23. 6 phrases.
 
 - This is my brother.
 - This is my dad.
@@ -265,7 +265,7 @@ Classes et niveaux : cp3, ce13, ce23. 6 phrases.
 
 ## Écoute l’enfant. Que dit-il ?
 
-Classes et niveaux : cp3, ce13, ce23. 48 phrases.
+Classes et niveaux : ce23. 48 phrases.
 
 - I'm eight. I've got a bird.
 - I'm eight. I've got a cat.
@@ -318,7 +318,7 @@ Classes et niveaux : cp3, ce13, ce23. 48 phrases.
 
 ## Écoute. Qu’est-ce que l’enfant aime ?
 
-Classes et niveaux : cp3, ce13, ce23. 132 phrases.
+Classes et niveaux : ce23. 132 phrases.
 
 - I like apples. I don't like bananas.
 - I like apples. I don't like cake.
@@ -455,7 +455,7 @@ Classes et niveaux : cp3, ce13, ce23. 132 phrases.
 
 ## Écoute. Quel temps fait-il ?
 
-Classes et niveaux : cp3, ce13, ce23. 6 phrases.
+Classes et niveaux : ce23. 6 phrases.
 
 - It's cloudy today.
 - It's rainy today.
@@ -466,7 +466,7 @@ Classes et niveaux : cp3, ce13, ce23. 6 phrases.
 
 ## Écoute. Comment l’enfant va-t-il à l’école ?
 
-Classes et niveaux : cp3, ce13, ce23. 6 phrases.
+Classes et niveaux : ce23. 6 phrases.
 
 - I go to school by bike.
 - I go to school by boat.
@@ -477,7 +477,7 @@ Classes et niveaux : cp3, ce13, ce23. 6 phrases.
 
 ## Écoute et choisis la bonne réponse.
 
-Classes et niveaux : cp4, ce14, ce24, cm14, cm24. 20 phrases.
+Classes et niveaux : ce24, cm14, cm24. 20 phrases.
 
 - Can you swim?
 - Do you like apples?
@@ -502,7 +502,7 @@ Classes et niveaux : cp4, ce14, ce24, cm14, cm24. 20 phrases.
 
 ## Écoute et trouve le jour.
 
-Classes et niveaux : cp4, ce14, ce24, cm11. 7 phrases.
+Classes et niveaux : ce24, cm11. 7 phrases.
 
 - Friday
 - Monday
