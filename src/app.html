@@ -1906,6 +1906,10 @@ const CM2N = { culture: 'République, âge industriel, planètes et corps', angl
   lecture: 'Lecture et compréhension', conjug: 'Passé simple et plus-que-parfait', gram: 'Fonctions et phrase complexe', accords: 'Accords et participe passé', vocab: 'Dictionnaire, sens et formation des mots' };
 ISLES.forEach(i => { i.ce2 = i.notion; i.cp = CPN[i.id]; i.ce1 = CE1N[i.id]; i.cm2 = CM2N[i.id]; i.x0 = i.x; i.y0 = i.y; });
 ISLES.forEach(i => EPITHETS.push([`Maître ${deArt(i.art)}`, `termine le rang or ${deArt(i.art)}`, i.id, 'm']));
+// La carte suit l'ordre de déblocage : dans chaque mer, les îles sont rangées par nombre de victoires demandé, donc elles
+// s'ouvrent une à une du port vers le haut (demande de Pierre du 17/12/2026 : le Récif des Phrases s'ouvrait avant l'Île des Perroquets,
+// placée plus bas). Les seuils ne changent pas : aucun joueur ne perd une île déjà ouverte.
+ISLES.sort((a, b) => (a.sea === b.sea ? 0 : a.sea === 'm' ? -1 : 1) || a.unlock - b.unlock);
 const SEAS = { m: { n: 'Mer des Chiffres', s: 'Maths', ic: '123' }, f: { n: 'Mer des Lettres', s: 'Français', ic: 'Abc' } };
 // Heure de la journée → ambiance lumineuse de la carte ('' = zénith neutre). ?heure=aube|jour|soir|nuit pour forcer (test).
 // Une journée passe en 5 minutes : aube 20 s, plein jour 4 min (80 %), heure bleue 20 s, nuit 20 s.
