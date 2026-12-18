@@ -1699,13 +1699,14 @@ const vfHas = t => !!(vfSet && vfSet.size && vfSet.has(vfHash(t)));
 const freeFixe = () => Object.keys(BUF).forEach(k => { if (k.startsWith('fixe/') || k.startsWith('en/')) delete BUF[k]; });
 // Lit une suite de morceaux : clip enregistré quand il existe, sinon synthèse vocale (bouton « Écouter »).
 // clipOnly : jamais de synthèse (l'indice de Pi n'est lu que si son enregistrement existe).
-function sayParts(parts, clipOnly) {
+// alive : la lecture s'arrête entre deux morceaux dès que ce n'est plus vrai (l'enfant a répondu, la question a changé).
+function sayParts(parts, clipOnly, alive) {
   parts = (parts || []).map(p => String(p || '').trim()).filter(Boolean);
   const run = ++vfSeq;
   if (canSay()) speechSynthesis.cancel();
   let i = 0;
   const next = () => {
-    if (run !== vfSeq || i >= parts.length) return;
+    if (run !== vfSeq || i >= parts.length || (alive && !alive())) return;
     const t = parts[i++], n = 'fixe/vf-' + vfHash(t);
     const clip = () => { if (run !== vfSeq) return; if (say(n)) { if (voSrc) voSrc.onended = () => { if (run === vfSeq) setTimeout(next, 120); }; } else tts(); };
     const tts = () => { if (run !== vfSeq) return;
@@ -8167,6 +8168,7 @@ function nextQ() {
   R.q = q; R.input = ''; R.locked = false; R.qt = performance.now(); R.counts = R.tray = R.sel = R.pick = R.dig = R.wsel = null;
   if (q.listen && !q.enShown && (S.enTxt || !(enHas(q.en) || enOK()))) { q.prompt += enTxt(q.en); q.enShown = 1; }
   renderGame();
+  autoSay(q, 'q', 700);
   if (q.listen && q.en) setTimeout(() => { if (R && R.q === q && !R.locked) speakEn(q.en); }, 500);
 }
 // Recadrage horizontal des décors d'île : dans un écran en hauteur, on ne voit qu'environ la moitié de l'image.
@@ -8250,7 +8252,18 @@ function inputHTML(q) {
 // Lecture à voix haute (synthèse vocale du système, en français) : la consigne et le calcul, l’explication après une erreur.
 // Pour l’île de lecture, seule la question est lue : le texte, c’est à l’enfant de le lire.
 const canSay = () => 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
-const sayBtn = (what = 'q') => canSay() ? `<button class="say" data-a="say" data-w="${what}" aria-label="Écouter">${ico('iSound')}</button>` : '';
+const sayBtn = (what = 'q') => canSay() || (vfSet && vfSet.size) ? `<button class="say" data-a="say" data-w="${what}" aria-label="Écouter">${ico('iSound')}</button>` : '';
+// Lit la question (w = 'q') ou la correction (w = 'e') par morceaux : enregistrement s'il existe, sinon synthèse.
+function readQ(q, w) {
+  if (w === 'e') { const a = speakable(q.answerText);
+    const ex = speakable(q.explain);
+    /* une seule voix par carte : si la réponse n'a pas de clip mais l'explication oui, on ne dit que l'explication */
+    sayParts([R && R.dg ? speakable(R.dg) : '', ...(vfHas(a) && vfHas('La bonne réponse :') ? ['La bonne réponse :', a] : vfHas(ex) ? [] : [`La bonne réponse : ${a}.`]), ex], false, () => R && R.q === q);
+  } else sayParts([speakable(q.ask), q.kind === 'read' || q.readAlone ? '' : speakable(`${q.prompt || ''} ${q.price || ''}`), ...(q.sayChoices && q.choices ? q.choices.map(c => speakable(c.html)) : [])], false, () => R && R.q === q && !R.locked);
+}
+// Au CP, l'enfant ne lit pas encore : la consigne et la correction sont lues d'office (réglage « Voix des personnages »).
+const autoRead = () => GR() === 'cp' && S.sound && S.voice;
+function autoSay(q, w, wait) { if (!autoRead() || q.en) return; setTimeout(() => { if (!R || R.q !== q || coach || (w === 'q' && R.locked)) return; setTimeout(() => { if (R && R.q === q && !coach && (w !== 'q' || !R.locked)) readQ(q, w); }, voiceLeft() + 250); }, wait); }
 function speakable(html) {
   const t = document.createElement('div'); t.innerHTML = String(html).replace(/<svg[^>]*aria-hidden[\s\S]*?<\/svg>/g, ' ').replace(/<span class="frac"[^>]*><b>(\d+)<\/b><b>(\d+)<\/b><\/span>(<span class="sr">[^<]*<\/span>)?/g, ' $1 sur $2 ').replace(/<span class="slot"[^>]*>[^<]*<\/span>/g, ' … ');
   let x = t.textContent.replace(/___/g, ' … ');
@@ -8548,7 +8561,7 @@ function answer(ok, givenText, btn) {
     const r0 = R; setTimeout(() => { if (R !== r0) return; try {
       const sh = document.createElement('div'); sh.className = 'sheet-err';
       sh.innerHTML = `<div class="errcard paper" role="alertdialog" aria-modal="true"><div class="who"><img src="${IMG('guide-perroquet-hmm')}" alt=""><div><h3>${nearMiss(givenText) ? 'Raté de peu !' : 'Pas tout à fait !'}</h3><div class="good">La bonne réponse : <span style="color:#2b7a4d">${esc(R.q.answerText)}</span></div></div></div><p class="why">${R.q.kind === 'money' && R.tray ? (() => { const s = R.tray.reduce((a, b) => a + b, 0), d = R.q.target - s; return `<b>Tu as donné ${fmtE(s)} : ${d > 0 ? `il manque ${fmtC(d)}` : `c’est ${fmtC(-d)} de trop`}.</b><br>`; })() : ''}${R.dg ? `<span class="diag"><b>Ta réponse : ${esc(givenText)}${/[.!?…]\s*$/.test(givenText) ? '' : '.'}</b> ${R.dg}</span>` : ''}${R.q.explain}</p><div class="errbtns">${sayBtn('e')}${(les => les ? `<button class="mini-btn" data-a="lesson" data-l="${les}">La leçon</button>` : '')(lessonFor(qi.id, R.q.lv))}<button class="brass-btn" data-a="next">J’ai compris</button></div></div>`;
-      app.firstElementChild.appendChild(sh); $('[data-a="next"]', sh).focus();
+      app.firstElementChild.appendChild(sh); $('[data-a="next"]', sh).focus(); autoSay(R.q, 'e', 500);
     } catch (e) { // la fiche n'a pas pu s'afficher : jamais de jeu verrouillé sans bouton
       try { $$('.sheet-err').forEach(x => x.parentNode.removeChild(x)); const sh = document.createElement('div'); sh.className = 'sheet-err';
         sh.innerHTML = `<div class="errcard paper" role="alertdialog" aria-modal="true"><div class="who"><div><h3>Pas tout à fait !</h3><div class="good">La bonne réponse : <span style="color:#2b7a4d">${esc(String(r0.q.answerText == null ? '' : r0.q.answerText))}</span></div></div></div><div class="errbtns"><button class="brass-btn" data-a="next">J’ai compris</button></div></div>`;
@@ -9071,8 +9084,7 @@ app.addEventListener('click', e => {
       if (q.en) { const fr = el.dataset.w === 'e' ? `${R.dg ? speakable(R.dg) + ' ' : ''}${speakable(q.explain)}` : speakable(q.ask), en = el.dataset.w === 'e' || !q.readOnly ? q.en : '';
         if (en && enHas(en)) { enSeq++; sayQ([[fr, 'fr']], null, () => { if (R && R.q === q) enClips(en, () => sayQ([[en, 'en']])); }); } else sayQ([[fr, 'fr'], en ? [en, 'en'] : null]); break; }
       // Lecture par morceaux : chaque morceau joue son enregistrement s'il existe, sinon la synthèse (textes à nombres calculés)
-      if (el.dataset.w === 'e') sayParts([R && R.dg ? speakable(R.dg) : '', `La bonne réponse : ${speakable(q.answerText)}.`, speakable(q.explain)]);
-      else sayParts([speakable(q.ask), q.kind === 'read' || q.readAlone ? '' : speakable(`${q.prompt || ''} ${q.price || ''}`), ...(q.sayChoices && q.choices ? q.choices.map(c => speakable(c.html)) : [])]);
+      readQ(q, el.dataset.w);
       break; }
     case 'next': if (window.speechSynthesis) speechSynthesis.cancel(); if (R) { $$('.sheet-err').forEach(x => x.remove()); advance(); } break;
     case 'power': { const p = el.dataset.p; if (!R || R.locked || R.used[p]) break; R.used[p] = true; SND.tap();
